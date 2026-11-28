@@ -1270,8 +1270,155 @@ programa.
 | I · menor melódica | H1 · C06 | H9 · C23 | H16 · C27 (modulação) |
 | J · escalas × acordes | H2 · C01 | H5 · C16 | H8 · C22 |
 
-As **Etapas 12–24** seguem a mesma diretriz quando forem implementadas: três
+As **Etapas 13–24** seguem a mesma diretriz quando forem implementadas: três
 exercícios por tópico (P1 → P2 → P3+), base declarada, cadência declarada e
 avaliação contra o acorde em vigor. A infraestrutura (biblioteca C/H, níveis P,
 forma por compasso, avaliação por timeline, transposição de tom) já está pronta e
 testada; cada Etapa nova passa a ser, sobretudo, conteúdo.
+
+## 12.1 Conteúdo (curadoria — REQ-006)
+
+O Módulo 12 — **Arpejos, vocabulário e cultura de frases** (Etapa 12, nível 5,
+BPM meta 104, `on_grid_ratio` 0,82) é construído sobre as apostilas curadas do
+acervo. Cada tópico cita a fonte em `CourseModule::sources` e o lick de cada
+tópico cita a apostila da qual o vocabulário foi extraído.
+
+| Apostila (stem na `CourseModule::sources`) | O que o módulo tira dela |
+|---|---|
+| `pdf-fraseado-melodico` | construção de frase: motivo, sequência, tensão, chegada, silêncio |
+| `pdf-mozart-mello-improvisacion-pop` | licks de blues e de pentatônica, uso expressivo da terça |
+| `pdf-mozart-mello-livroestudosdeguitarra4em1` | estudos de arpejo, mecanismo e desmontagem do acorde |
+| `pdf-desvendando-os-segredos-da-guitarra-fusion` | vocabulário de fusion: saltos, registro, quartais |
+
+## 12.2 Teoria apresentada no módulo
+
+Os **treze conteúdos** da Etapa 12 foram organizados em **dez tópicos** (A–J);
+dois tópicos absorvem dois conteúdos cada, o que mantém a régua de cinco páginas
+por tópico sem criar tópicos de meia página.
+
+| Tópico | Conteúdo | Páginas |
+|---|---|---|
+| A | arpejos de tríade maiores e menores — a terça decide a cor | ≥ 5 |
+| B | arpejos de tétrade: 7M, 7, m7, m7(b5), º7 — a sétima diz a função | ≥ 5 |
+| C | maneiras de arpejar e desmontagem (12.3 + 12.4) | ≥ 5 |
+| D | frases sobre pentatônicas: motivo, sequência, chegada | ≥ 5 |
+| E | frases sobre arpejos: alvo no tempo forte, condução, aproximação | ≥ 5 |
+| F | tensão e resolução: repouso, tensão pedida, expectativa | ≥ 5 |
+| G | o exercício das dez frases: dez recursos, um método | ≥ 5 |
+| H | frases blues e cromatismos no blues (12.9 + 12.10) | ≥ 5 |
+| I | agudo para grave e vice-versa; tocar e cantar (12.11 + 12.12) | ≥ 5 |
+| J | vocabulário por estilos: blues, rock, funk, bossa, jazz, fusion | ≥ 5 |
+
+Cada tópico traz **≥ 1 imagem** (diagrama desenhado por `tools/make_diagrams.py`),
+**≥ 1 tabela**, **áudio** de demonstração e **partitura com o seu áudio**
+(REQ-004). Os 20 diagramas do módulo (`m12_*`) são gerados pelo script, nunca
+desenhados à mão, e o `ScoreNotes.h` registra as notas de cada partitura — o
+teste confere que a imagem e o áudio tocam exatamente as mesmas notas.
+
+## 12.3 Prática (exercícios e desafios — REQ-008)
+
+Cada tópico A–J tem **3 exercícios tocados no instrumento** (ids
+`EX-12.<tópico>.<n>`) e o módulo fecha com o **gate** (`GATE-12`): **30 + 1**.
+Nenhum exercício é questionário e nenhum roda sobre uma escala isolada — todos
+declaram base, cadência e nível harmônico (§11.3 e §11.7).
+
+| Exercício | Papel | O que o app verifica |
+|---|---|---|
+| `n = 1` | reconhecimento e controle | o **lick do tópico** (obrigatório), nota a nota, sobre um centro estático |
+| `n = 2` | aplicação e conexão | os **arpejos de cada acorde** da base, na ordem em que a harmonia muda |
+| `n = 3` | integração e autonomia | improvisação livre sobre a **forma declarada**, nota a nota contra o acorde em vigor |
+
+**Programa de improvisação.** O nível harmônico de cada exercício é função da
+forma que ele usa: um acorde → **P1**; dois acordes → **P3**; ciclo de três a
+cinco acordes → **P4**; blues de doze compassos → **P5**; forma completa →
+**P6**; forma com modulação → **P7**. A progressão de cada tópico é
+**P1 → P3 → P4/P5**, verificada por teste.
+
+**Escala declarada pelos tópicos de blues.** Os exercícios de blues (D.3, E.3,
+H.1, H.3, J.1 e o gate) declaram a **escala de blues** do centro (`A C D Eb E G`
+em Lá; `F Ab Bb B C Eb` em Fá) em vez da escala do acorde. Sem essa declaração a
+blue note seria classificada como erro justamente no tópico que a ensina. O
+tópico I declara a **menor natural** de Lá, porque a descida do lick é natural
+(o vamp m7 sugeriria a dórica, com Fá#).
+
+**Desafio de gate (REQ-009/REQ-015):** tocar o lick do tópico J (blues menor com
+a blue note) sobre o blues menor de doze compassos em Lá (H13, C10) a **104 BPM**,
+na grade do metrônomo, com **≥ 90% de acerto** de notas e `on_grid_ratio ≥ 0,82`.
+
+## 12.4 Patterns e links do módulo (REQ-007, REQ-010)
+
+- **Pattern central:** `PTN-A-TRIAD` (arpejo de tríade — o material do módulo).
+  Complementos: `PTN-A-DROP2` (tétrades em drop 2), `PTN-M-SCALE` (condução por
+  graus), `PTN-M-3` (grupos de três, lick do tópico C), `PTN-M-REST` (repouso e
+  tensão, lick do tópico F), `PTN-M-SKIP` (saltos).
+- **Links (guitarristas de referência):** Wes Montgomery, Joe Pass e Robben Ford.
+- Cada lick cita ainda o guitarrista do seu vocabulário (REQ-007) e o teste
+  confere que as notas do lick cumprem a assinatura do pattern citado.
+
+## 12.5 Referência de escuta dos licks (Decisão A, §11.5)
+
+Vale a mesma decisão do Módulo 11: a referência é **algo parecido** — mesma
+linguagem, mesmo gesto — e **nunca** o lick literal. O lick de cada tópico é uma
+frase original do curso; a gravação serve para o aluno ouvir o vocabulário.
+
+| Lick | Referência de escuta | O que ouvir |
+|---|---|---|
+| LK-12.A | Yngwie Malmsteen — *Black Star* (Rising Force, 1984) | arpejos de tríade com a tônica como chegada |
+| LK-12.B | Pat Metheny — *Bright Size Life* (Bright Size Life, 1976) | tétrades com a sétima maior exposta |
+| LK-12.C | Al Di Meola — *Mediterranean Sundance* (Elegant Gypsy, 1977) | arpejo percorrido em grupos, sem repetir a ordem |
+| LK-12.D | B.B. King — *The Thrill Is Gone* (Completely Well, 1969) | frases curtas de pentatônica com muito espaço |
+| LK-12.E | Joe Pass — *Virtuoso* (Virtuoso, 1973) | arpejos ligados por condução de graus |
+| LK-12.F | Wes Montgomery — *Round Midnight* (Movin' Wes, 1964) | tensão que resolve por semitom no acorde seguinte |
+| LK-12.G | Larry Carlton — *Room 335* (Larry Carlton, 1978) | frases curtas repetidas com variação |
+| LK-12.H | Freddie King — *Hide Away* (Let's Hide Away and Dance Away, 1961) | terça menor e terça maior sobre o dominante |
+| LK-12.I | George Benson — *Breezin'* (Breezin', 1976) | linhas cantáveis que descem do agudo ao grave |
+| LK-12.J | Robben Ford — *Talk to Your Daughter* (Talk to Your Daughter, 1988) | blues menor com blue note e articulação jazzística |
+
+O trecho (faixa e intervalo de tempo) de cada referência está marcado como
+**pendente** no modelo (`Lick::referenceExcerptPending`), como no Módulo 11.
+
+## 12.6 Base de acompanhamento
+
+O módulo usa a biblioteca harmônica de `Source/Course/Harmony.h` — nenhum acorde
+é escrito à mão no módulo. As bases usadas são:
+
+| Código | Forma | Onde aparece |
+|---|---|---|
+| H1 | vamp de Am7 | tópicos A, C, D, E, G, I (controle) |
+| H2 | vamp de C7M | tópico B (controle) |
+| H4 | ii–V (Dm7 – G7) | tópico I (conexão) |
+| H5 | Am7 – D7 | tópicos C, D, G (conexão) |
+| H6 | C7M – F7M | tópicos A, E (conexão) |
+| H7 | Am7 – F7M | tópico B (conexão) |
+| H8 | ii–V–I maior (Dm7 – G7 – C7M) | tópicos A e F |
+| H9 | ii–V–i menor (Bm7(b5) – E7 – Am7) | tópicos B e F |
+| H10 | turnaround (C7M – Am7 – Dm7 – G7) | tópicos C e G |
+| H12 | blues maior de 12 compassos em Lá | tópico D |
+| H13 | blues menor de 12 compassos em Lá | tópicos H, J e o gate |
+| H14 | blues jazzístico em Fá | tópicos E e H |
+| H15 | forma AABA de 32 compassos | tópico J (autonomia) |
+| H16 | standard com modulação | tópico F (autonomia) |
+| H17 | progressão fusion (Am9 – D13 – Gmaj9 – Cmaj9) | tópicos I e J |
+
+## 12.7 Tabela da Etapa 12 (tópico → base de cada exercício)
+
+Verificada por teste (`testModule12`), junto com a compatibilidade
+cadência ↔ base (`harmony::compatibleCadences`).
+
+| Tópico | Exercício 1 (controle) | Exercício 2 (conexão) | Exercício 3 (integração) |
+|---|---|---|---|
+| A · arpejos maiores e menores | H1 · C02 (P1) | H6 · C16 (P3) | H8 · C22 (P4) |
+| B · arpejos de tétrades | H2 · C01 (P1) | H7 · C18 (P3) | H9 · C23 (P4) |
+| C · maneiras de arpejar | H1 · C02 (P1) | H5 · C16 (P3) | H10 · C24 (P4) |
+| D · frases pentatônicas | H1 · C02 (P1) | H5 · C16 (P3) | H12 · C10 (P5) |
+| E · frases sobre arpejos | H1 · C02 (P1) | H6 · C16 (P3) | H14 · C30 (P5) |
+| F · tensão e resolução | H8 · C22 (P4) | H9 · C23 (P4) | H16 · C27 (P7) |
+| G · dez frases | H1 · C02 (P1) | H5 · C16 (P3) | H10 · C24 (P4) |
+| H · blues e cromatismos | H12 · C09 (P5) | H13 · C10 (P5) | H14 · C29 (P5) |
+| I · registro e canto | H1 · C02 (P1) | H4 · C15 (P3) | H17 · C21 (P4) |
+| J · vocabulário por estilos | H13 · C10 (P5) | H17 · C21 (P4) | H15 · C24 (P6) |
+
+O Módulo 12 é o **modelo** das Etapas seguintes: dez tópicos, três exercícios por
+tópico com base e cadência declaradas, um lick por tópico com guitarrista,
+pattern e fonte, um gate na grade com o lick final, e as mídias (imagem, tabela,
+áudio e partitura) em todos os tópicos.

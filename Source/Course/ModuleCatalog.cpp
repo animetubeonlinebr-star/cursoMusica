@@ -5592,8 +5592,450 @@ namespace
 
         return m;
     }
+    CourseModule makeModule12()
+    {
+        CourseModule m;
+        m.number = 12;
+        m.title = juce::String::fromUTF8 ("Arpejos, vocabulário e cultura de frases");
+        m.objective = juce::String::fromUTF8 (
+            "Construir vocabulário melódico em vez de executar escalas: arpejos de tríades e "
+            "de tétrades, maneiras de arpejar e desmontagem, frases sobre pentatônicas e "
+            "sobre arpejos, tensão e resolução, o exercício das dez frases, frases blues com "
+            "cromatismo, registro e canto, e o vocabulário de cada estilo.");
+        m.level = 5;          // MUSIC.md: módulos 11–14 = nível 5 (blues)
+        m.targetBpm = 104;    // MUSIC.md, módulo 12
+        m.onGridTarget = 0.82f;
+        m.implemented = true;
 
-    // Modules 11..20 exist as placeholders so the list is honest about what is
+        m.lessons = {
+            detail (block ("A", juce::String::fromUTF8 ("Arpejos maiores e menores"), {
+                "Arpejo é o acorde soado nota a nota; as notas do arpejo são as notas de repouso da frase.",
+                "O arpejo maior é 1-3-5; o menor é 1-b3-5 — a terça é a única nota que muda a cor.",
+                "Arpejar bem é escolher em qual nota do acorde a frase vai parar."
+            }), content::topic12A()),
+            detail (block ("B", juce::String::fromUTF8 ("Arpejos de tétrades"), {
+                "A tétrade acrescenta a sétima à tríade: 7M, 7, m7, m7(b5) e º7.",
+                "A sétima diz a função: 7M é chegada, 7m pede resolução.",
+                "Arpejo de tétrade é o material padrão do jazz, da bossa e do fusion."
+            }), content::topic12B()),
+            detail (block ("C", juce::String::fromUTF8 ("Maneiras de arpejar e desmontagem"), {
+                "As mesmas notas geram gestos diferentes: ascendente, descendente, grupos de três, saltos, pedal e bloco.",
+                "Desmontar é quebrar o arpejo em fragmentos: sugerir o acorde em vez de recitá-lo.",
+                "A escolha da direção é decisão musical, não questão de digitação."
+            }), content::topic12C()),
+            detail (block ("D", juce::String::fromUTF8 ("Frases sobre pentatônicas"), {
+                "A pentatônica é segura por natureza; o que falta a ela é frase: motivo, silêncio e chegada.",
+                "Motivo é um grupo de 2 a 5 notas com ritmo próprio; repeti-lo em alturas diferentes cria sequência.",
+                "Quando o acorde muda, o alvo muda: a terça do novo acorde marca a harmonia."
+            }), content::topic12D()),
+            detail (block ("E", juce::String::fromUTF8 ("Frases sobre arpejos"), {
+                "Frase sobre arpejo nasce do alvo: uma nota do acorde no tempo forte, e condução até ela.",
+                "Aproximações: diatônica (grau conjunto), cromática (semitom) e salto.",
+                "Três do arpejo e dois da escala é a mistura que soa natural."
+            }), content::topic12E()),
+            detail (block ("F", juce::String::fromUTF8 ("Frases de tensão e resolução"), {
+                "Repouso confirma o acorde; tensão pede continuação — e a frase vive do jogo entre as duas.",
+                "Tensão pedida pertence ao acorde ou à escala declarada; fora disso, é erro (REQ-012).",
+                "Expectativa se cria por repetição, nota longa e tensão explícita — sempre com resolução."
+            }), content::topic12F()),
+            detail (block ("G", juce::String::fromUTF8 ("O exercício das dez frases"), {
+                "Compor dez frases sobre a mesma progressão obriga a variar de verdade, não a trocar uma nota.",
+                "Cada frase usa um recurso: motivo, variação, arpejo, pentatônica, tensão, silêncio, nota longa, cromatismo, registro, tensão final.",
+                "O método é transportável: mantenha o desenho e troque as notas-alvo quando a harmonia muda."
+            }), content::topic12G()),
+            detail (block ("H", juce::String::fromUTF8 ("Frases blues e cromatismos no blues"), {
+                "A escala de blues (1-b3-4-b5-5-b7) é uma escala de tensão: a b5 é a blue note.",
+                "Cromatismo no blues precisa chegar e sair: aproximação e resolução na nota do acorde.",
+                "O blues é diálogo: pergunta e resposta, com silêncio entre as duas."
+            }), content::topic12H()),
+            detail (block ("I", juce::String::fromUTF8 ("Agudo para grave e vice-versa; tocar e cantar"), {
+                "Descer é mais difícil que subir: a mão recua, as notas graves desaparecem e a frase pede apoio.",
+                "O registro é recurso de composição: a mesma frase no grave e no agudo soa como duas vozes.",
+                "Cantar antes de tocar é o hábito que separa o músico do digitador."
+            }), content::topic12I()),
+            detail (block ("J", juce::String::fromUTF8 ("Vocabulário por estilos"), {
+                "Cada estilo é uma maneira de usar as mesmas notas: blues, rock, funk, bossa, jazz e fusion.",
+                "O gesto muda por estilo: espaço e bend no blues, acento no funk, cromatismo preparado no jazz.",
+                "O critério final é a coerência com o acompanhamento, não a quantidade de escalas."
+            }), content::topic12J()),
+        };
+
+        // One lick per topic (client: "cada tópico deve ter um lick"). Notes match
+        // the audio and the score drawn in tools/make_diagrams.py.
+        auto lick = [&m] (const char* id, const char* title, const char* guitarist,
+                          const char* patternId, const char* tab, const char* source,
+                          std::initializer_list<const char*> noteNames)
+        {
+            Lick l;
+            l.id = id;
+            l.title = juce::String::fromUTF8 (title);
+            l.guitarist = guitarist;
+            l.patternId = patternId;
+            l.tab = juce::String::fromUTF8 (tab);
+            l.source = source;
+            l.notes = midiOf (noteNames);
+            l.referenceExcerptPending = true; // excerpt (time range) pending, AGENTS.md §10
+            m.licks.push_back (std::move (l));
+            return l.id;
+        };
+
+        // Representative listening: a real song where the cited player uses the
+        // same vocabulary — never the same phrase, since the lick is original
+        // (docs/MUSIC.md §11.5, Decision A).
+        auto listen = [&m] (const char* lickId, const char* song, const char* note)
+        {
+            for (auto& l : m.licks)
+                if (l.id == lickId)
+                {
+                    l.referenceSong = juce::String::fromUTF8 (song);
+                    l.referenceNote = juce::String::fromUTF8 (note);
+                }
+        };
+
+        lick ("LK-12.A", "Arpejo menor subindo até a tônica", "Yngwie Malmsteen", "PTN-A-TRIAD",
+              "e|--5-8-12-17-12-8-5--|", "pdf-fraseado-melodico",
+              { "A4", "C5", "E5", "A5", "E5", "C5", "A4" });
+        lick ("LK-12.B", "Arpejo de C7M com a sétima maior", "Pat Metheny", "PTN-A-DROP2",
+              "e|--8-12-15-19-15-12-8--|", "pdf-fraseado-melodico",
+              { "C5", "E5", "G5", "B5", "G5", "E5", "C5" });
+        lick ("LK-12.C", "Arpejo em grupos de três", "Al Di Meola", "PTN-M-3",
+              "e|--5-8-12-8-12-17-12-17-20--|", "pdf-mozart-mello-livroestudosdeguitarra4em1",
+              { "A4", "C5", "E5", "C5", "E5", "A5", "E5", "A5", "C6" });
+        lick ("LK-12.D", "Motivo pentatônico sobre o vamp", "B.B. King", "PTN-M-SCALE",
+              "e|--5-8-10-12-15-17-15-12-10-8-5--|", "pdf-mozart-mello-improvisacion-pop",
+              { "A4", "C5", "D5", "E5", "G5", "A5", "G5", "E5", "D5", "C5", "A4" });
+        lick ("LK-12.E", "Arpejo com condução por graus", "Joe Pass", "PTN-M-SKIP",
+              "e|--5-8-12-10-8-7-5--|", "pdf-mozart-mello-livroestudosdeguitarra4em1",
+              { "A4", "C5", "E5", "D5", "C5", "B4", "A4" });
+        lick ("LK-12.F", "Tensão (Fá) e resolução (Mi)", "Wes Montgomery", "PTN-M-REST",
+              "e|--5-8-13-12-10-7-8--|", "pdf-fraseado-melodico",
+              { "A4", "C5", "F5", "E5", "D5", "B4", "C5" });
+        lick ("LK-12.G", "Frase-modelo das dez frases", "Larry Carlton", "PTN-M-SCALE",
+              "e|--3-5-8-10-12-10-8-5--|", "pdf-fraseado-melodico",
+              { "G4", "A4", "C5", "D5", "E5", "D5", "C5", "A4" });
+        lick ("LK-12.H", "Blues com terça maior e blue note", "Freddie King", "PTN-M-SKIP",
+              "e|--5-8-9-12-11-9-8-5--|", "pdf-mozart-mello-improvisacion-pop",
+              { "A4", "C5", "C#5", "E5", "D#5", "C#5", "C5", "A4" });
+        lick ("LK-12.I", "Descida do agudo ao grave", "George Benson", "PTN-M-SCALE",
+              "e|--17-15-13-12-10-8-7-5--|", "pdf-fraseado-melodico",
+              { "A5", "G5", "F5", "E5", "D5", "C5", "B4", "A4" });
+        lick ("LK-12.J", "Blues menor com blue note", "Robben Ford", "PTN-M-SKIP",
+              "e|--5-8-10-11-10-8-5--|", "pdf-desvendando-os-segredos-da-guitarra-fusion",
+              { "A4", "C5", "D5", "D#5", "D5", "C5", "A4" });
+
+        listen ("LK-12.A", "Yngwie Malmsteen — \"Black Star\" (Rising Force, 1984)",
+                "Arpejos de tríade em velocidade, com a tônica como chegada; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.B", "Pat Metheny — \"Bright Size Life\" (Bright Size Life, 1976)",
+                "Linhas de tétrade com a sétima maior exposta; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.C", "Al Di Meola — \"Mediterranean Sundance\" (Elegant Gypsy, 1977)",
+                "Arpejos percorridos em grupos, subindo sem repetir a ordem; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.D", "B.B. King — \"The Thrill Is Gone\" (Completely Well, 1969)",
+                "Frases curtas de pentatônica com muito espaço e chegada clara; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.E", "Joe Pass — \"Virtuoso\" (Virtuoso, 1973)",
+                "Arpejos ligados por condução de graus no violão solo; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.F", "Wes Montgomery — \"Round Midnight\" (Movin' Wes, 1964)",
+                "Tensão que resolve por semitom no acorde seguinte; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.G", "Larry Carlton — \"Room 335\" (Larry Carlton, 1978)",
+                "Frases melódicas curtas e repetidas com variação; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.H", "Freddie King — \"Hide Away\" (Let's Hide Away and Dance Away, 1961)",
+                "Terça menor e terça maior convivendo sobre o dominante; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.I", "George Benson — \"Breezin'\" (Breezin', 1976)",
+                "Linhas cantáveis que descem do agudo ao grave; mesmo vocabulário, frase diferente.");
+        listen ("LK-12.J", "Robben Ford — \"Talk to Your Daughter\" (Talk to Your Daughter, 1988)",
+                "Blues menor com blue note e articulação jazzística; mesmo vocabulário, frase diferente.");
+
+        auto add = [&m] (Exercise e) { m.exercises.push_back (std::move (e)); return (int) m.exercises.size() - 1; };
+
+        // --- Harmonic programme (docs/MUSIC.md, Etapa 12) --------------------
+        // Same rule as Etapa 11: no exercise runs on a bare scale. Every
+        // exercise declares the bed it plays over, the cadence the topic teaches
+        // and its harmonic level. The stage walks P1 -> P3 -> P4/P5: static
+        // control, connection across a harmonic cell, then a full form.
+        auto bedOf = [] (const char* code) -> const course::harmony::BackingModelDef&
+        {
+            if (auto* found = course::harmony::findModel (juce::String (code)))
+                return *found;
+
+            static const course::harmony::BackingModelDef none { "H0", "sem base", {}, {}, false };
+            return none;
+        };
+
+        auto declareBed = [bedOf] (Exercise e, const char* modelCode, const char* cadenceCode, int level)
+        {
+            e.bedModelId = modelCode;
+            e.cadenceId = cadenceCode;
+            e.harmonicLevel = level;
+            e.harmony = course::harmony::timelineFor (bedOf (modelCode));
+            return e;
+        };
+
+        auto lickNotes = [&m] (const char* lickId)
+        {
+            for (const auto& l : m.licks)
+                if (l.id == juce::String (lickId))
+                    return l.notes;
+            return std::vector<int> {};
+        };
+
+        // The scale the topic teaches, when it is not the one the chord would
+        // suggest (the blues topics declare the blues scale). The declaration
+        // wins over the chord-scale default: the app must expect what the lesson
+        // teaches, and the student must not be failed for playing the blues.
+        auto declareScale = [] (Exercise e, std::initializer_list<int> scale)
+        {
+            if (scale.size() > 0)
+                for (auto& segment : e.harmony)
+                    segment.context.scalePitchClasses = std::vector<int> (scale);
+            return e;
+        };
+
+        // Exercise 1 — recognition and control: the topic's lick, which the
+        // exercise obliges, over a static centre.
+        auto control = [lickNotes, declareBed, declareScale] (const char* id, const char* title,
+                                                     const char* goal, const char* lickId,
+                                                     const char* topic, const char* modelCode,
+                                                     const char* cadenceCode, int level,
+                                                     std::initializer_list<int> scale = {})
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app reconhece as notas do lick sobre a base "
+                                                       "declarada, nota a nota."));
+            for (auto midi : lickNotes (lickId))
+                e.targets.push_back ({ midi, music::midiToNoteName (midi) });
+            e.lessonId = topic;
+            e.lickId = lickId;
+            return declareScale (declareBed (std::move (e), modelCode, cadenceCode, level), scale);
+        };
+
+        // Exercise 2 — application and connection: the arpeggios of the bed,
+        // chord by chord (the expected notes *are* the harmony).
+        auto connection = [declareBed, bedOf] (const char* id, const char* title, const char* goal,
+                                        const char* topic, const char* modelCode,
+                                        const char* cadenceCode, int level)
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app confere as notas do arpejo de cada acorde "
+                                                       "da base, na ordem em que a harmonia muda."));
+            e.lessonId = topic;
+
+            for (const auto& chord : bedOf (modelCode).chords)
+            {
+                auto tones = chord.pitchClasses;
+                std::sort (tones.begin(), tones.end(), [&chord] (int a, int b)
+                {
+                    return ((a - chord.rootPitchClass + 12) % 12)
+                             < ((b - chord.rootPitchClass + 12) % 12);
+                });
+
+                for (int pc : tones)
+                {
+                    const int midi = 60 + chord.rootPitchClass
+                                       + ((pc - chord.rootPitchClass + 12) % 12);
+                    e.targets.push_back ({ midi, music::midiToNoteName (midi) });
+                }
+            }
+
+            return declareBed (std::move (e), modelCode, cadenceCode, level);
+        };
+
+        // Exercise 3 — integration and autonomy: free improvisation over the
+        // declared form, each note judged against the chord in force.
+        auto integration = [declareBed, declareScale] (const char* id, const char* title,
+                                               const char* goal, const char* topic,
+                                               const char* modelCode, const char* cadenceCode,
+                                               int level, std::initializer_list<int> scale = {})
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app classifica cada nota tocada contra o "
+                                                       "acorde em vigor: repouso (acorde ou escala), "
+                                                       "tensão pedida, passagem cromática ou erro."));
+            e.lessonId = topic;
+            e.usesGrid = false;   // graded by note role against the form, not by the grid
+            auto declared = declareScale (declareBed (std::move (e), modelCode, cadenceCode, level), scale);
+
+            if (! declared.harmony.empty())
+                declared.restNotes = declared.harmony.front().context;
+
+            return declared;
+        };
+
+        // --- Topic A — arpejos maiores e menores (12.1) ----------------------
+        add (control ("EX-12.A.1", "Tocar o lick A sobre o vamp (controle)",
+                      "Tocar o arpejo menor de Lá do tópico sobre o vamp de Am7 (H1). O centro é "
+                      "estático: o trabalho é som, tempo e clareza na chegada.",
+                      "LK-12.A", "A", "H1", "C02", 1));
+        add (connection ("EX-12.A.2", "Arpejos de C7M e F7M (conexão)",
+                         "Tocar o arpejo de cada acorde da base H6 (C7M – F7M), na ordem da "
+                         "harmonia: o alvo muda quando o acorde muda.",
+                         "A", "H6", "C16", 3));
+        add (integration ("EX-12.A.3", "Improvisar sobre o II–V–I maior (integração)",
+                          "Improvisar sobre H8 (Dm7 – G7 – C7M) usando os arpejos dos três acordes "
+                          "como alvos e ligando um ao outro por grau conjunto.",
+                          "A", "H8", "C22", 4));
+
+        // --- Topic B — arpejos de tétrades (12.2) ---------------------------
+        add (control ("EX-12.B.1", "Tocar o lick B sobre C7M (controle)",
+                      "Tocar o arpejo de C7M com a sétima maior exposta sobre o vamp de C7M (H2); "
+                      "a sétima é a nota que diz que o acorde é de repouso.",
+                      "LK-12.B", "B", "H2", "C01", 1));
+        add (connection ("EX-12.B.2", "Arpejos de Am7 e F7M (conexão)",
+                         "Tocar a tétrade de cada acorde da base H7 (Am7 – F7M): o m7 pede a sétima "
+                         "menor, o 7M a sétima maior — a nota que muda é a sétima.",
+                         "B", "H7", "C18", 3));
+        add (integration ("EX-12.B.3", "Improvisar sobre o II–V–i menor (integração)",
+                          "Improvisar sobre H9 (Bm7(b5) – E7 – Am7) com as tétrades de cada acorde: "
+                          "a sétima do iiø resolve na terça do dominante.",
+                          "B", "H9", "C23", 4));
+
+        // --- Topic C — maneiras de arpejar e desmontagem (12.3/12.4) --------
+        add (control ("EX-12.C.1", "Tocar o lick C sobre o vamp (controle)",
+                      "Tocar o arpejo em grupos de três (A-C-E, C-E-A, E-A-C) sobre o vamp de Am7 "
+                      "(H1): o gesto sobe sem repetir a ordem.",
+                      "LK-12.C", "C", "H1", "C02", 1));
+        add (connection ("EX-12.C.2", "Arpejos de Am7 e D7 (conexão)",
+                         "Tocar o arpejo de cada acorde de H5 (Am7 – D7) em grupos de três: a mesma "
+                         "maneira, agora com dois alvos diferentes.",
+                         "C", "H5", "C16", 3));
+        add (integration ("EX-12.C.3", "Improvisar sobre o turnaround (integração)",
+                          "Improvisar sobre H10 (C7M – Am7 – Dm7 – G7) alternando arpejo completo e "
+                          "fragmento: desmontar o acorde em vez de recitá-lo.",
+                          "C", "H10", "C24", 4));
+
+        // --- Topic D — frases sobre pentatônicas (12.5) ---------------------
+        add (control ("EX-12.D.1", "Tocar o lick D sobre o vamp (controle)",
+                      "Tocar o motivo pentatônico do tópico sobre o vamp de Am7 (H1), com a "
+                      "chegada na tônica e silêncio depois da frase.",
+                      "LK-12.D", "D", "H1", "C02", 1));
+        add (connection ("EX-12.D.2", "Arpejos de Am7 e D7 (conexão)",
+                         "Tocar o arpejo de Am7 e de D7 (base H5): a pentatônica de Lá cobre o Am7 "
+                         "e o D7 pede a terça maior (F#).",
+                         "D", "H5", "C16", 3));
+        add (integration ("EX-12.D.3", "Improvisar sobre o blues maior (integração)",
+                          "Improvisar sobre o blues de 12 compassos em Lá (H12) com a escala de "
+                          "blues: motivo, silêncio e chegada em cada mudança de acorde.",
+                          "D", "H12", "C10", 5, { 9, 0, 2, 3, 4, 7 }));
+
+        // --- Topic E — frases sobre arpejos (12.6) --------------------------
+        add (control ("EX-12.E.1", "Tocar o lick E sobre o vamp (controle)",
+                      "Tocar o lick do tópico — arpejo até a quinta e condução por graus até a "
+                      "tônica — sobre o vamp de Am7 (H1).",
+                      "LK-12.E", "E", "H1", "C02", 1));
+        add (connection ("EX-12.E.2", "Arpejos de C7M e F7M (conexão)",
+                         "Tocar o arpejo de C7M e de F7M (base H6) escolhendo o alvo no acorde em "
+                         "vigor: a frase precisa chegar na nota do acorde.",
+                         "E", "H6", "C16", 3));
+        add (integration ("EX-12.E.3", "Improvisar sobre o blues jazzístico (integração)",
+                          "Improvisar sobre H14 (blues jazzístico em Fá) usando arpejos como alvos "
+                          "e a escala de blues de Fá como condução.",
+                          "E", "H14", "C30", 5, { 5, 8, 10, 11, 0, 3 }));
+
+        // --- Topic F — tensão e resolução (12.7) ----------------------------
+        add (control ("EX-12.F.1", "Tocar o lick F sobre o II–V–I (controle)",
+                      "Tocar a frase de tensão e resolução do tópico sobre H8 (Dm7 – G7 – C7M): a "
+                      "tensão (Fá) resolve por semitom no Mi.",
+                      "LK-12.F", "F", "H8", "C22", 4));
+        add (connection ("EX-12.F.2", "Arpejos de Bm7(b5), E7 e Am7 (conexão)",
+                         "Tocar o arpejo de cada acorde de H9 (II–V–i menor): a nona bemol do "
+                         "dominante é a tensão que resolve na terça do acorde menor.",
+                         "F", "H9", "C23", 4));
+        add (integration ("EX-12.F.3", "Improvisar sobre standard com modulação (integração)",
+                          "Improvisar sobre H16 (dois centros tonais): cada centro tem as suas "
+                          "tensões, e a resolução muda quando o tom muda.",
+                          "F", "H16", "C27", 7));
+
+        // --- Topic G — o exercício das dez frases (12.8) --------------------
+        add (control ("EX-12.G.1", "Tocar a frase-modelo sobre o vamp (controle)",
+                      "Tocar a frase-modelo das dez frases sobre o vamp de Am7 (H1), começando na "
+                      "sétima menor (Sol) em vez da tônica.",
+                      "LK-12.G", "G", "H1", "C02", 1));
+        add (connection ("EX-12.G.2", "Arpejos de Am7 e D7 (conexão)",
+                         "Tocar o arpejo de Am7 e de D7 (base H5): o desenho das dez frases "
+                         "permanece, e as notas-alvo acompanham o acorde.",
+                         "G", "H5", "C16", 3));
+        add (integration ("EX-12.G.3", "Improvisar as dez frases sobre o turnaround (integração)",
+                          "Improvisar sobre H10 (C7M – Am7 – Dm7 – G7) aplicando o método: cada "
+                          "volta da forma usa um recurso diferente.",
+                          "G", "H10", "C24", 4));
+
+        // --- Topic H — frases blues e cromatismos (12.9/12.10) --------------
+        add (control ("EX-12.H.1", "Tocar o lick H sobre o blues maior (controle)",
+                      "Tocar o lick de blues do tópico (terça menor, terça maior e blue note) "
+                      "sobre o blues maior de 12 compassos em Lá (H12).",
+                      "LK-12.H", "H", "H12", "C09", 5, { 9, 0, 1, 2, 3, 4, 7 }));
+        add (connection ("EX-12.H.2", "Arpejos do blues menor (conexão)",
+                         "Tocar o arpejo de cada acorde de H13 (blues menor em Lá): o Am7, o Dm7, o "
+                         "F7 e o E7, na ordem da forma.",
+                         "H", "H13", "C10", 5));
+        add (integration ("EX-12.H.3", "Improvisar sobre o blues jazzístico (integração)",
+                          "Improvisar sobre H14 com cromatismo controlado: a blue note de Fá "
+                          "entra de passagem e resolve na nota do acorde.",
+                          "H", "H14", "C29", 5, { 5, 8, 10, 11, 0, 3 }));
+
+        // --- Topic I — registro e canto (12.11/12.12) -----------------------
+        add (control ("EX-12.I.1", "Tocar o lick I descendo (controle)",
+                      "Tocar a descida do tópico (tônica aguda à tônica grave) sobre o vamp de Am7 "
+                      "(H1), articulando cada nota da descida.",
+                      "LK-12.I", "I", "H1", "C02", 1, { 9, 11, 0, 2, 4, 5, 7 }));
+        add (connection ("EX-12.I.2", "Arpejos de Dm7 e G7 (conexão)",
+                         "Tocar o arpejo de Dm7 e de G7 (base H4) em dois registros: a pergunta no "
+                         "grave, a resposta no agudo.",
+                         "I", "H4", "C15", 3));
+        add (integration ("EX-12.I.3", "Improvisar sobre a progressão fusion (integração)",
+                          "Improvisar sobre H17 (Am9 – D13 – Gmaj9 – Cmaj9) trocando de registro "
+                          "a cada acorde, sem perder o alvo.",
+                          "I", "H17", "C21", 4));
+
+        // --- Topic J — vocabulário por estilos (12.13) ----------------------
+        add (control ("EX-12.J.1", "Tocar o lick J sobre o blues menor (controle)",
+                      "Tocar o lick de blues menor (com a blue note) sobre o blues menor de 12 "
+                      "compassos em Lá (H13).",
+                      "LK-12.J", "J", "H13", "C10", 5, { 9, 0, 2, 3, 4, 7 }));
+        add (connection ("EX-12.J.2", "Arpejos da progressão fusion (conexão)",
+                         "Tocar o arpejo de cada acorde de H17 (Am9 – D13 – Gmaj9 – Cmaj9): as "
+                         "extensões mudam a nota-alvo de cada centro.",
+                         "J", "H17", "C21", 4));
+        add (integration ("EX-12.J.3", "Improvisar sobre a forma AABA (integração)",
+                          "Improvisar sobre H15 (forma AABA de 32 compassos) mantendo o mesmo "
+                          "vocabulário de estilo do começo ao fim.",
+                          "J", "H15", "C24", 6));
+
+        // The gate closes the module: the topic J lick on the grid at the target
+        // BPM (REQ-009 accuracy + REQ-015 grid) over the module's own blues.
+        auto& gate = m.exercises.emplace_back (control (
+            "GATE-12", "Desafio de gate — lick blues sobre a grade",
+            "Tocar o lick do tópico J (blues menor com blue note) sobre o blues menor em Lá "
+            "(H13) a 104 BPM, na grade do metrônomo.",
+            "LK-12.J", "J", "H13", "C10", 5, { 9, 0, 2, 3, 4, 7 }));
+        gate.isGate = true;
+        gate.targetBpm = 104;
+        gate.usesGrid = true;
+
+        m.gateChallenge = juce::String::fromUTF8 (
+            "Tocar o lick do tópico J (blues menor com a blue note) sobre o blues menor de 12 "
+            "compassos em Lá a 104 BPM, na grade do metrônomo, com ≥90% de acerto e "
+            "on_grid_ratio ≥ 0,82. O gate prova a frase do vocabulário e o tempo juntos.");
+
+        // Pattern and links the module must cite (REQ-007, REQ-010).
+        m.practice.patternId = "PTN-A-TRIAD";
+        m.practice.patternUse = juce::String::fromUTF8 (
+            "O arpejo é o material central do módulo (PTN-A-TRIAD para as tríades e "
+            "PTN-A-DROP2 para as tétrades): a frase nasce do arpejo do acorde e usa a "
+            "escala como condução (PTN-M-SCALE). O lick do tópico C percorre o arpejo em "
+            "grupos de três (PTN-M-3) e o do tópico F alterna repouso e tensão (PTN-M-REST).");
+        m.practice.guitarists = { "Wes Montgomery", "Joe Pass", "Robben Ford" };
+
+        // Curated apostilas (REQ-006); see docs/MUSIC.md.
+        m.sources = {
+            "pdf-fraseado-melodico",
+            "pdf-mozart-mello-improvisacion-pop",
+            "pdf-mozart-mello-livroestudosdeguitarra4em1",
+            "pdf-desvendando-os-segredos-da-guitarra-fusion",
+        };
+
+        return m;
+    }
+
+    // Modules 13..20 exist as placeholders so the list is honest about what is
     // coming (ADR 0005): level, target BPM and alignment come from MUSIC.md.
     CourseModule makePlaceholder (int number, const char* title, int level,
                                   int targetBpm, float onGridTarget)
@@ -5626,7 +6068,7 @@ const std::vector<CourseModule>& ModuleCatalog::getModules()
         makeModule9(),
         makeModule10(),
         makeModule11(),
-        makePlaceholder (12, "Blues menor",                         5, 104,  0.82f),
+        makeModule12(),
         makePlaceholder (13, "Blues (variações)",                   5, 108,  0.82f),
         makePlaceholder (14, "Blues (aplicação)",                   5, 112,  0.82f),
         makePlaceholder (15, "Standards com modulação",             6, 120,  0.82f),

@@ -3793,6 +3793,331 @@ def d_m11_partitura_j():
                        ("A", 4, None)],
                       "Lick J: repouso e tensao (a sexta como cor) sobre o vamp")
 
+# --------------------------------------------------------------------------
+# Modulo 12 — Arpejos, vocabulario e cultura de frases (Etapa 12).
+# --------------------------------------------------------------------------
+def _m12_rows(d, top, rows, height=58, gap=8, cols=(0, 300, 700, 980),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=20):
+    rows_box(d, top, rows, height=height, gap=gap, cols=cols,
+             colors=colors, font_size=font_size)
+
+
+def d_m12_arpejos_maior_menor():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Arpejos de La maior e de La menor: a terca decide a cor")
+    y = subtitle(d, "Mesma tonica (La) e mesma quinta (Mi); a terca muda de C# (maior) para C (menor).", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 300,
+              n_frets=12, start_fret=0, show_notes=True, highlight={9, 1, 4}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 300)
+    d.text((MARGIN, h - 132), "Ciano: notas comuns aos dois arpejos (La e Mi).",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 96), "Roxo (tonica) + destaque em C# (terca maior) = arpejo maior: A - C# - E.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 60), "Com C natural no lugar de C# = arpejo menor: A - C - E.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m12_tetrades():
+    h = 700
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "As cinco tetrades sobre Do")
+    y = subtitle(d, "A terca decide maior ou menor, a quinta decide justa ou diminuta, a setima decide repouso ou tensao.", y)
+    _m12_rows(d, y + 26,
+              [["Tetrade", "Notas", "Funcao", "Sensacao"],
+               ["C7M", "C E G B", "tonica, repouso", "estavel"],
+               ["C7", "C E G Bb", "dominante, tensao", "pede resolucao"],
+               ["Cm7", "C Eb G Bb", "subdominante menor", "interna"],
+               ["Cm7(b5)", "C Eb Gb Bb", "ii do menor", "suspensa"],
+               ["Cº7", "C Eb Gb Bbb", "passagem", "dramatica"]],
+              height=62, gap=8, cols=(0, 250, 560, 900),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=21)
+    d.text((W / 2, h - 62), "A setima e a nota que diz se o acorde chegou (7M) ou se pede para resolver (7m).",
+           font=font(20, True), fill=GOLD, anchor="mm")
+    return img
+
+
+def d_m12_maneiras_arpejar():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "As mesmas quatro notas, quatro gestos")
+    y = subtitle(d, "A ordem das notas e uma decisao musical: cada direcao produz um efeito diferente.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 280,
+              n_frets=12, start_fret=0, show_notes=True, highlight={9, 0, 4, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 280)
+    _m12_rows(d, y + 360,
+              [["Maneira", "Ordem", "Efeito"],
+               ["Ascendente", "1 - 3 - 5 (- 7)", "apresenta o acorde"],
+               ["Descendente", "(7 -) 5 - 3 - 1", "pousa, ganha peso"],
+               ["Grupos de tres", "1-3-5, 3-5-7, 5-7-1", "movimento continuo"],
+               ["Saltos", "1 - 5 - 3 - 7", "som aberto"]],
+              height=54, gap=6, cols=(0, 340, 780),
+              colors=(ACCENT, TXT, CYAN), font_size=20)
+    return img
+
+
+def d_m12_frases_pentatonicas():
+    h = 700
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Frase sobre a pentatonica: motivo e nota de chegada")
+    y = subtitle(d, "A pentatonica menor de La (A C D E G); a chegada e sempre uma nota do acorde.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 280,
+              n_frets=12, start_fret=0, show_notes=True, highlight={9, 0, 2, 4, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 280)
+    d.text((MARGIN, h - 128), "Motivo = 2 a 5 notas com ritmo proprio e uma chegada.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 92), "Repetir o gesto em alturas diferentes cria sequencia reconhecivel.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 56), "Silencio faz parte: toque a metade do que pensou e escute o resto.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m12_frases_arpejos():
+    h = 700
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Frase sobre arpejo: o alvo no tempo forte")
+    y = subtitle(d, "Tres notas do arpejo (alvo) e duas da escala (conducao); o alvo cai no tempo forte.", y)
+    _m12_rows(d, y + 30,
+              [["Compasso", "Alvo (nota do acorde)", "Conducao", "Aproximacao"],
+               ["1 (Am7)", "C (3m)", "A - C - E", "grau conjunto"],
+               ["2 (D7)", "F# (3M)", "D - F# - A", "cromatismo"],
+               ["3 (Am7)", "E (5J)", "E - D - C", "salto"]],
+              height=64, gap=8, cols=(0, 360, 700, 960),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=21)
+    d.text((MARGIN, h - 210), "Tres do arpejo + dois da escala: a frase ganha movimento e mantem a harmonia.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 174), "Mudou o acorde? Muda o alvo: Am7 pede C (3m), D7 pede F# (3M).",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 138), "Cromatismo sempre resolve no alvo; sem resolucao, vira erro.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    d.text((MARGIN, h - 96), "Sem alvo nao ha frase; sem conducao nao ha musica.",
+           font=font(22, True), fill=TXT, anchor="la")
+    return img
+
+
+def d_m12_tensao_resolucao():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Tensao e resolucao sobre o II-V-I")
+    y = subtitle(d, "A tensao aparece no meio da frase e o repouso chega no acorde seguinte.", y)
+    _m12_rows(d, y + 26,
+              [["Nota", "Sobre", "Categoria", "Resolucao"],
+               ["1, 3, 5", "qualquer acorde", "repouso", "nao precisa"],
+               ["7M / 7m", "maj7, m7, 7", "repouso", "nao precisa"],
+               ["9, 13", "com extensao", "tensao pedida", "grau ou salto"],
+               ["11", "dominante, m7", "tensao pedida", "resolve na 3a"],
+               ["b9, #11, b13", "dominante alterado", "tensao pedida", "por semitom"],
+               ["fora de tudo", "qualquer", "erro (REQ-012)", "nao use"]],
+              height=56, gap=6, cols=(0, 320, 640, 940),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=20)
+    d.text((MARGIN, h - 132), "Frase modelo: A - C - F (tensao) - E (resolucao) - D - B - C (repouso).",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 92), "A tensao precisa de tempo audivel: no minimo uma colcheia antes de resolver.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 56), "Terminar em tensao e um recurso: adia a resolucao para o compasso seguinte.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m12_dez_frases():
+    h = 820
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "O exercicio das dez frases: um recurso por frase")
+    y = subtitle(d, "Dez frases sobre a mesma progressao; nenhuma pode ser a anterior com uma nota trocada.", y)
+    _m12_rows(d, y + 22,
+              [["#", "Recurso", "Como soa"],
+               ["1", "motivo repetido tres vezes", "insistente"],
+               ["2", "motivo com variacao na 3a repeticao", "previsivel e surpreendente"],
+               ["3", "arpejo do acorde no tempo forte", "clara"],
+               ["4", "pentatonica com chegada na tonica", "cantavel"],
+               ["5", "tensao no meio, resolucao no fim", "expressiva"],
+               ["6", "frase curta com muito silencio", "confiante"],
+               ["7", "nota longa e descida lenta", "dramatica"],
+               ["8", "cromatismo preparando o alvo", "jazzistica"],
+               ["9", "salto de registro", "ampla"],
+               ["10", "frase que termina em tensao", "aberta"]],
+              height=50, gap=5, cols=(0, 360, 900),
+              colors=(ACCENT, TXT, CYAN), font_size=19)
+    return img
+
+
+def d_m12_frases_blues():
+    h = 720
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "A escala de blues de La e as suas tensoes")
+    y = subtitle(d, "1 b3 4 b5 5 b7: a quinta diminuta (b5) e a blue note — tensao que resolve.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 280,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={9, 0, 2, 3, 4, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 280)
+    d.text((MARGIN, h - 132), "Cromatico de aproximacao: b3 desliza para 3 (C -> C#) na mesma corda.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 96), "Blue note (Eb) entra de passagem entre D e E e resolve.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 60), "Cromatismo que chega e sai e linguagem; que fica solto e erro.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m12_registro_direcao():
+    h = 700
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Registro: agudo para grave e vice-versa")
+    y = subtitle(d, "A mesma frase no grave e no agudo soa como duas vozes; o canto liga ouvido e dedo.", y)
+    _m12_rows(d, y + 30,
+              [["Uso", "Como fazer", "Efeito"],
+               ["Mudanca de oitava", "mesma frase, uma oitava acima", "mesma ideia, outra cor"],
+               ["Pergunta e resposta", "grave pergunta, agudo responde", "dialogo entre vozes"],
+               ["Salto de registro", "grave comeca, agudo conclui", "amplidao, climax"],
+               ["Descida apoiada", "agudo comeca, grave conclui", "peso, conclusao"]],
+              height=60, gap=8, cols=(0, 300, 800),
+              colors=(ACCENT, TXT, CYAN), font_size=20)
+    d.text((MARGIN, h - 200), "Na descida a mao recua: mantenha o polegar como referencia e articule cada nota.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 164), "Ligue os registros pela nota comum: repita a nota e continue.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 128), "Cante antes de tocar; cante junto; depois improvise cantando.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    d.text((MARGIN, h - 86), "Descida sem apoio soa como desistencia: de a ela uma chegada.",
+           font=font(22, True), fill=TXT, anchor="la")
+    return img
+
+
+def d_m12_vocabulario_estilos():
+    h = 780
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "O mesmo vocabulario em seis estilos")
+    y = subtitle(d, "O material e parecido; o gesto muda. Escolher o gesto e escolher o estilo.", y)
+    _m12_rows(d, y + 24,
+              [["Estilo", "Material", "Gesto", "Tensao"],
+               ["blues", "pentatonica, blues scale", "pergunta e resposta", "b3/3, b5"],
+               ["rock", "pentatonica, modos", "motivo, bend", "b5, 9"],
+               ["funk/soul", "triades, 9, 7", "ritmo e acento", "9, 13"],
+               ["bossa/MPB", "acordes estendidos", "economia, canto", "9, 11, 13"],
+               ["jazz", "tetrades, bop scales", "cromatismo preparado", "b9, #11, b13"],
+               ["fusion", "modos, quartais", "saltos, registro", "#11, 13"]],
+              height=62, gap=8, cols=(0, 320, 620, 960),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=21)
+    d.text((W / 2, h - 66), "Escute a base antes: estilo, espaco e tensao aceitavel definem o vocabulario.",
+           font=font(21, True), fill=GOLD, anchor="mm")
+    return img
+
+
+def d_m12_partitura_a():
+    return _score_image("m12_partitura_a",
+                        [("A", 4, None), ("C", 5, None), ("E", 5, None), ("A", 5, None),
+                         ("E", 5, None), ("C", 5, None), ("A", 4, None)],
+                        "Lick A: arpejo menor de La")
+
+
+def d_m12_partitura_b():
+    return _score_image("m12_partitura_b",
+                        [("C", 5, None), ("E", 5, None), ("G", 5, None), ("B", 5, None),
+                         ("G", 5, None), ("E", 5, None), ("C", 5, None)],
+                        "Lick B: arpejo de C7M (setima maior)")
+
+
+def d_m12_partitura_c():
+    return _score_image("m12_partitura_c",
+                        [("A", 4, None), ("C", 5, None), ("E", 5, None), ("C", 5, None),
+                         ("E", 5, None), ("A", 5, None), ("E", 5, None), ("A", 5, None),
+                         ("C", 6, None)],
+                        "Lick C: arpejo em grupos de tres")
+
+
+def d_m12_partitura_d():
+    return _score_image("m12_partitura_d",
+                        [("A", 4, None), ("C", 5, None), ("D", 5, None), ("E", 5, None),
+                         ("G", 5, None), ("A", 5, None), ("G", 5, None), ("E", 5, None),
+                         ("D", 5, None), ("C", 5, None), ("A", 4, None)],
+                        "Lick D: motivo pentatonico")
+
+
+def d_m12_partitura_e():
+    return _score_image("m12_partitura_e",
+                        [("A", 4, None), ("C", 5, None), ("E", 5, None), ("D", 5, None),
+                         ("C", 5, None), ("B", 4, None), ("A", 4, None)],
+                        "Lick E: arpejo e conducao")
+
+
+def d_m12_partitura_f():
+    return _score_image("m12_partitura_f",
+                        [("A", 4, None), ("C", 5, None), ("F", 5, None), ("E", 5, None),
+                         ("D", 5, None), ("B", 4, None), ("C", 5, None)],
+                        "Lick F: tensao (Fa) e resolucao (Mi)")
+
+
+def d_m12_partitura_g():
+    return _score_image("m12_partitura_g",
+                        [("G", 4, None), ("A", 4, None), ("C", 5, None), ("D", 5, None),
+                         ("E", 5, None), ("D", 5, None), ("C", 5, None), ("A", 4, None)],
+                        "Lick G: frase-modelo das dez frases")
+
+
+def d_m12_partitura_h():
+    return _score_image("m12_partitura_h",
+                        [("A", 4, None), ("C", 5, None), ("C", 5, "#"), ("E", 5, None),
+                         ("E", 5, "b"), ("C", 5, "#"), ("C", 5, None), ("A", 4, None)],
+                        "Lick H: blues com terça maior e blue note")
+
+
+def d_m12_partitura_i():
+    return _score_image("m12_partitura_i",
+                        [("A", 5, None), ("G", 5, None), ("F", 5, None), ("E", 5, None),
+                         ("D", 5, None), ("C", 5, None), ("B", 4, None), ("A", 4, None)],
+                        "Lick I: descida do agudo ao grave")
+
+
+def d_m12_partitura_estilos():
+    return _score_image("m12_partitura_estilos",
+                        [("C", 5, None), ("A", 4, None), ("G", 4, None), ("B", 4, None),
+                         ("A", 4, None)],
+                        "Vocabulario de funk: terca, setima e nona")
+
+
+def d_m12_partitura_j():
+    return _score_image("m12_partitura_j",
+                        [("A", 4, None), ("C", 5, None), ("D", 5, None), ("E", 5, "b"),
+                         ("D", 5, None), ("C", 5, None), ("A", 4, None)],
+                        "Lick J: blues menor com blue note")
+
+
+DIAGRAMS.update({
+    "m12_arpejos_maior_menor": d_m12_arpejos_maior_menor,
+    "m12_tetrades": d_m12_tetrades,
+    "m12_maneiras_arpejar": d_m12_maneiras_arpejar,
+    "m12_frases_pentatonicas": d_m12_frases_pentatonicas,
+    "m12_frases_arpejos": d_m12_frases_arpejos,
+    "m12_tensao_resolucao": d_m12_tensao_resolucao,
+    "m12_dez_frases": d_m12_dez_frases,
+    "m12_frases_blues": d_m12_frases_blues,
+    "m12_registro_direcao": d_m12_registro_direcao,
+    "m12_vocabulario_estilos": d_m12_vocabulario_estilos,
+    "m12_partitura_a": d_m12_partitura_a,
+    "m12_partitura_b": d_m12_partitura_b,
+    "m12_partitura_c": d_m12_partitura_c,
+    "m12_partitura_d": d_m12_partitura_d,
+    "m12_partitura_e": d_m12_partitura_e,
+    "m12_partitura_f": d_m12_partitura_f,
+    "m12_partitura_g": d_m12_partitura_g,
+    "m12_partitura_h": d_m12_partitura_h,
+    "m12_partitura_i": d_m12_partitura_i,
+    "m12_partitura_estilos": d_m12_partitura_estilos,
+    "m12_partitura_j": d_m12_partitura_j,
+})
+
 
 DIAGRAMS.update({
     "m11_desenhos_regioes": d_m11_desenhos_regioes,

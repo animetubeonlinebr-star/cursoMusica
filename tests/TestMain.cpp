@@ -4253,6 +4253,459 @@ void testModule11()
            "the last-resort bed is A minor");
 }
 
+// Module 12 — arpejos, vocabulário e cultura de frases (Etapa 12). Mirrors
+// testModule11: the module must teach, declare the harmonic programme and be
+// verifiable, not just list exercises.
+void testModule12()
+{
+    std::cout << "Module12\n";
+    using namespace cursomusica;
+
+    const auto* m12 = ModuleCatalog::findModule (12);
+    check (m12 != nullptr, "module 12 exists");
+    if (m12 == nullptr)
+        return;
+
+    check (m12->implemented, "module 12 is implemented");
+    check (m12->number == 12, "module 12 has number 12");
+    check (m12->usesTempo, "module 12 uses a BPM target");
+    check (m12->targetBpm == 104, "module 12 target BPM is 104 (MUSIC.md)");
+    check (m12->level == 5, "module 12 is level 5 (MUSIC.md)");
+    check (m12->onGridTarget > 0.81f && m12->onGridTarget < 0.83f,
+           "module 12 on_grid_ratio target is 0.82 (MUSIC.md)");
+    check (m12->objective.containsIgnoreCase ("vocabul")
+               || m12->objective.containsIgnoreCase ("frases"),
+           "module 12 objective is about building vocabulary, not running scales");
+    check (m12->lessons.size() == 10, "module 12 has ten topics (A..J)");
+    check (m12->lessons.front().id == "A" && m12->lessons.back().id == "J",
+           "module 12 topics run A..J in order");
+
+    // The thirteen contents of Etapa 12 must all be covered by the ten topics:
+    // arpejos maiores/menores, tétrades, maneiras de arpejar, desmontagem,
+    // frases sobre pentatônicas, frases sobre arpejos, tensão e resolução, dez
+    // frases, frases blues, cromatismos, agudo/grave, tocar e cantar, estilos.
+    {
+        struct Expected { const char* topic; const char* keyword; };
+        const std::vector<Expected> expected {
+            { "A", "maiores e menores" }, { "B", "trades" }, { "C", "maneiras de arpejar" },
+            { "D", "pentat" },      { "E", "frases sobre arpejos" }, { "F", "tens" },
+            { "G", "dez frases" },        { "H", "blues" },       { "I", "cantar" },
+            { "J", "estilos" },
+        };
+        for (const auto& item : expected)
+        {
+            const LessonBlock* block = nullptr;
+            for (const auto& lesson : m12->lessons)
+                if (lesson.id == item.topic)
+                    block = &lesson;
+            check (block != nullptr, juce::String ("module 12 has topic ") + item.topic);
+            if (block != nullptr)
+                check (block->title.containsIgnoreCase (item.keyword),
+                       juce::String ("topic ") + item.topic + " covers '" + item.keyword + "'");
+        }
+    }
+
+    // One lick per topic (module 11 rule, kept): notes, guitarist, pattern, tab.
+    check (m12->licks.size() == 10, "module 12 has one lick per topic");
+    for (const auto& topic : m12->lessons)
+    {
+        const Lick* found = nullptr;
+        for (const auto& l : m12->licks)
+            if (l.id == juce::String ("LK-12.") + topic.id)
+                found = &l;
+        check (found != nullptr, juce::String ("topic ") + topic.id + " has a lick");
+        if (found == nullptr)
+            continue;
+
+        check (! found->notes.empty(), juce::String ("lick ") + found->id + " carries notes to play");
+        check (found->guitarist.isNotEmpty(), juce::String ("lick ") + found->id + " cites a guitarist (REQ-007)");
+        check (found->patternId.isNotEmpty(), juce::String ("lick ") + found->id + " cites a pattern (REQ-010)");
+        check (found->source.isNotEmpty(), juce::String ("lick ") + found->id + " cites a curated apostila (REQ-006)");
+        check (course::patternSignatureHolds (found->patternId, found->notes),
+               juce::String ("lick ") + found->id + " plays the pattern it cites (" + found->patternId + ")");
+
+        // Listening reference (Decision A): the same vocabulary, never the same
+        // phrase; the album/year are verified facts, the excerpt is still pending.
+        check (found->referenceSong.isNotEmpty(), juce::String ("lick ") + found->id + " names a listening reference");
+        check (found->referenceSong.contains ("(") && found->referenceSong.contains (")"),
+               juce::String ("lick ") + found->id + " names the album/year of the reference");
+        check (found->referenceNote.containsIgnoreCase ("mesmo vocabul")
+                   || found->referenceNote.containsIgnoreCase ("mesmo desenho"),
+               juce::String ("lick ") + found->id + " states it is the same vocabulary, not the same phrase");
+        check (found->referenceExcerptPending,
+               juce::String ("lick ") + found->id + " is flagged while the excerpt is unmapped");
+    }
+
+    // Every pattern a lick cites is defined by the course (docs/MUSIC.md §1).
+    {
+        const juce::StringArray catalogue { "PTN-M-3", "PTN-M-4", "PTN-M-SCALE",
+                                            "PTN-M-3rds", "PTN-M-4ths", "PTN-M-TRIQ",
+                                            "PTN-M-P31", "PTN-M-SKIP", "PTN-M-REST",
+                                            "PTN-A-TRIAD", "PTN-A-DROP2", "PTN-A-DROP3" };
+        for (const auto& lick : m12->licks)
+            check (catalogue.contains (lick.patternId),
+                   juce::String ("lick ") + lick.id + " cites a catalogued pattern id");
+    }
+
+    // The tab is the written reading of the phrase: every fret on the named
+    // string must be exactly the note the app plays and expects.
+    {
+        const auto openStringMidi = [] (juce::juce_wchar name) -> int
+        {
+            switch (name)
+            {
+                case 'e': return 64;
+                case 'B': return 59;
+                case 'G': return 55;
+                case 'D': return 50;
+                case 'A': return 45;
+                case 'E': return 40;
+                default:  return -1;
+            }
+        };
+
+        for (const auto& lick : m12->licks)
+        {
+            const auto tab = lick.tab.trim();
+            check (tab.length() > 4 && tab[1] == '|',
+                   juce::String ("lick ") + lick.id + " writes a single-string tab");
+            if (tab.length() <= 4 || tab[1] != '|')
+                continue;
+
+            const int openMidi = openStringMidi (tab[0]);
+            check (openMidi > 0, juce::String ("lick ") + lick.id + " names a real string");
+
+            std::vector<int> frets;
+            for (const auto& token : juce::StringArray::fromTokens (
+                     tab.fromFirstOccurrenceOf ("|", false, false).replace ("|", "-"), "-", ""))
+                if (token.isNotEmpty())
+                    frets.push_back (token.getIntValue());
+
+            check ((int) frets.size() == (int) lick.notes.size(),
+                   juce::String ("lick ") + lick.id + " tab has one fret per note");
+            if ((int) frets.size() == (int) lick.notes.size())
+                for (size_t i = 0; i < frets.size(); ++i)
+                    check (openMidi + frets[i] == lick.notes[i],
+                           juce::String ("lick ") + lick.id + " tab fret "
+                               + juce::String ((int) i) + " is the note the app plays");
+        }
+    }
+
+    // Every topic has three exercises (P1 -> P2 -> P3+), all played, and the
+    // first one obliges the topic's lick.
+    check (m12->exercises.size() >= 30, "module 12 lists a full exercise set");
+    for (const auto& topic : m12->lessons)
+    {
+        int count = 0;
+        bool obligesLick = false;
+        for (const auto& e : m12->exercises)
+            if (e.lessonId == topic.id)
+            {
+                ++count;
+                if (e.lickId == juce::String ("LK-12.") + topic.id)
+                    obligesLick = true;
+            }
+        check (count >= 3, juce::String ("topic ") + topic.id + " has at least three exercises");
+        check (count <= 5, juce::String ("topic ") + topic.id + " has at most five exercises");
+        check (obligesLick, juce::String ("topic ") + topic.id + " obliges its lick in an exercise");
+    }
+
+    for (const auto& e : m12->exercises)
+    {
+        check (e.lessonId.isNotEmpty(), "exercise " + e.id + " is tied to a topic");
+        check (! e.isQuiz(), "exercise " + e.id + " is not a quiz (module 12 is played)");
+        const bool playable = ! e.targets.empty() || ! e.chordPitchClasses.empty()
+                                || ! e.chordProgression.empty() || e.isImprovisation();
+        check (playable, "exercise " + e.id + " is playable/verifiable by the app");
+        if (! e.isGate)
+            check (e.id.startsWith ("EX-12."), "exercise " + e.id + " follows EX-12.<topico>.<n>");
+    }
+
+    // The lick exercise plays exactly the lick notes.
+    for (const auto& topic : m12->lessons)
+    {
+        const Exercise* lickExercise = nullptr;
+        for (const auto& e : m12->exercises)
+            if (e.lessonId == topic.id && e.lickId == juce::String ("LK-12.") + topic.id)
+                lickExercise = &e;
+        if (lickExercise == nullptr)
+            continue;
+
+        const Lick* lk = nullptr;
+        for (const auto& l : m12->licks)
+            if (l.id == lickExercise->lickId)
+                lk = &l;
+        check (lk != nullptr, juce::String ("the lick exercise of topic ") + topic.id + " finds its lick");
+        if (lk != nullptr)
+        {
+            std::vector<int> targetMidi;
+            for (const auto& t : lickExercise->targets)
+                targetMidi.push_back (t.midi);
+            check (targetMidi == lk->notes,
+                   juce::String ("the lick exercise of topic ") + topic.id
+                       + " obliges exactly the lick notes");
+        }
+    }
+
+    // --- Improvisation programme (docs/MUSIC.md, Etapa 12) ----------------
+    {
+        for (const auto& e : m12->exercises)
+        {
+            check (e.bedModelId.isNotEmpty(),
+                   "exercise " + e.id + " declares its backing model (no bare scale)");
+            const auto* model = course::harmony::findModel (e.bedModelId);
+            check (model != nullptr,
+                   "exercise " + e.id + " declares a catalogued backing model (" + e.bedModelId + ")");
+            const auto* cadence = course::harmony::findCadence (e.cadenceId);
+            check (cadence != nullptr,
+                   "exercise " + e.id + " declares a catalogued cadence (" + e.cadenceId + ")");
+            check (e.harmonicLevel >= 1 && e.harmonicLevel <= 7,
+                   "exercise " + e.id + " declares a harmonic level P1..P7");
+            check (! e.harmony.empty(), "exercise " + e.id + " carries the form it is judged against");
+
+            // The cadence the topic teaches must be one the bed can deliver.
+            if (model != nullptr && cadence != nullptr)
+            {
+                const auto compatible = course::harmony::compatibleCadences (e.bedModelId);
+                check (std::find (compatible.begin(), compatible.end(), e.cadenceId) != compatible.end(),
+                       "exercise " + e.id + " cites a cadence its bed can deliver ("
+                           + e.bedModelId + " / " + e.cadenceId + ")");
+            }
+
+            // The bed the student hears is the declared model, chord by chord.
+            const auto bed = course::backingArrangementFor (*m12, e);
+            if (model != nullptr)
+            {
+                bool same = bed.chords.size() == model->chords.size();
+                if (same)
+                    for (std::size_t i = 0; i < model->chords.size(); ++i)
+                    {
+                        auto played = bed.chords[i].pitchClasses;
+                        auto declaredChord = model->chords[i].pitchClasses;
+                        std::sort (played.begin(), played.end());
+                        std::sort (declaredChord.begin(), declaredChord.end());
+                        if (played != declaredChord)
+                            same = false;
+                    }
+                check (same, "exercise " + e.id + " plays exactly the bed it declares (" + e.bedModelId + ")");
+
+                bool sameForm = e.harmony.size() == model->chords.size();
+                if (sameForm)
+                    for (std::size_t i = 0; i < model->chords.size(); ++i)
+                        if (e.harmony[i].context.chordPitchClasses != model->chords[i].pitchClasses)
+                            sameForm = false;
+                check (sameForm, "exercise " + e.id + " grades against the declared form (" + e.bedModelId + ")");
+            }
+        }
+    }
+
+    // The (bed, cadence) pairs follow the Etapa 12 table of the programme.
+    {
+        struct Cell { const char* topic; const char* bed; const char* cadence; };
+        const std::vector<Cell> cells {
+            { "A", "H1", "C02" },  { "A", "H6", "C16" },  { "A", "H8", "C22" },
+            { "B", "H2", "C01" },  { "B", "H7", "C18" },  { "B", "H9", "C23" },
+            { "C", "H1", "C02" },  { "C", "H5", "C16" },  { "C", "H10", "C24" },
+            { "D", "H1", "C02" },  { "D", "H5", "C16" },  { "D", "H12", "C10" },
+            { "E", "H1", "C02" },  { "E", "H6", "C16" },  { "E", "H14", "C30" },
+            { "F", "H8", "C22" },  { "F", "H9", "C23" },  { "F", "H16", "C27" },
+            { "G", "H1", "C02" },  { "G", "H5", "C16" },  { "G", "H10", "C24" },
+            { "H", "H12", "C09" }, { "H", "H13", "C10" }, { "H", "H14", "C29" },
+            { "I", "H1", "C02" },  { "I", "H4", "C15" },  { "I", "H17", "C21" },
+            { "J", "H13", "C10" }, { "J", "H17", "C21" }, { "J", "H15", "C24" },
+        };
+
+        for (const auto& cell : cells)
+        {
+            const Exercise* chosen = nullptr;
+            for (const auto& e : m12->exercises)
+                if (e.lessonId == cell.topic && e.bedModelId == cell.bed && ! e.isGate)
+                    chosen = &e;
+
+            check (chosen != nullptr,
+                   juce::String ("topic ") + cell.topic + " uses the bed " + cell.bed
+                       + " the Etapa 12 table prescribes");
+            if (chosen != nullptr)
+                check (chosen->cadenceId == cell.cadence,
+                       juce::String ("topic ") + cell.topic + " exercise over " + cell.bed
+                           + " cites the cadence " + cell.cadence);
+        }
+    }
+
+    // The harmonic level is the difficulty of the form, so it is a function of
+    // the bed: one chord is P1, two chords P3, a cycle of three to five chords
+    // P4, the twelve-bar blues P5, a full form P6 and a modulating form P7. The
+    // stage walks P1 -> P3 -> P4/P5 and never ends easier than it starts.
+    auto expectedLevel = [] (const course::harmony::BackingModelDef& model)
+    {
+        const int chords = (int) model.chords.size();
+        if (chords <= 1) return 1;
+        if (chords == 2) return 3;
+        if (chords <= 5) return 4;
+        if (chords == 12) return 5;
+        return model.code == "H16" ? 7 : 6;
+    };
+
+    for (const auto& e : m12->exercises)
+        if (const auto* model = course::harmony::findModel (e.bedModelId))
+            check (e.harmonicLevel == expectedLevel (*model),
+                   "exercise " + e.id + " declares the level its bed has (P"
+                       + juce::String (expectedLevel (*model)) + ")");
+    for (const auto& topic : m12->lessons)
+    {
+        std::vector<int> levels;
+        for (const auto& e : m12->exercises)
+            if (e.lessonId == topic.id && ! e.isGate)
+                levels.push_back (e.harmonicLevel);
+
+        check ((int) levels.size() == 3, juce::String ("topic ") + topic.id + " has three exercises");
+        if ((int) levels.size() != 3)
+            continue;
+
+        check (levels.back() >= levels.front(),
+               juce::String ("topic ") + topic.id + " ends at least as hard as it starts");
+        check (levels.back() >= 4,
+               juce::String ("topic ") + topic.id + " ends on a form (P4 or harder)");
+    }
+
+    // The notes an exercise expects must fit the harmony it declares under them.
+    for (const auto& e : m12->exercises)
+    {
+        if (e.targets.empty())
+            continue;
+
+        std::vector<int> allowed;
+        for (const auto& segment : e.harmony)
+            for (int pc : segment.context.scalePitchClasses)
+                allowed.push_back (pc);
+
+        bool fits = true;
+        for (const auto& target : e.targets)
+            if (std::find (allowed.begin(), allowed.end(), target.midi % 12) == allowed.end())
+                fits = false;
+
+        check (fits, "exercise " + e.id + " plays only notes the declared harmony accepts");
+    }
+
+    // Improvisation exercises (REQ-011/REQ-012) are graded by note role against
+    // the form and are not gated by the grid.
+    int improvCount = 0;
+    for (const auto& e : m12->exercises)
+        if (e.isImprovisation())
+        {
+            ++improvCount;
+            check (! e.restNotes.chordPitchClasses.empty(),
+                   "improvisation exercise " + e.id + " defines the opening context");
+            check (! e.usesGrid, "improvisation exercise " + e.id + " is not grid-gated");
+        }
+    check (improvCount >= 10, "every topic ends with an improvisation over its form");
+
+    // The blues topics declare the blues scale: the app must accept the blue
+    // note it teaches (the chord scale alone would reject it).
+    for (const auto& e : m12->exercises)
+        if (e.id == "EX-12.H.1" || e.id == "EX-12.J.1" || e.isGate)
+        {
+            bool blueNote = false;
+            for (const auto& segment : e.harmony)
+                if (std::find (segment.context.scalePitchClasses.begin(),
+                               segment.context.scalePitchClasses.end(), 3)
+                        != segment.context.scalePitchClasses.end())
+                    blueNote = true;
+            check (blueNote, "exercise " + e.id + " accepts the blue note (Eb) it teaches");
+        }
+
+    // Explanation: >=5 pages per topic, image, table, audio and score with audio.
+    auto detailChars = [] (const LessonBlock& topic)
+    {
+        int total = 0;
+        for (const auto& item : topic.detail)
+        {
+            total += item.text.length();
+            for (const auto& cell : item.columns)
+                total += cell.length();
+            for (const auto& row : item.rows)
+                for (const auto& cell : row)
+                    total += cell.length();
+        }
+        return total;
+    };
+
+    for (const auto& topic : m12->lessons)
+    {
+        const int chars = detailChars (topic);
+        check (chars >= content::minTopicChars,
+               juce::String ("topic ") + topic.id + " has at least "
+                   + juce::String (content::minPages) + " pages (" + juce::String (chars) + " chars)");
+
+        int images = 0, tables = 0, audios = 0, scores = 0;
+        for (const auto& item : topic.detail)
+        {
+            if (item.kind == ContentKind::image) ++images;
+            else if (item.kind == ContentKind::table) ++tables;
+            else if (item.kind == ContentKind::audio) ++audios;
+            else if (item.kind == ContentKind::score) ++scores;
+
+            if (item.kind == ContentKind::image || item.kind == ContentKind::score)
+                check (content::diagramExists (item.imageName),
+                       juce::String ("topic ") + topic.id + " references the image '"
+                           + item.imageName + "'");
+
+            if (item.kind == ContentKind::audio || item.kind == ContentKind::score)
+            {
+                check (! item.notes.empty(),
+                       juce::String ("topic ") + topic.id + " has a playable example");
+                for (const int midi : item.notes)
+                    check (midi >= 0 && midi <= 127,
+                           juce::String ("topic ") + topic.id + " example uses a valid MIDI note");
+            }
+
+            if (item.kind == ContentKind::score)
+            {
+                const content::scoreNotes::Entry* drawn = nullptr;
+                for (const auto& entry : content::scoreNotes::all())
+                    if (item.imageName == entry.stem)
+                        drawn = &entry;
+                check (drawn != nullptr,
+                       juce::String ("score '") + item.imageName + "' has a recorded score image");
+                if (drawn != nullptr)
+                    check (drawn->notes == item.notes,
+                           juce::String ("score '") + item.imageName
+                               + "' plays exactly the notes its image draws");
+            }
+        }
+        check (images >= 1, juce::String ("topic ") + topic.id + " has at least one image");
+        check (tables >= 1, juce::String ("topic ") + topic.id + " has at least one table");
+        check (audios >= 1, juce::String ("topic ") + topic.id + " demonstrates with audio (REQ-004)");
+        check (scores >= 1, juce::String ("topic ") + topic.id + " has a score with its audio (REQ-004)");
+    }
+
+    // Patterns, guitarists and curated apostilas (REQ-006/REQ-007/REQ-010).
+    check (m12->practice.patternId.isNotEmpty(), "module 12 cites a pattern");
+    check (! m12->practice.patternUse.isEmpty(), "module 12 explains how the pattern is used");
+    check (! m12->practice.guitarists.isEmpty(), "module 12 cites at least one guitarist");
+    check (! m12->sources.isEmpty(), "module 12 cites its curated apostilas (REQ-006)");
+
+    // The gate closes the module: the topic J lick on the grid at the target BPM.
+    bool hasGate = false;
+    for (const auto& e : m12->exercises)
+        if (e.isGate)
+        {
+            hasGate = true;
+            check (e.lickId == "LK-12.J", "module 12 gate plays the topic J lick");
+            check (e.usesGrid, "module 12 gate is graded against the grid");
+            check (! e.targets.empty(), "module 12 gate has playable targets");
+            check (e.targetBpm == 104, "module 12 gate runs at the module's target BPM");
+        }
+    check (hasGate, "module 12 has a gate exercise");
+    check (m12->gateChallenge.containsIgnoreCase ("104"),
+           "module 12 gate challenge names the target BPM");
+
+    // The bed always has a progression to play (never silence).
+    for (const auto& e : m12->exercises)
+        check (! course::backingProgressionFor (*m12, e).empty(),
+               juce::String ("exercise ") + e.id + " has a backing progression");
+}
+
 // Monitoring: the captured input must reach the output, otherwise the student
 // plays and hears nothing (client, 2026-11-18). Exercises the real mixing helper.
 void testMonitorMix()
@@ -4855,6 +5308,7 @@ int main()
     testModule9();
     testModule10();
     testModule11();
+    testModule12();
     testMonitorMix();
     testTransportAlignment();
     testKeyTransposition();
