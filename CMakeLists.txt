@@ -198,6 +198,16 @@ target_sources(CursoMusica PRIVATE
     Source/Course/Content/Topic11H.cpp
     Source/Course/Content/Topic11I.cpp
     Source/Course/Content/Topic11J.cpp
+    Source/Course/Content/Topic12A.cpp
+    Source/Course/Content/Topic12B.cpp
+    Source/Course/Content/Topic12C.cpp
+    Source/Course/Content/Topic12D.cpp
+    Source/Course/Content/Topic12E.cpp
+    Source/Course/Content/Topic12F.cpp
+    Source/Course/Content/Topic12G.cpp
+    Source/Course/Content/Topic12H.cpp
+    Source/Course/Content/Topic12I.cpp
+    Source/Course/Content/Topic12J.cpp
     Source/UI/Design/LookAndFeel.cpp
     Source/UI/Design/Panel.cpp
     Source/UI/LevelMeter.cpp
@@ -486,6 +496,16 @@ target_sources(CursoMusicaTests PRIVATE
     Source/Course/Content/Topic11H.cpp
     Source/Course/Content/Topic11I.cpp
     Source/Course/Content/Topic11J.cpp
+    Source/Course/Content/Topic12A.cpp
+    Source/Course/Content/Topic12B.cpp
+    Source/Course/Content/Topic12C.cpp
+    Source/Course/Content/Topic12D.cpp
+    Source/Course/Content/Topic12E.cpp
+    Source/Course/Content/Topic12F.cpp
+    Source/Course/Content/Topic12G.cpp
+    Source/Course/Content/Topic12H.cpp
+    Source/Course/Content/Topic12I.cpp
+    Source/Course/Content/Topic12J.cpp
     Source/Audio/AudioPortClassifier.cpp
     Source/Audio/DeviceSettings.cpp
     Source/Audio/PitchDetector.cpp

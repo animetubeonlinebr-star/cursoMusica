@@ -165,4 +165,15 @@ std::vector<ContentItem> topic11H();  // Escala menor harmônica
 std::vector<ContentItem> topic11I();  // Escala menor melódica
 std::vector<ContentItem> topic11J();  // Relação entre escalas e acordes
 
+std::vector<ContentItem> topic12A();  // Arpejos maiores e menores
+std::vector<ContentItem> topic12B();  // Arpejos de tétrades
+std::vector<ContentItem> topic12C();  // Maneiras de arpejar e desmontagem
+std::vector<ContentItem> topic12D();  // Frases sobre pentatônicas
+std::vector<ContentItem> topic12E();  // Frases sobre arpejos
+std::vector<ContentItem> topic12F();  // Tensão e resolução
+std::vector<ContentItem> topic12G();  // Exercício das dez frases
+std::vector<ContentItem> topic12H();  // Frases blues e cromatismos
+std::vector<ContentItem> topic12I();  // Agudo para grave; tocar e cantar
+std::vector<ContentItem> topic12J();  // Vocabulário por estilos
+
 } // namespace cursomusica::content
