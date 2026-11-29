@@ -20,6 +20,10 @@ namespace cursomusica::content
 inline constexpr int charsPerPage = 1800;
 inline constexpr int minPages = 5;
 inline constexpr int minTopicChars = charsPerPage * minPages;
+// The client also capped the explanation (2026-11-17): a topic must not
+// turn into a book — five to ten pages is the range the panel checks.
+inline constexpr int maxPages = 10;
+inline constexpr int maxTopicChars = charsPerPage * maxPages;
 
 juce::String U (const char* text);
 
@@ -175,5 +179,15 @@ std::vector<ContentItem> topic12G();  // Exercício das dez frases
 std::vector<ContentItem> topic12H();  // Frases blues e cromatismos
 std::vector<ContentItem> topic12I();  // Agudo para grave; tocar e cantar
 std::vector<ContentItem> topic12J();  // Vocabulário por estilos
+
+// Module 13 (Etapa 13 — intenções e abordagens melódicas).
+std::vector<ContentItem> topic13A();  // Intenção menor e intenção híbrida
+std::vector<ContentItem> topic13B();  // Intenção blues
+std::vector<ContentItem> topic13C();  // Mistura de escalas maiores e menores
+std::vector<ContentItem> topic13D();  // Escalas harmônicas e melódicas
+std::vector<ContentItem> topic13E();  // Sonoridades espanholas
+std::vector<ContentItem> topic13F();  // Aproximações cromáticas e cromatismo
+std::vector<ContentItem> topic13G();  // Tensão diminuta e escalas simétricas
+std::vector<ContentItem> topic13H();  // Relação entre intenção, acorde e melodia
 
 } // namespace cursomusica::content

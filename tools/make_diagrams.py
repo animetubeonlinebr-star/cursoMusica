@@ -4144,6 +4144,307 @@ DIAGRAMS.update({
 })
 
 
+# --------------------------------------------------------------------------
+# Modulo 13 — Intencoes e abordagens melodicas (Etapa 13).
+# --------------------------------------------------------------------------
+def _m13_rows(d, top, rows, height=56, gap=6, cols=(0, 300, 700, 980),
+              colors=(ACCENT, TXT, CYAN, GOLD), font_size=20):
+    rows_box(d, top, rows, height=height, gap=gap, cols=cols,
+             colors=colors, font_size=font_size)
+
+
+def d_m13_intencoes():
+    h = 880
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "A mesma harmonia, quatro intencoes")
+    y = subtitle(d, "Sobre o vamp de Am7 (H1) a melodia escolhe a cor trocando uma ou duas notas.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 250,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={9, 11, 0, 2, 4, 5, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 250)
+    _m13_rows(d, y + 320,
+              [["Intencao", "Nota que muda", "Efeito"],
+               ["menor natural", "b3 (C), b6 (F), b7 (G)", "escura e estavel"],
+               ["dorico", "6 (F#)", "menor com luz"],
+               ["frigio", "b2 (Bb)", "tensa, espanhola"],
+               ["harmonica", "7M (G#)", "dramatica, pede resolucao"]],
+              height=52)
+    d.text((MARGIN, h - 84), "A base nao muda: quem muda a cor e a nota que a melodia escolhe.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 48), "Intencao e decisao de nota, nao troca de escala inteira no meio da frase.",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_hibrida():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Intencao hibrida: cada acorde com a sua cor")
+    y = subtitle(d, "Na progressao espanhola (H19: Am - Bb - E7) a melodia muda de escala quando o acorde muda.", y)
+    _m13_rows(d, y + 30,
+              [["Acorde", "Escala da melodia", "Notas que importam"],
+               ["Am", "La frigio (A Bb C D E F G)", "b2 (Bb) ja anuncia o clima"],
+               ["Bb", "La frigio (mesma escala)", "Bb e a tonica do acorde, dentro da escala"],
+               ["E7", "La harmonica (A B C D E F G#)", "G# e a 3a do dominante"]],
+              height=64, cols=(0, 420, 900))
+    d.text((MARGIN, h - 150), "Hibrida nao e misturar tudo: e dar a cada acorde a nota que ele pede.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 112), "Regra de compatibilidade: a base precisa evidenciar a sonoridade estudada.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 76), "Sem b2 audivel nao ha frigio; sem 3a maior no dominante nao ha dominante espanhol.",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_blues_intencoes():
+    h = 920
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Intencao blues: a terca dupla e a blue note")
+    y = subtitle(d, "A escala de blues (1 b3 4 b5 5 b7) sobre um dominante: a b3 e a 3 convivem.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 250,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={9, 0, 2, 3, 4, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 250)
+    _m13_rows(d, y + 320,
+              [["Grau", "Nota em La", "Papel"],
+               ["1", "A", "repouso"],
+               ["b3", "C", "cor menor"],
+               ["3", "C#", "cor maior (sobre o I7)"],
+               ["4 / b5", "D / Eb", "passagem e blue note"],
+               ["5 / b7", "E / G", "repouso e tensao do dominante"]],
+              height=50)
+    d.text((MARGIN, h - 76), "A blue note entra de passagem e sai: ela nao e ponto de chegada.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 40), "Sobre o blues menor a b3 e a base; sobre o blues maior a 3 convive com ela.",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_mistura_tercas():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Mistura de maior e menor: as duas tercas")
+    y = subtitle(d, "Sobre um dominante (E7#9) a terca menor (G) e a maior (G#) podem conviver.", y)
+    _m13_rows(d, y + 30,
+              [["Nota", "Sobre E7", "Categoria", "Uso"],
+               ["G#", "E7", "3a maior", "repouso do acorde"],
+               ["G", "E7#9", "3a menor (#9)", "tensao pedida pelo acorde"],
+               ["D", "E7", "7a menor", "repouso (acorde)"],
+               ["B", "E7", "5a justa", "repouso"],
+               ["C#", "E7", "9a", "tensao pedida"]],
+              height=52, cols=(0, 300, 620, 940))
+    d.text((MARGIN, h - 148), "Misturar escalas maior e menor e usar as duas tercas na mesma frase.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 110), "A terca maior vem da escala maior; a menor vem da menor. O blues usa as duas.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 74), "O acorde precisa aceitar a tensao: E7#9 declara o G como nota do proprio acorde.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m13_harmonica_melodica():
+    h = 820
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Menor harmonica e menor melodica")
+    y = subtitle(d, "A harmonica eleva a 7a; a melodica eleva a 6a e a 7a. A diferenca esta na subida.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 250,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={9, 11, 0, 2, 4, 5, 8}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 250)
+    _m13_rows(d, y + 320,
+              [["Escala", "Notas em La", "Uso"],
+               ["menor natural", "A B C D E F G", "modal, blues, rock"],
+               ["menor harmonica", "A B C D E F G#", "dominante menor (V7 de Am)"],
+               ["menor melodica", "A B C D E F# G#", "jazz: menor com 6a e 7a maiores"]],
+              height=56, cols=(0, 400, 880))
+    d.text((MARGIN, h - 92), "A harmonica e a escala do dominante menor: G# e a nota que puxa o La.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 52), "A melodica sobe com 6a e 7a maiores e desce como menor natural (jazz).",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_frigio_espanhol():
+    h = 880
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Sonoridade espanhola: o frigio dominante")
+    y = subtitle(d, "La frigio (A Bb C D E F G) sobre Am - Bb, com o E7 pedindo G# (la harmonica).", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 250,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={9, 10, 0, 2, 4, 5, 7}, root_pc=9)
+    string_labels(d, MARGIN + 10, y + 40, 250)
+    _m13_rows(d, y + 320,
+              [["Elemento", "Nota", "Por que soa espanhol"],
+               ["b2", "Bb", "semitom sobre a tonica"],
+               ["3a menor", "C", "acorde menor de partida"],
+               ["4a / 5a", "D / E", "base do fraseado"],
+               ["b6 / b7", "F / G", "cadencia frigia (G - F - E)"]],
+              height=52, cols=(0, 320, 760))
+    d.text((MARGIN, h - 92), "A cadencia frigia desce por graus: G - F - E - Am.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 52), "Trocar o voicing (Bb no baixo) muda o peso sem trocar a escala.",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_cromatismo():
+    h = 780
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Aproximacoes cromaticas: chegar por semitom")
+    y = subtitle(d, "Tres maneiras de chegar a uma nota do acorde; a aproximacao sempre resolve.", y)
+    _m13_rows(d, y + 30,
+              [["Tipo", "Como chega", "Exemplo sobre Am7"],
+               ["diatonica", "grau conjunto da escala", "B - C (2a menor)"],
+               ["cromatica", "semitom abaixo ou acima", "G# - A / C# - D"],
+               ["dominante", "pelo V7 do alvo", "E7 - A"],
+               ["enclosure", "cerca a nota por cima e por baixo", "Bb - G# - A"]],
+              height=60, cols=(0, 420, 900))
+    d.text((MARGIN, h - 190), "Cromatismo nao e enfeite: e a nota que explica de onde a frase veio.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 152), "Aproximacao sem resolucao soa desafinada; com resolucao, soa jazzistica.",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 114), "O app aceita a passagem cromatica, mas cobra a chegada na nota do acorde.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 74), "Duas aproximacoes seguidas ja viram motivo; tres viram exercicio.",
+           font=font(20), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m13_diminuta():
+    h = 820
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Tensao diminuta e escalas simetricas")
+    y = subtitle(d, "A escala diminuta meio-tom/tom tem oito notas e repete o desenho a cada tres semitons.", y)
+    fretboard(d, MARGIN + 40, y + 40, W - 2 * MARGIN - 80, 250,
+              n_frets=12, start_fret=0, show_notes=True,
+              highlight={4, 5, 7, 8, 10, 11, 1, 2}, root_pc=4)
+    string_labels(d, MARGIN + 10, y + 40, 250)
+    _m13_rows(d, y + 320,
+              [["Escala", "Notas sobre E", "Simetria"],
+               ["diminuta (H-W)", "E F G G# A# B C# D", "tom, semitom, tom, semitom"],
+               ["diminuta (W-H)", "E F# G A Bb C Db Eb", "semitom, tom, semitom, tom"],
+               ["tons inteiros", "E F# G# A# C D", "so tons inteiros"]],
+              height=56, cols=(0, 400, 880))
+    d.text((MARGIN, h - 92), "A diminuta cobre os quatro dominantes: E7, G7, Bb7 e Db7 usam as mesmas notas.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 52), "Tensao diminuta pede resolucao coerente: o acorde seguinte precisa aceitar o G#.",
+           font=font(20), fill=TXT2, anchor="la")
+    return img
+
+
+def d_m13_intencao_acorde_melodia():
+    h = 760
+    img, d = canvas(h, BG)
+    frame(d, h)
+    y = title(d, "Intencao, acorde e melodia: quem manda e o acorde")
+    y = subtitle(d, "A mesma frase muda de cor quando o acorde muda; a intencao nunca contradiz a harmonia.", y)
+    _m13_rows(d, y + 30,
+              [["Acorde", "Intencao possivel", "Nota que nao cabe"],
+               ["Am7", "menor natural, dorico, frigio", "3a maior (C#) sem preparacao"],
+               ["D7", "mixolidio, alterado", "7a maior (C#)"],
+               ["Cmaj7", "jonio, lidio", "b7 (Bb) como repouso"],
+               ["E7 (de Am)", "frigio dominante, harmonica", "b7 como repouso"]],
+              height=60, cols=(0, 380, 900))
+    d.text((MARGIN, h - 190), "Escolher a intencao e escolher qual tensao a frase vai expor.",
+           font=font(21, True), fill=TXT, anchor="la")
+    d.text((MARGIN, h - 152), "O acorde em vigor decide o que e repouso e o que e tensao (REQ-012).",
+           font=font(20), fill=TXT2, anchor="la")
+    d.text((MARGIN, h - 114), "A melodia pode contrariar o acorde de proposito, mas precisa resolver.",
+           font=font(20, True), fill=CYAN, anchor="la")
+    d.text((MARGIN, h - 74), "Regra de compatibilidade: a base tem de evidenciar a sonoridade estudada.",
+           font=font(20, True), fill=GOLD, anchor="la")
+    return img
+
+
+def d_m13_partitura_a():
+    return _score_image("m13_partitura_a",
+                        [("A", 4, None), ("C", 5, None), ("D", 5, None), ("E", 5, None),
+                         ("F", 5, None), ("E", 5, None), ("D", 5, None), ("C", 5, None),
+                         ("A", 4, None)],
+                        "Lick A: intencao menor sobre o vamp")
+
+
+def d_m13_partitura_b():
+    return _score_image("m13_partitura_b",
+                        [("A", 4, None), ("C", 5, None), ("D", 5, None), ("E", 5, "b"),
+                         ("E", 5, None), ("E", 5, "b"), ("C", 5, None), ("A", 4, None)],
+                        "Lick B: escala de blues com a blue note")
+
+
+def d_m13_partitura_c():
+    return _score_image("m13_partitura_c",
+                        [("E", 4, None), ("G", 4, "#"), ("B", 4, None), ("D", 5, None),
+                         ("G", 4, None), ("E", 4, None)],
+                        "Lick C: terca maior e terca menor sobre o dominante")
+
+
+def d_m13_partitura_d():
+    return _score_image("m13_partitura_d",
+                        [("A", 4, None), ("B", 4, None), ("C", 5, None), ("D", 5, None),
+                         ("E", 5, None), ("F", 5, None), ("G", 5, "#"), ("A", 5, None)],
+                        "Lick D: menor harmonica subindo ate a tonica")
+
+
+def d_m13_partitura_e():
+    return _score_image("m13_partitura_e",
+                        [("A", 4, None), ("B", 4, "b"), ("A", 4, None), ("G", 4, None),
+                         ("F", 4, None), ("E", 4, None), ("D", 4, None), ("E", 4, None),
+                         ("F", 4, None), ("E", 4, None)],
+                        "Lick E: frigio espanhol (b2 e cadencia frigia)")
+
+
+def d_m13_partitura_f():
+    return _score_image("m13_partitura_f",
+                        [("A", 4, None), ("G", 4, "#"), ("A", 4, None), ("C", 5, None),
+                         ("B", 4, None), ("C", 5, None), ("E", 5, None), ("F", 5, None),
+                         ("E", 5, None), ("C", 5, None), ("A", 4, None)],
+                        "Lick F: aproximacoes cromaticas resolvendo nas notas do acorde")
+
+
+def d_m13_partitura_g():
+    return _score_image("m13_partitura_g",
+                        [("E", 4, None), ("F", 4, None), ("G", 4, None), ("G", 4, "#"),
+                         ("A", 4, "#"), ("B", 4, None), ("C", 5, "#"), ("D", 5, None)],
+                        "Lick G: escala diminuta meio-tom/tom sobre o dominante")
+
+
+def d_m13_partitura_h():
+    return _score_image("m13_partitura_h",
+                        [("A", 4, None), ("C", 5, None), ("E", 5, None), ("C", 5, None),
+                         ("A", 4, None), ("A", 4, None), ("C", 5, "#"), ("E", 5, None),
+                         ("C", 5, "#"), ("A", 4, None)],
+                        "Lick H: o mesmo motivo com as duas tercas")
+
+
+DIAGRAMS.update({
+    "m13_intencoes": d_m13_intencoes,
+    "m13_hibrida": d_m13_hibrida,
+    "m13_blues_intencoes": d_m13_blues_intencoes,
+    "m13_mistura_tercas": d_m13_mistura_tercas,
+    "m13_harmonica_melodica": d_m13_harmonica_melodica,
+    "m13_frigio_espanhol": d_m13_frigio_espanhol,
+    "m13_cromatismo": d_m13_cromatismo,
+    "m13_diminuta": d_m13_diminuta,
+    "m13_intencao_acorde_melodia": d_m13_intencao_acorde_melodia,
+    "m13_partitura_a": d_m13_partitura_a,
+    "m13_partitura_b": d_m13_partitura_b,
+    "m13_partitura_c": d_m13_partitura_c,
+    "m13_partitura_d": d_m13_partitura_d,
+    "m13_partitura_e": d_m13_partitura_e,
+    "m13_partitura_f": d_m13_partitura_f,
+    "m13_partitura_g": d_m13_partitura_g,
+    "m13_partitura_h": d_m13_partitura_h,
+})
+
+
 def main() -> None:
     out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "Source", "Course", "Content", "Diagrams")

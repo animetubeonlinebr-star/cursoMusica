@@ -208,6 +208,14 @@ target_sources(CursoMusica PRIVATE
     Source/Course/Content/Topic12H.cpp
     Source/Course/Content/Topic12I.cpp
     Source/Course/Content/Topic12J.cpp
+    Source/Course/Content/Topic13A.cpp
+    Source/Course/Content/Topic13B.cpp
+    Source/Course/Content/Topic13C.cpp
+    Source/Course/Content/Topic13D.cpp
+    Source/Course/Content/Topic13E.cpp
+    Source/Course/Content/Topic13F.cpp
+    Source/Course/Content/Topic13G.cpp
+    Source/Course/Content/Topic13H.cpp
     Source/UI/Design/LookAndFeel.cpp
     Source/UI/Design/Panel.cpp
     Source/UI/LevelMeter.cpp
@@ -506,6 +514,14 @@ target_sources(CursoMusicaTests PRIVATE
     Source/Course/Content/Topic12H.cpp
     Source/Course/Content/Topic12I.cpp
     Source/Course/Content/Topic12J.cpp
+    Source/Course/Content/Topic13A.cpp
+    Source/Course/Content/Topic13B.cpp
+    Source/Course/Content/Topic13C.cpp
+    Source/Course/Content/Topic13D.cpp
+    Source/Course/Content/Topic13E.cpp
+    Source/Course/Content/Topic13F.cpp
+    Source/Course/Content/Topic13G.cpp
+    Source/Course/Content/Topic13H.cpp
     Source/Audio/AudioPortClassifier.cpp
     Source/Audio/DeviceSettings.cpp
     Source/Audio/PitchDetector.cpp
