@@ -1422,3 +1422,118 @@ O Módulo 12 é o **modelo** das Etapas seguintes: dez tópicos, três exercíci
 tópico com base e cadência declaradas, um lick por tópico com guitarrista,
 pattern e fonte, um gate na grade com o lick final, e as mídias (imagem, tabela,
 áudio e partitura) em todos os tópicos.
+
+---
+
+# Etapa 13 — Intenções e abordagens melódicas
+
+Escolher diferentes sonoridades para um mesmo contexto harmônico. A Etapa não
+ensina escalas novas: ensina a decidir **qual** sonoridade serve a cada harmonia
+e a sustentá-la com uma base que a evidencie (regra de compatibilidade).
+
+## 13.1 Conteúdo (curadoria — REQ-006)
+
+| Apostila | Uso na Etapa |
+|---|---|
+| `pdf-fraseado-melodico` | fraseado, respiração e resolução das tensões |
+| `pdf-mozart-mello-improvisacion-pop` | intenções sobre pop, blues e jazz |
+| `pdf-mozart-mello-livroestudosdeguitarra4em1` | voicings, CAGED e condução |
+| `pdf-desvendando-os-segredos-da-guitarra-fusion` | escalas alteradas, simétricas e cromatismo |
+
+## 13.2 Teoria apresentada no módulo
+
+Os onze assuntos pedidos pelo cliente (13.1–13.11) viram **oito tópicos** (A–H),
+cada um com cinco a dez páginas de explicação, imagem, tabela, áudio e partitura
+com áudio:
+
+| Tópico | Assunto | Assuntos do cliente cobertos |
+|---|---|---|
+| A | Intenção menor e intenção híbrida | 13.1, 13.2 |
+| B | Intenção blues | 13.3 |
+| C | Mistura de escalas maiores e menores | 13.4 |
+| D | Escalas harmônicas e melódicas | 13.5 |
+| E | Sonoridades espanholas | 13.6 |
+| F | Aproximações cromáticas e cromatismo | 13.7, 13.8 |
+| G | Tensão diminuta e escalas simétricas | 13.9, 13.10 |
+| H | Relação entre intenção, acorde e melodia | 13.11 |
+
+A regra que amarra a etapa: **a nota de cor é identificada, o acorde a sustenta e
+ela resolve** no compasso seguinte. Tensão não pedida é erro, salvo quando a nota
+faz parte do acorde (REQ-012).
+
+## 13.3 Prática (exercícios e desafios — REQ-008)
+
+24 exercícios, **três por tópico**, sempre tocados no instrumento e reconhecidos
+pelo app:
+
+1. **Controle** — o lick do tópico sobre um centro (P1/P4/P5).
+2. **Conexão** — os arpejos da base, acorde a acorde (P3/P4).
+3. **Integração** — improvisação sobre a forma, cada nota julgada contra o acorde
+   em vigor (P4/P6/P7).
+
+Gate: `GATE-13` — lick E (frígio espanhol) sobre `Am – Bb – E7` a **108 BPM**, na
+grade, ≥90% de acerto e `on_grid_ratio ≥ 0,82` (REQ-009/REQ-015). É o primeiro
+gate cuja escala muda dentro do exercício.
+
+## 13.4 Patterns e links do módulo (REQ-007, REQ-010)
+
+- Pattern principal: `PTN-M-SCALE` (escala em movimento); apoio em `PTN-A-TRIAD`
+  (arpejo que expõe a nota de cor) e `PTN-M-REST` (repouso × tensão no cromatismo).
+- Guitarristas: Robben Ford, Scott Henderson, Pat Martino.
+
+## 13.5 Referência de escuta dos licks (Decisão A, §11.5)
+
+| Lick | Referência | O que ouvir |
+|---|---|---|
+| LK-13.A | David Gilmour — *Shine On You Crazy Diamond* (1975) | sexta menor sobre centro estático |
+| LK-13.B | B.B. King — *The Thrill Is Gone* (1969) | terças duplas e blue note de passagem |
+| LK-13.C | Robben Ford — *Talk to Your Daughter* (1988) | as duas terças sobre o dominante |
+| LK-13.D | Yngwie Malmsteen — *Far Beyond the Sun* (1984) | menor harmônica com segunda aumentada |
+| LK-13.E | Paco de Lucía — *Entre dos aguas* (1973) | frígio com cadência frígia |
+| LK-13.F | Pat Martino — *Sunny* (Live!, 1972) | aproximações resolvendo no acorde |
+| LK-13.G | Scott Henderson — *Dog Party* (1994) | diminuta sobre dominantes |
+| LK-13.H | Larry Carlton — *Room 335* (1978) | o mesmo motivo com as duas terças |
+
+Todos os licks são **mesmo vocabulário, frase diferente**: a gravação é referência
+de som, não transcrição. O trecho exato (faixa e intervalo de tempo) está marcado
+como pendente em `Lick::referenceExcerptPending` (AGENTS.md §10).
+
+## 13.6 Base de acompanhamento
+
+Toda base usada pela etapa já existe na biblioteca harmônica (§11.7):
+
+| Base | Forma | Uso na Etapa |
+|---|---|---|
+| H1 | vamp Am7 | centro estático (A, F, H) |
+| H3 | vamp E7#9 | dominante com tensão (C, G) |
+| H5 | dois acordes Am7 – D7 | função muda com o acorde (H) |
+| H6 | C7M – F7M | célula maior (A, C) |
+| H7 | Am7 – F7M | ii–bVI menor (A) |
+| H8 | ii–V–I maior (Dm7 – G7 – C7M) | cromatismo com função (F) |
+| H9 | II–V–i menor (Bm7(b5) – E7 – Am7) | harmônica e melódica (D) |
+| H11 | turnaround dominante (C7 – A7 – D7 – G7) | simetria (G) |
+| H12 | blues maior em Lá (12 compassos) | intenção blues (B) |
+| H13 | blues menor em Lá | arpejos do blues (B) |
+| H14 | blues jazzístico em Fá | blue note e cromatismo (B) |
+| H16 | dois centros tonais (Dm7 – G7 – C7M – Em7 – A7 – Dmaj7) | síntese (D, F, G, H) |
+| H17 | Am9 – D13 – Gmaj9 – Cmaj9 | progressão fusion (C) |
+| H19 | Am – Bb – E7 | sonoridade espanhola (A, E, gate) |
+
+## 13.7 Tabela da Etapa 13 (tópico → base de cada exercício)
+
+Verificada por teste (`testModule13`), junto com a compatibilidade
+cadência ↔ base (`harmony::compatibleCadences`).
+
+| Tópico | Exercício 1 (controle) | Exercício 2 (conexão) | Exercício 3 (integração) |
+|---|---|---|---|
+| A · menor e híbrida | H1 · C02 (P1) | H7 · C16 (P3) | H19 · C17 (P4) |
+| B · blues | H12 · C09 (P5) | H13 · C10 (P5) | H14 · C29 (P5) |
+| C · mistura maior/menor | H3 · C01 (P1) | H6 · C16 (P3) | H17 · C21 (P4) |
+| D · harmônica e melódica | H9 · C23 (P4) | H9 · C23 (P4) | H16 · C27 (P7) |
+| E · espanhola | H19 · C17 (P4) | H19 · C16 (P4) | H19 · C21 (P4) |
+| F · cromatismo | H1 · C02 (P1) | H8 · C22 (P4) | H16 · C27 (P7) |
+| G · diminuta e simétricas | H3 · C02 (P1) | H11 · C30 (P4) | H16 · C27 (P7) |
+| H · intenção × acorde | H1 · C02 (P1) | H5 · C16 (P3) | H16 · C27 (P7) |
+
+A etapa caminha **P1 → P3 → P4/P6**: centro estático, célula de dois acordes e,
+por fim, a forma que sustenta de verdade a sonoridade.

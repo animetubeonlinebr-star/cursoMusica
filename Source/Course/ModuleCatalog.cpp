@@ -6035,6 +6035,423 @@ namespace
         return m;
     }
 
+    // Etapa 13 — Intenções e abordagens melódicas (docs/MUSIC.md §13). The client's
+    // table lists eleven original topics (13.1..13.11); they become eight lessons,
+    // keeping the module-11/12 shape: three exercises per topic (control,
+    // connection, integration) and one lick per topic. The stage walks
+    // P1 -> P3 -> P4/P6: static centre, two-chord cell, then the form that really
+    // sustains the sonority (docs/MUSIC.md §13, "regra de compatibilidade").
+    CourseModule makeModule13()
+    {
+        CourseModule m;
+        m.number = 13;
+        m.title = juce::String::fromUTF8 ("Intenções e abordagens melódicas");
+        m.objective = juce::String::fromUTF8 (
+            "Escolher diferentes sonoridades para um mesmo contexto harmônico: a mesma "
+            "harmonia com intenções distintas (menor, híbrida, blues, mistura de maior e "
+            "menor, escalas harmônica e melódica, espanhola, cromática e diminuta), sempre "
+            "sobre uma base que evidencie a sonoridade estudada.");
+        m.level = 5;          // MUSIC.md: módulos 11–14 = nível 5
+        m.targetBpm = 108;    // MUSIC.md, módulo 13
+        m.onGridTarget = 0.82f;
+        m.implemented = true;
+
+        m.lessons = {
+            detail (block ("A", juce::String::fromUTF8 ("Intenção menor e intenção híbrida"), {
+                "Intenção é a cor que a melodia dá a uma harmonia que não muda.",
+                "Sobre o mesmo vamp, a nota exposta decide a sonoridade: b6, 6, b2 ou 7M.",
+                "A intenção híbrida troca de escala quando o acorde troca — nunca no meio dele."
+            }), content::topic13A()),
+            detail (block ("B", juce::String::fromUTF8 ("Intenção blues"), {
+                "O blues é uma intenção, não um estilo: terça dupla, blue note e sétima menor.",
+                "A blue note é passagem: entra, soa e resolve.",
+                "Sobre blues maior, menor ou jazzístico, a intenção se adapta à forma."
+            }), content::topic13B()),
+            detail (block ("C", juce::String::fromUTF8 ("Mistura de escalas maiores e menores"), {
+                "Misturar maior e menor é usar as duas terças (e as duas sextas) sobre a mesma harmonia.",
+                "Sobre o dominante, a terça menor é cor; sobre o acorde de repouso, é tensão.",
+                "Toda nota misturada resolve no compasso seguinte."
+            }), content::topic13C()),
+            detail (block ("D", juce::String::fromUTF8 ("Escalas harmônicas e melódicas"), {
+                "A menor harmônica eleva a sétima e cria o dominante que resolve no menor.",
+                "A menor melódica eleva a sexta e a sétima: é a escala do m(maj7) e a mãe dos modos de jazz.",
+                "Cada escala vale onde o acorde a sustenta: harmônica no V7, natural na tônica."
+            }), content::topic13D()),
+            detail (block ("E", juce::String::fromUTF8 ("Sonoridades espanholas"), {
+                "A segunda menor é a assinatura espanhola: o b2 sobre a tônica.",
+                "A cadência frígia desce por graus e resolve no dominante com terça maior.",
+                "O voicing muda o peso: o b2 no baixo transforma a cor em harmonia."
+            }), content::topic13E()),
+            detail (block ("F", juce::String::fromUTF8 ("Aproximações cromáticas e cromatismo"), {
+                "Aproximação é caminho: diatônica, cromática, por dominante ou por enclosure.",
+                "A nota cromática entra no tempo fraco e resolve no tempo forte.",
+                "Cromatismo sem resolução é erro, não estilo."
+            }), content::topic13F()),
+            detail (block ("G", juce::String::fromUTF8 ("Tensão diminuta e escalas simétricas"), {
+                "A escala diminuta divide a oitava em oito partes alternando tom e semitom.",
+                "Uma diminuta cobre quatro dominantes separados por três semitons.",
+                "Sem centro tonal, a frase precisa de motivo e de resolução próxima."
+            }), content::topic13G()),
+            detail (block ("H", juce::String::fromUTF8 ("Relação entre intenção, acorde e melodia"), {
+                "O acorde decide o que é repouso; a intenção escolhe a cor; a melodia decide a hora.",
+                "Três perguntas: qual nota define a cor, o acorde a sustenta, onde ela resolve.",
+                "A mesma nota muda de função quando o acorde muda."
+            }), content::topic13H()),
+        };
+
+        // One lick per topic (client: "cada tópico deve ter um lick"). Notes match
+        // the audio and the score drawn in tools/make_diagrams.py.
+        auto lick = [&m] (const char* id, const char* title, const char* guitarist,
+                          const char* patternId, const char* tab, const char* source,
+                          std::initializer_list<const char*> noteNames)
+        {
+            Lick l;
+            l.id = id;
+            l.title = juce::String::fromUTF8 (title);
+            l.guitarist = guitarist;
+            l.patternId = patternId;
+            l.tab = juce::String::fromUTF8 (tab);
+            l.source = source;
+            l.notes = midiOf (noteNames);
+            l.referenceExcerptPending = true; // excerpt (time range) pending, AGENTS.md §10
+            m.licks.push_back (std::move (l));
+            return l.id;
+        };
+
+        auto listen = [&m] (const char* lickId, const char* song, const char* note)
+        {
+            for (auto& l : m.licks)
+                if (l.id == lickId)
+                {
+                    l.referenceSong = juce::String::fromUTF8 (song);
+                    l.referenceNote = juce::String::fromUTF8 (note);
+                }
+        };
+
+        lick ("LK-13.A", "Intenção menor: a sexta menor como cor", "David Gilmour", "PTN-M-SCALE",
+              "e|--5-8-10-12-13-12-10-8-5--|", "pdf-fraseado-melodico",
+              { "A4", "C5", "D5", "E5", "F5", "E5", "D5", "C5", "A4" });
+        lick ("LK-13.B", "Intenção blues: a blue note de passagem", "B.B. King", "PTN-M-SCALE",
+              "e|--5-8-10-11-12-11-10-8-5--|", "pdf-mozart-mello-improvisacion-pop",
+              { "A4", "C5", "D5", "Eb5", "E5", "Eb5", "D5", "C5", "A4" });
+        lick ("LK-13.C", "Mistura de terças sobre o dominante", "Robben Ford", "PTN-A-TRIAD",
+              "B|--5-9-12-15-8-5--|", "pdf-mozart-mello-livroestudosdeguitarra4em1",
+              { "E4", "G#4", "B4", "D5", "G4", "E4" });
+        lick ("LK-13.D", "Menor harmônica subindo até a tônica", "Yngwie Malmsteen", "PTN-M-SCALE",
+              "e|--5-7-8-10-12-13-16-17--|", "pdf-fraseado-melodico",
+              { "A4", "B4", "C5", "D5", "E5", "F5", "G#5", "A5" });
+        lick ("LK-13.E", "Frígio espanhol com a cadência frígia", "Paco de Lucía", "PTN-M-SCALE",
+              "B|--10-11-10-8-6-5-3-5-6-5--|", "pdf-mozart-mello-livroestudosdeguitarra4em1",
+              { "A4", "Bb4", "A4", "G4", "F4", "E4", "D4", "E4", "F4", "E4" });
+        lick ("LK-13.F", "Aproximações cromáticas resolvendo no acorde", "Pat Martino", "PTN-M-REST",
+              "e|--5-4-5-8-7-8-12-13-12-8-5--|", "pdf-desvendando-os-segredos-da-guitarra-fusion",
+              { "A4", "G#4", "A4", "C5", "B4", "C5", "E5", "F5", "E5", "C5", "A4" });
+        lick ("LK-13.G", "Escala diminuta sobre o dominante", "Scott Henderson", "PTN-M-SCALE",
+              "B|--5-6-8-9-11-12-14-15--|", "pdf-desvendando-os-segredos-da-guitarra-fusion",
+              { "E4", "F4", "G4", "G#4", "A#4", "B4", "C#5", "D5" });
+        lick ("LK-13.H", "O mesmo motivo com as duas terças", "Larry Carlton", "PTN-A-TRIAD",
+              "e|--5-8-12-8-5-5-9-12-9-5--|", "pdf-mozart-mello-improvisacion-pop",
+              { "A4", "C5", "E5", "C5", "A4", "A4", "C#5", "E5", "C#5", "A4" });
+
+        listen ("LK-13.A", "David Gilmour — \"Shine On You Crazy Diamond\" (Wish You Were Here, 1975)",
+                "Frases lentas com a sexta menor exposta sobre um centro estático; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.B", "B.B. King — \"The Thrill Is Gone\" (Completely Well, 1969)",
+                "Terça menor e terça maior convivendo com a blue note de passagem; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.C", "Robben Ford — \"Talk to Your Daughter\" (Talk to Your Daughter, 1988)",
+                "As duas terças sobre o dominante, com resolução na terça maior; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.D", "Yngwie Malmsteen — \"Far Beyond the Sun\" (Rising Force, 1984)",
+                "Menor harmônica em frases ascendentes com a segunda aumentada; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.E", "Paco de Lucía — \"Entre dos aguas\" (Fuente y caudal, 1973)",
+                "Frígio com cadência frígia e b2 exposta sobre a tônica; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.F", "Pat Martino — \"Sunny\" (Live!, 1972)",
+                "Aproximações cromáticas resolvendo nas notas do acorde; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.G", "Scott Henderson — \"Dog Party\" (Dog Party, 1994)",
+                "Escala diminuta sobre dominantes, com resolução no acorde seguinte; mesmo vocabulário, frase diferente.");
+        listen ("LK-13.H", "Larry Carlton — \"Room 335\" (Larry Carlton, 1978)",
+                "O mesmo motivo com as duas terças sobre o mesmo centro; mesmo vocabulário, frase diferente.");
+
+        auto add = [&m] (Exercise e) { m.exercises.push_back (std::move (e)); return (int) m.exercises.size() - 1; };
+
+        // --- Harmonic programme (docs/MUSIC.md, Etapa 13) --------------------
+        // Same rule as Etapas 11 and 12: no exercise runs on a bare scale. Every
+        // exercise declares the bed it plays over, the cadence the topic teaches
+        // and its harmonic level.
+        auto bedOf = [] (const char* code) -> const course::harmony::BackingModelDef&
+        {
+            if (auto* found = course::harmony::findModel (juce::String (code)))
+                return *found;
+
+            static const course::harmony::BackingModelDef none { "H0", "sem base", {}, {}, false };
+            return none;
+        };
+
+        auto declareBed = [bedOf] (Exercise e, const char* modelCode, const char* cadenceCode, int level)
+        {
+            e.bedModelId = modelCode;
+            e.cadenceId = cadenceCode;
+            e.harmonicLevel = level;
+            e.harmony = course::harmony::timelineFor (bedOf (modelCode));
+            return e;
+        };
+
+        auto lickNotes = [&m] (const char* lickId)
+        {
+            for (const auto& l : m.licks)
+                if (l.id == juce::String (lickId))
+                    return l.notes;
+            return std::vector<int> {};
+        };
+
+        // The intention the topic teaches, declared for every chord of the bed
+        // (the declaration wins over the chord-scale default).
+        auto declareScale = [] (Exercise e, std::initializer_list<int> scale)
+        {
+            if (scale.size() > 0)
+                for (auto& segment : e.harmony)
+                    segment.context.scalePitchClasses = std::vector<int> (scale);
+            return e;
+        };
+
+        // Intention that changes with the chord (the hybrid, Spanish and minor
+        // cadence topics): one scale per segment, in the order of the form.
+        auto declareSegments = [] (Exercise e, std::vector<std::vector<int>> scales)
+        {
+            for (std::size_t i = 0; i < e.harmony.size() && i < scales.size(); ++i)
+                e.harmony[i].context.scalePitchClasses = scales[i];
+            return e;
+        };
+
+        // Exercise 1 — recognition and control: the topic's lick over a centre.
+        auto control = [lickNotes, declareBed, declareScale, declareSegments] (
+                           const char* id, const char* title, const char* goal,
+                           const char* lickId, const char* topic, const char* modelCode,
+                           const char* cadenceCode, int level,
+                           std::initializer_list<int> scale = {},
+                           std::vector<std::vector<int>> segments = {})
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app reconhece as notas do lick sobre a base "
+                                                       "declarada, nota a nota, e confere cada uma "
+                                                       "contra a intenção do acorde em vigor."));
+            for (auto midi : lickNotes (lickId))
+                e.targets.push_back ({ midi, music::midiToNoteName (midi) });
+            e.lessonId = topic;
+            e.lickId = lickId;
+            auto declared = declareBed (std::move (e), modelCode, cadenceCode, level);
+            declared = declareScale (std::move (declared), scale);
+            return declareSegments (std::move (declared), segments);
+        };
+
+        // Exercise 2 — application and connection: the arpeggios of the bed,
+        // chord by chord (the expected notes *are* the harmony).
+        auto connection = [declareBed, bedOf] (const char* id, const char* title, const char* goal,
+                                               const char* topic, const char* modelCode,
+                                               const char* cadenceCode, int level)
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app confere as notas do arpejo de cada acorde "
+                                                       "da base, na ordem em que a harmonia muda."));
+            e.lessonId = topic;
+
+            for (const auto& chord : bedOf (modelCode).chords)
+            {
+                auto tones = chord.pitchClasses;
+                std::sort (tones.begin(), tones.end(), [&chord] (int a, int b)
+                {
+                    return ((a - chord.rootPitchClass + 12) % 12)
+                             < ((b - chord.rootPitchClass + 12) % 12);
+                });
+
+                for (int pc : tones)
+                {
+                    const int midi = 60 + chord.rootPitchClass
+                                       + ((pc - chord.rootPitchClass + 12) % 12);
+                    e.targets.push_back ({ midi, music::midiToNoteName (midi) });
+                }
+            }
+
+            return declareBed (std::move (e), modelCode, cadenceCode, level);
+        };
+
+        // Exercise 3 — integration and autonomy: free improvisation over the
+        // declared form, each note judged against the chord in force.
+        auto integration = [declareBed, declareScale, declareSegments] (
+                               const char* id, const char* title, const char* goal,
+                               const char* topic, const char* modelCode, const char* cadenceCode,
+                               int level, std::initializer_list<int> scale = {},
+                               std::vector<std::vector<int>> segments = {})
+        {
+            auto e = exercise (id, juce::String::fromUTF8 (title), juce::String::fromUTF8 (goal),
+                               juce::String::fromUTF8 ("O app classifica cada nota tocada contra o "
+                                                       "acorde em vigor: repouso (acorde ou escala), "
+                                                       "tensão pedida, passagem cromática ou erro."));
+            e.lessonId = topic;
+            e.usesGrid = false;   // graded by note role against the form, not by the grid
+            auto declared = declareBed (std::move (e), modelCode, cadenceCode, level);
+            declared = declareScale (std::move (declared), scale);
+            declared = declareSegments (std::move (declared), segments);
+
+            if (! declared.harmony.empty())
+                declared.restNotes = declared.harmony.front().context;
+
+            return declared;
+        };
+
+        // The intentions of the module, spelled once so text and exercises cannot
+        // drift apart.
+        const std::vector<int> aMinor { 9, 11, 0, 2, 4, 5, 7 };
+        const std::vector<int> aHarmonic { 9, 11, 0, 2, 4, 5, 8 };
+        const std::vector<int> aPhrygian { 9, 10, 0, 2, 4, 5, 7 };
+
+        // --- Topic A — intenção menor e intenção híbrida (13.1/13.2) --------
+        add (control ("EX-13.A.1", "Intenção menor sobre o vamp (controle)",
+                      "Tocar o lick A (A – C – D – E – F – E – D – C – A) sobre o vamp de Am7 "
+                      "(H1), com a sexta menor (Fá) exposta: é ela que decide a cor menor.",
+                      "LK-13.A", "A", "H1", "C02", 1, { 9, 11, 0, 2, 4, 5, 7 }));
+        add (connection ("EX-13.A.2", "A mesma intenção sobre dois acordes (conexão)",
+                         "Tocar o arpejo de cada acorde de H7 (Am7 – F7M): a intenção menor "
+                         "sobrevive à mudança de acorde porque a escala declarada cobre os dois.",
+                         "A", "H7", "C16", 3));
+        add (integration ("EX-13.A.3", "Intenção híbrida sobre a progressão espanhola (integração)",
+                          "Improvisar sobre H19 (Am – Bb – E7) trocando de escala quando o acorde "
+                          "muda: frígio sobre Am e Bb, harmônica sobre E7.",
+                          "A", "H19", "C17", 4, {}, { aPhrygian, aPhrygian, aHarmonic }));
+
+        // --- Topic B — intenção blues (13.3) --------------------------------
+        add (control ("EX-13.B.1", "Lick de blues sobre o blues maior (controle)",
+                      "Tocar o lick B sobre o blues maior de 12 compassos em Lá (H12), com a "
+                      "escala de blues declarada: a blue note entra e resolve.",
+                      "LK-13.B", "B", "H12", "C09", 5, { 9, 0, 2, 3, 4, 7 }));
+        add (connection ("EX-13.B.2", "Arpejos do blues menor (conexão)",
+                         "Tocar o arpejo de cada acorde de H13 (blues menor em Lá): Am7, Dm7, "
+                         "F7 e E7, na ordem da forma.",
+                         "B", "H13", "C10", 5));
+        add (integration ("EX-13.B.3", "Blues jazzístico com cromatismo (integração)",
+                          "Improvisar sobre H14 (blues jazzístico em Fá) com a escala de blues de "
+                          "Fá: a blue note de passagem e a terça de cada dominante.",
+                          "B", "H14", "C29", 5, { 5, 8, 10, 11, 0, 3 }));
+
+        // --- Topic C — mistura de escalas maiores e menores (13.4) ----------
+        add (control ("EX-13.C.1", "As duas terças sobre o dominante (controle)",
+                      "Tocar o lick C sobre o vamp de E7#9 (H3): a terça maior (G#) e a terça "
+                      "menor (G) convivem porque a escala declarada contém as duas.",
+                      "LK-13.C", "C", "H3", "C01", 1, { 4, 6, 8, 9, 11, 1, 2, 7 }));
+        add (connection ("EX-13.C.2", "Arpejos da célula maior (conexão)",
+                         "Tocar o arpejo de C7M e de F7M (H6) mantendo a terça maior: a mistura "
+                         "aparece como tensão e resolve no acorde seguinte.",
+                         "C", "H6", "C16", 3));
+        add (integration ("EX-13.C.3", "Mistura sobre a progressão fusion (integração)",
+                          "Improvisar sobre H17 (Am9 – D13 – Gmaj9 – Cmaj9) com a escala de cada "
+                          "acorde: a mistura acompanha a harmonia, não a substitui.",
+                          "C", "H17", "C21", 4));
+
+        // --- Topic D — escalas harmônicas e melódicas (13.5) ----------------
+        add (control ("EX-13.D.1", "Menor harmônica sobre o II–V–i menor (controle)",
+                      "Tocar o lick D (menor harmônica de Lá subindo) sobre H9 (Bm7(b5) – E7 – "
+                      "Am7), com a escala certa em cada acorde: locria, harmônica e natural.",
+                      "LK-13.D", "D", "H9", "C23", 4, {},
+                      { { 11, 0, 2, 4, 5, 7, 9 }, aHarmonic, aMinor }));
+        add (connection ("EX-13.D.2", "Arpejos do II–V–i menor (conexão)",
+                         "Tocar o arpejo de Bm7(b5), E7 e Am7 (H9): a sétima do meio-diminuto "
+                         "resolve na terça do dominante, e a terça do dominante na tônica.",
+                         "D", "H9", "C23", 4));
+        add (integration ("EX-13.D.3", "Harmônica e melódica sobre o standard (integração)",
+                          "Improvisar sobre H16 (dois centros tonais) escolhendo a tensão do "
+                          "dominante em função do acorde seguinte — a escala prepara o alvo.",
+                          "D", "H16", "C27", 7));
+
+        // --- Topic E — sonoridades espanholas (13.6) ------------------------
+        add (control ("EX-13.E.1", "Frígio espanhol sobre a progressão (controle)",
+                      "Tocar o lick E sobre H19 (Am – Bb – E7): frígio sobre Am e Bb, menor "
+                      "harmônica sobre E7, com a b2 (Si bemol) exposta.",
+                      "LK-13.E", "E", "H19", "C17", 4, {}, { aPhrygian, aPhrygian, aHarmonic }));
+        add (connection ("EX-13.E.2", "Variação de voicing (conexão)",
+                         "Tocar o arpejo de cada acorde de H19 com a b2 no baixo (Bb sobre Am): o "
+                         "mesmo material, outro peso harmônico.",
+                         "E", "H19", "C16", 4));
+        add (integration ("EX-13.E.3", "Forma ampliada com condução (integração)",
+                          "Improvisar duas voltas sobre H19 conduzindo as vozes por semitom a cada "
+                          "troca de acorde: a sonoridade espanhola sustentando um discurso.",
+                          "E", "H19", "C21", 4, {}, { aPhrygian, aPhrygian, aHarmonic }));
+
+        // --- Topic F — aproximações cromáticas e cromatismo (13.7/13.8) -----
+        add (control ("EX-13.F.1", "Aproximações cromáticas sobre o vamp (controle)",
+                      "Tocar o lick F sobre o vamp de Am7 (H1): G# chega ao Lá, B chega ao Dó, F "
+                      "chega ao Mi — toda nota cromática resolve na nota do acorde.",
+                      "LK-13.F", "F", "H1", "C02", 1, { 9, 11, 0, 2, 4, 5, 7, 8 }));
+        add (connection ("EX-13.F.2", "Arpejos do II–V–I com aproximação (conexão)",
+                         "Tocar o arpejo de Dm7, G7 e C7M (H8) aproximando cada alvo por "
+                         "semitom: o cromatismo passa a ter função harmônica.",
+                         "F", "H8", "C22", 4));
+        add (integration ("EX-13.F.3", "Cromatismo sobre dominantes secundárias (integração)",
+                          "Improvisar sobre H16 aproximando cada alvo pela terça do dominante em "
+                          "vigor: o cromatismo é leitura da harmonia, não ornamento.",
+                          "F", "H16", "C27", 7));
+
+        // --- Topic G — tensão diminuta e escalas simétricas (13.9/13.10) ----
+        add (control ("EX-13.G.1", "Escala diminuta sobre o dominante (controle)",
+                      "Tocar o lick G sobre o vamp de E7#9 (H3), com a escala diminuta meio-tom/"
+                      "tom declarada: b9, #9, #11 e 13 organizadas pelo desenho simétrico.",
+                      "LK-13.G", "G", "H3", "C02", 1, { 4, 5, 7, 8, 10, 11, 1, 2 }));
+        add (connection ("EX-13.G.2", "Arpejos do turnaround dominante (conexão)",
+                         "Tocar o arpejo de C7, A7, D7 e G7 (H11): cada dominante recebe o seu "
+                         "arpejo e a sua tensão antes da resolução.",
+                         "G", "H11", "C30", 4));
+        add (integration ("EX-13.G.3", "Simetria sobre o standard (integração)",
+                          "Improvisar sobre H16 usando a diminuta sobre os dominantes e a escala "
+                          "do acorde nos demais: a tensão pede resolução próxima.",
+                          "G", "H16", "C27", 7));
+
+        // --- Topic H — relação entre intenção, acorde e melodia (13.11) -----
+        add (control ("EX-13.H.1", "O mesmo motivo com as duas terças (controle)",
+                      "Tocar o lick H sobre o vamp de Am7 (H1): o mesmo arpejo com a terça menor "
+                      "e com a terça maior, sem outra mudança.",
+                      "LK-13.H", "H", "H1", "C02", 1, { 9, 11, 0, 1, 2, 4, 5, 7 }));
+        add (connection ("EX-13.H.2", "A função muda com o acorde (conexão)",
+                         "Tocar o arpejo de Am7 e de D7 (H5): o Dó que era terça menor no Am7 é "
+                         "sétima menor no D7 — a mesma nota, outra função.",
+                         "H", "H5", "C16", 3));
+        add (integration ("EX-13.H.3", "Síntese sobre o standard que modula (integração)",
+                          "Improvisar sobre H16 escolhendo a sonoridade de cada acorde e "
+                          "explicando a escolha: qual nota de cor, qual resolução.",
+                          "H", "H16", "C27", 7));
+
+        // The gate closes the module: the Spanish lick on the grid at the target
+        // BPM (REQ-009 accuracy + REQ-015 grid) over the progression that really
+        // sustains the sonority (docs/MUSIC.md §13).
+        auto& gate = m.exercises.emplace_back (control (
+            "GATE-13", "Desafio de gate — sonoridade espanhola sobre a grade",
+            "Tocar o lick E (frígio espanhol) sobre a progressão Am – Bb – E7 (H19) a 108 BPM, "
+            "na grade do metrônomo, com a troca de escala no dominante.",
+            "LK-13.E", "E", "H19", "C17", 4, {}, { aPhrygian, aPhrygian, aHarmonic }));
+        gate.isGate = true;
+        gate.targetBpm = 108;
+        gate.usesGrid = true;
+
+        m.gateChallenge = juce::String::fromUTF8 (
+            "Tocar o lick E (frígio espanhol) sobre a progressão Am – Bb – E7 a 108 BPM, na "
+            "grade do metrônomo, com ≥90% de acerto e on_grid_ratio ≥ 0,82. O gate prova a "
+            "intenção e o tempo juntos: a sonoridade muda quando o acorde muda.");
+
+        // Pattern and links the module must cite (REQ-007, REQ-010).
+        m.practice.patternId = "PTN-M-SCALE";
+        m.practice.patternUse = juce::String::fromUTF8 (
+            "A intenção se constrói com a escala em movimento (PTN-M-SCALE) e com o arpejo "
+            "que expõe a nota de cor (PTN-A-TRIAD). O lick do tópico F alterna repouso e "
+            "tensão (PTN-M-REST) para mostrar a aproximação cromática resolvendo no acorde.");
+        m.practice.guitarists = { "Robben Ford", "Scott Henderson", "Pat Martino" };
+
+        // Curated apostilas (REQ-006); see docs/MUSIC.md.
+        m.sources = {
+            "pdf-fraseado-melodico",
+            "pdf-mozart-mello-improvisacion-pop",
+            "pdf-mozart-mello-livroestudosdeguitarra4em1",
+            "pdf-desvendando-os-segredos-da-guitarra-fusion",
+        };
+
+        return m;
+    }
+
     // Modules 13..20 exist as placeholders so the list is honest about what is
     // coming (ADR 0005): level, target BPM and alignment come from MUSIC.md.
     CourseModule makePlaceholder (int number, const char* title, int level,
@@ -6069,7 +6486,7 @@ const std::vector<CourseModule>& ModuleCatalog::getModules()
         makeModule10(),
         makeModule11(),
         makeModule12(),
-        makePlaceholder (13, "Blues (variações)",                   5, 108,  0.82f),
+        makeModule13(),
         makePlaceholder (14, "Blues (aplicação)",                   5, 112,  0.82f),
         makePlaceholder (15, "Standards com modulação",             6, 120,  0.82f),
         makePlaceholder (16, "Standards com modulação (aplicação)", 6, 124,  0.84f),
