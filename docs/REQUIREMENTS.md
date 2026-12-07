@@ -149,6 +149,7 @@ solução.
 | REQ-022 | O sistema oferece **≥1 exercício por tópico** do módulo, cobrindo o assunto daquele tópico, para o aluno praticar (não apenas o questionário) | Must | todo tópico tem ≥1 exercício executável próprio |
 | REQ-023 | A **lista de dispositivos de áudio** classifica cada porta na categoria correta: **entradas de captura** em *inputs* e **saídas de reprodução** em *outputs* (hoje o VoiceMeeter Banana aparece invertido) | Must | com VoiceMeeter Banana instalado, entradas em Input e saídas em Output |
 | REQ-024 | O aluno pode **configurar as pastas onde o app procura plugins VST3** numa janela própria ("Pastas de plugins VST3"), aberta por um botão ao lado da tabela de plugins nas Configurações; a varredura passa a procurar nessas pastas **além** dos locais padrão do sistema, e a lista é lembrada entre execuções | Should | Configurações → "Pastas…" → adicionar/remover pasta → varrer e o plugin da pasta aparece; reabrir o app mantém a lista |
+| REQ-025 | O aluno **entra no app com usuário e senha** e pode **criar a própria conta** informando apenas **nome de usuário, senha e confirmação de senha**; nenhum outro dado é pedido. Cada conta tem o **seu próprio progresso** (gate, módulo liberado, aproveitamento por exercício) e o app pede o login a cada abertura, com **Sair** no cabeçalho | Must | app abre na tela de entrada; criar conta com usuário+senha+confirmação; entrar; sair; duas contas na mesma máquina não compartilham progresso |
 
 **Nota de elicitação (BA).** O item de "módulo sem conteúdo" é um problema de
 *jornada/UX*, não de dados: o catálogo tem conteúdo, mas o app o carrega no
@@ -192,6 +193,7 @@ conteúdo (REQ-006), não só de código.
 | REQ-022 | musician + pm + business-analyst + developer | `Source/Course/ModuleCatalog.cpp` | **implementado (Módulo 1)** |
 | REQ-023 | developer + security-engineer | `Source/Audio/AudioPortClassifier.*`, `Source/UI/AudioPortsPanel.*`, `Source/UI/SettingsComponent.*` | **implementado** (validar no Windows com VoiceMeeter) |
 | REQ-024 | developer + designer | `Source/Audio/PluginSearchPaths.*`, `Source/Audio/PluginHost.*`, `Source/UI/PluginPathsComponent.*`, `Source/UI/SettingsComponent.*` | **implementado** |
+| REQ-025 | developer + ux-ui-designer + security-engineer | `Source/Data/UserAccounts.*`, `Source/UI/LoginComponent.*`, `Source/MainComponent.*`, `Source/Course/ProgressStore.*`, ADR 0009 | **implementado** |
 
 **Detalhe de REQ-018:** o sistema apresenta os **módulos do curso** dentro do
 software, com a **explicação antes de qualquer desafio** (REQ-003) e a lista de

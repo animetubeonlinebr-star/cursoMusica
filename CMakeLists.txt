@@ -94,6 +94,7 @@ target_sources(CursoMusica PRIVATE
     Source/Course/ModuleCatalog.cpp
     Source/Data/ProgressDatabase.cpp
     Source/Data/AppSettings.cpp
+    Source/Data/UserAccounts.cpp
     Source/Course/Content/Topics.cpp
     Source/Course/Content/Diagrams.cpp
     Source/Course/Content/TopicA.cpp
@@ -228,7 +229,8 @@ target_sources(CursoMusica PRIVATE
     Source/UI/TransportPanel.cpp
     Source/UI/SettingsComponent.cpp
     Source/UI/PluginPathsComponent.cpp
-    Source/UI/DatabaseSettingsComponent.cpp)
+    Source/UI/DatabaseSettingsComponent.cpp
+    Source/UI/LoginComponent.cpp)
 
 target_include_directories(CursoMusica PRIVATE Source)
 
@@ -369,6 +371,7 @@ target_link_libraries(CursoMusica
         juce::juce_audio_utils
         juce::juce_audio_processors
         juce::juce_dsp
+        juce::juce_cryptography
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_warning_flags)
@@ -400,6 +403,7 @@ target_sources(CursoMusicaTests PRIVATE
     Source/Course/ProgressStore.cpp
     Source/Data/ProgressDatabase.cpp
     Source/Data/AppSettings.cpp
+    Source/Data/UserAccounts.cpp
     Source/Course/Content/Topics.cpp
     Source/Course/Content/Diagrams.cpp
     Source/Course/Content/TopicA.cpp
@@ -547,6 +551,7 @@ target_link_libraries(CursoMusicaTests
         juce::juce_core
         juce::juce_data_structures
         juce::juce_audio_basics
+        juce::juce_cryptography
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_warning_flags)
@@ -614,6 +619,7 @@ if(CURSOMUSICA_USAGE_TEST)
         Source/Course/ModuleCatalog.cpp
         Source/Data/ProgressDatabase.cpp
         Source/Data/AppSettings.cpp
+    Source/Data/UserAccounts.cpp
         Source/Course/Content/Topics.cpp
         Source/Course/Content/Diagrams.cpp)
 
@@ -649,6 +655,7 @@ if(CURSOMUSICA_USAGE_TEST)
             juce::juce_audio_utils
             juce::juce_audio_processors
             juce::juce_dsp
+            juce::juce_cryptography
         PUBLIC
             juce::juce_recommended_config_flags
             juce::juce_recommended_warning_flags)

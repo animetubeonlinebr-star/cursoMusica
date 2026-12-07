@@ -33,6 +33,14 @@ MainComponent::MainComponent()
     modulesButton.onClick = [this] { showModules(); };
     addAndMakeVisible (modulesButton);
 
+    logoutButton.onClick = [this] { signOut(); };
+    addAndMakeVisible (logoutButton);
+
+    userLabel.setFont (th::type::makeFont (th::type::caption, true));
+    userLabel.setColour (juce::Label::textColourId, th::colour::accentAlt);
+    userLabel.setJustificationType (juce::Justification::centredRight);
+    addAndMakeVisible (userLabel);
+
     addAndMakeVisible (tunerDisplay);
     addAndMakeVisible (devicePanel);
     addAndMakeVisible (transportPanel);
@@ -50,11 +58,14 @@ MainComponent::MainComponent()
 
     // Poll the engine so the tuner and meter show real values, not dummies.
     startTimerHz (30);
+
+    showLogin();
 }
 
 MainComponent::~MainComponent()
 {
     stopTimer();
+    login.reset();
     modules.reset();
     tuner.reset();
     settings.reset();
@@ -62,11 +73,60 @@ MainComponent::~MainComponent()
     juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
 }
 
+void MainComponent::showLogin()
+{
+    currentUser.clear();
+    accounts.setCurrentUser ({});
+
+    // Signing out drops every screen bound to the previous account.
+    modules.reset();
+    tuner.reset();
+    settings.reset();
+
+    if (login == nullptr)
+    {
+        login = std::make_unique<LoginComponent> (accounts);
+        login->onAuthenticated = [this] (const juce::String& username) { finishLogin (username); };
+        addAndMakeVisible (*login);
+    }
+    else
+    {
+        login->setMode (accounts.hasUsers() ? LoginComponent::Mode::login
+                                            : LoginComponent::Mode::registerAccount);
+    }
+
+    login->setBounds (getLocalBounds());
+    login->toFront (true);
+    setStudyEnabled (false);
+}
+
+void MainComponent::finishLogin (const juce::String& username)
+{
+    currentUser = username;
+    userLabel.setText (juce::String::fromUTF8 ("Aluno: ") + username, juce::dontSendNotification);
+    login.reset();
+    setStudyEnabled (true);
+}
+
+void MainComponent::signOut()
+{
+    showLogin();
+}
+
+void MainComponent::setStudyEnabled (bool shouldBeEnabled)
+{
+    modulesButton.setEnabled (shouldBeEnabled);
+    tunerButton.setEnabled (shouldBeEnabled);
+    settingsButton.setEnabled (shouldBeEnabled);
+    logoutButton.setVisible (shouldBeEnabled);
+    userLabel.setVisible (shouldBeEnabled);
+}
+
 void MainComponent::showModules()
 {
     if (modules == nullptr)
     {
-        modules = std::make_unique<ModuleComponent> (audioEngine);
+        modules = std::make_unique<ModuleComponent> (audioEngine, currentUser);
         modules->onCloseRequested = [this] { hideModules(); };
         addAndMakeVisible (*modules);
     }
@@ -143,6 +203,9 @@ void MainComponent::resized()
     if (settings != nullptr)
         settings->setBounds (getLocalBounds());
 
+    if (login != nullptr)
+        login->setBounds (getLocalBounds());
+
     auto bounds = getLocalBounds().reduced (th::spacing::lg);
 
     auto header = bounds.removeFromTop (64);
@@ -151,6 +214,10 @@ void MainComponent::resized()
     tunerButton.setBounds (header.removeFromRight (110).withSizeKeepingCentre (110, 34));
     header.removeFromRight (th::spacing::sm);
     modulesButton.setBounds (header.removeFromRight (110).withSizeKeepingCentre (110, 34));
+    header.removeFromRight (th::spacing::sm);
+    logoutButton.setBounds (header.removeFromRight (70).withSizeKeepingCentre (70, 34));
+    header.removeFromRight (th::spacing::sm);
+    userLabel.setBounds (header.removeFromRight (170).withSizeKeepingCentre (170, 34));
     header.removeFromRight (th::spacing::md);
     auto titleArea = header;
     titleLabel.setBounds (titleArea.removeFromTop (32));

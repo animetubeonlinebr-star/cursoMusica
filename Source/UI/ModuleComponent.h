@@ -28,7 +28,9 @@ class ModuleComponent final : public juce::Component,
                               private juce::Timer
 {
 public:
-    explicit ModuleComponent (AudioEngine& engine);
+    // `profile` is the signed-in student (REQ-025); it decides which slice of
+    // the progress record this screen reads and writes.
+    explicit ModuleComponent (AudioEngine& engine, const juce::String& profile = {});
     ~ModuleComponent() override;
 
     void paint (juce::Graphics& g) override;

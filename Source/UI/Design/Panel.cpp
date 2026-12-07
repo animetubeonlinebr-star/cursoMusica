@@ -12,6 +12,12 @@ Panel::Panel (juce::String titleText)
 {
 }
 
+void Panel::setTitle (juce::String newTitle)
+{
+    title = std::move (newTitle);
+    repaint();
+}
+
 juce::Rectangle<int> Panel::getContentBounds() const
 {
     return getLocalBounds().reduced (th::spacing::md).withTrimmedTop (th::spacing::lg);
