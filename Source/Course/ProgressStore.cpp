@@ -7,7 +7,7 @@ namespace cursomusica::course
 
 namespace
 {
-    constexpr const char* highestPassedKey = "course/highestPassedModule";
+    constexpr const char* defaultHighestPassedKey = "course/highestPassedModule";
     constexpr const char* exerciseKeyPrefix = "exercise/";
 
     // One pending write for the background thread: either a module gate result
@@ -229,7 +229,7 @@ private:
                 if (owner.exerciseAccuracy.find (exerciseId) == owner.exerciseAccuracy.end())
                 {
                     owner.exerciseAccuracy[exerciseId] = accuracy;
-                    owner.properties.setValue (ProgressStore::exerciseKey (exerciseId), accuracy);
+                    owner.properties.setValue (owner.exerciseKey (exerciseId), accuracy);
                 }
             }
         }
@@ -292,9 +292,16 @@ private:
     std::atomic<bool> connected { false };
 };
 
-ProgressStore::ProgressStore()
+ProgressStore::ProgressStore (const juce::String& profile)
     : properties (data::AppSettings::get())
 {
+    // A signed-in student owns a namespaced slice of the settings file; the
+    // legacy keys stay for runs without an account (tests, older profiles).
+    if (profile.isNotEmpty())
+        keyPrefix = "user/" + profile.trim().toLowerCase() + "/";
+
+    highestPassedKey = keyPrefix + defaultHighestPassedKey;
+
     load();
 
     // The Settings window is the primary way to point the app at a server (a GUI
@@ -313,6 +320,10 @@ ProgressStore::ProgressStore()
 
     // Remote storage needs both a configured environment and a build with libpq.
     remoteConfigured = config.isEnabled() && data::ProgressDatabase::isCompiledIn();
+
+    // The mirror row belongs to the signed-in student.
+    if (profile.isNotEmpty())
+        config.student = profile.trim().toLowerCase();
 
     if (remoteConfigured)
     {
@@ -362,9 +373,9 @@ void ProgressStore::enqueueRemoteExercise (const juce::String& exerciseId, doubl
         sync->enqueueExercise (exerciseId, accuracyPercent);
 }
 
-juce::String ProgressStore::exerciseKey (const juce::String& exerciseId)
+juce::String ProgressStore::exerciseKey (const juce::String& exerciseId) const
 {
-    return juce::String (exerciseKeyPrefix) + exerciseId;
+    return keyPrefix + exerciseKeyPrefix + exerciseId;
 }
 
 void ProgressStore::recordExerciseResult (const juce::String& exerciseId, double accuracyPercent)
@@ -421,8 +432,8 @@ void ProgressStore::load()
 
     const auto& all = properties.getAllProperties();
     for (const auto& key : all.getAllKeys())
-        if (key.startsWith (exerciseKeyPrefix))
-            exerciseAccuracy[key.fromFirstOccurrenceOf (exerciseKeyPrefix, false, false)]
+        if (key.startsWith (keyPrefix + exerciseKeyPrefix))
+            exerciseAccuracy[key.fromFirstOccurrenceOf (keyPrefix + exerciseKeyPrefix, false, false)]
                 = all.getValue (key, {}).getIntValue();
 }
 

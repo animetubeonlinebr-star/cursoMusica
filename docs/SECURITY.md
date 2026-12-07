@@ -26,6 +26,27 @@ PostgreSQL; este documento cobre essa superfície.
 - Repositório e instalador não contêm credenciais. O `.gitignore` cobre arquivos
   de ambiente locais.
 
+## Contas locais do aluno (REQ-025, ADR 0009)
+
+- O cadastro pede **apenas** nome de usuário, senha e confirmação. Nenhum dado
+  pessoal é coletado — não há e-mail, telefone, nome completo nem documento.
+- **A senha nunca é gravada.** O `PropertiesFile` guarda salt aleatório (16
+  bytes), o digest **PBKDF2-HMAC-SHA256** (120 000 iterações) e o custo usado,
+  por conta. A comparação do digest é em tempo constante.
+- O nome de usuário é um **identificador de login** (3–24 caracteres, sem
+  acento), não um dado pessoal: é o que nomeia a linha do aluno no espelho
+  PostgreSQL (`config.student`).
+- **Nada de senha** em log, em mensagem de erro, no banco ou no instalador. A
+  suíte verifica que o valor gravado não é o texto digitado e que duas contas
+  com a mesma senha geram digests diferentes (`tests/TestMain.cpp`,
+  `testUserAccounts`).
+- Não há recuperação de senha nem bloqueio por tentativas nesta fase: o app é
+  local e quem tem o arquivo já tem o controle da máquina. Se o produto passar a
+  sincronizar contas entre máquinas, isso volta para revisão (servidor de
+  identidade, limite de tentativas, transporte seguro).
+- O progresso é **por conta** (`user/<usuário>/…` no arquivo e `student` no
+  banco), então uma conta não lê nem sobrescreve a outra.
+
 ## Superfície de rede
 
 - Conexão de saída (cliente libpq) para o host configurado; **desligada** quando
@@ -54,4 +75,6 @@ PostgreSQL; este documento cobre essa superfície.
 
 - Mudança que carrega código externo ou dado do usuário passa por este agente
   antes do merge (`AGENTS.md` §5, regra 7). A ADR 0006 foi revisada quanto a
-  segredos, injeção de SQL e I/O fora das threads críticas.
+  segredos, injeção de SQL e I/O fora das threads críticas. A ADR 0009 (contas
+  locais) foi revisada quanto a armazenamento de senha, salt, custo de hash,
+  comparação em tempo constante e ausência de dado pessoal.

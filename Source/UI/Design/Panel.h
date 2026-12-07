@@ -13,6 +13,9 @@ public:
 
     void paint (juce::Graphics& g) override;
 
+    void setTitle (juce::String newTitle);
+    juce::String getTitle() const { return title; }
+
     juce::Rectangle<int> getContentBounds() const;
 
 private:

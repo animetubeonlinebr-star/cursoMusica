@@ -36,6 +36,7 @@
 #include "Course/ProgressStore.h"
 #include "Data/AppSettings.h"
 #include "Data/ProgressDatabase.h"
+#include "Data/UserAccounts.h"
 
 // Minimal dependency-free test runner for the pure course logic (QA).
 // Runs on the build machine with no audio device, so it is CI-friendly.
@@ -5747,6 +5748,127 @@ void testBackingTrack()
     }
 }
 
+void testUserAccounts()
+{
+    std::cout << "UserAccounts\n";
+    using namespace cursomusica::data;
+
+    auto& settings = AppSettings::get();
+
+    UserAccounts accounts (settings);
+    accounts.clearAll();
+    accounts.setIterationsForTesting (1000);
+
+    // ---- user name and password rules (REQ-025)
+    check (UserAccounts::validateUsername ("").isNotEmpty(), "an empty user name is refused");
+    check (UserAccounts::validateUsername ("ab").isNotEmpty(), "a user name shorter than 3 is refused");
+    check (UserAccounts::validateUsername ("ana silva").isNotEmpty(), "spaces in the user name are refused");
+    check (UserAccounts::validateUsername ("joao!").isNotEmpty(), "punctuation other than . _ - is refused");
+    check (UserAccounts::validateUsername (juce::String::fromUTF8 ("joão")).isNotEmpty(),
+           "accented letters are refused (the name is a login key, not a display name)");
+    check (UserAccounts::validateUsername ("ana_92").isEmpty(), "a plain user name is accepted");
+    check (UserAccounts::validateUsername ("ana.silva-2").isEmpty(), "dots and hyphens are accepted");
+    check (UserAccounts::validateUsername (juce::String::repeatedString ("a", 30)).isNotEmpty(),
+           "a user name longer than 24 is refused");
+
+    check (UserAccounts::validatePassword ("").isNotEmpty(), "an empty password is refused");
+    check (UserAccounts::validatePassword ("12345").isNotEmpty(), "a password shorter than 6 is refused");
+    check (UserAccounts::validatePassword ("123456").isEmpty(), "a 6-character password is accepted");
+    check (UserAccounts::validatePassword (juce::String::repeatedString ("x", 65)).isNotEmpty(),
+           "a password longer than 64 is refused");
+
+    // ---- registration
+    check (! accounts.hasUsers(), "a clean settings file has no accounts");
+    check (accounts.getCurrentUser().isEmpty(), "nobody is signed in after a wipe");
+
+    check (accounts.registerUser ("ana", "segredo1", "segredo2").isNotEmpty(),
+           "a mismatched confirmation is refused");
+    check (! accounts.hasUsers(), "a refused registration creates nothing");
+
+    check (accounts.registerUser ("ana", "segredo1", "segredo1").isEmpty(),
+           "a valid registration succeeds");
+    check (accounts.hasUsers(), "the account exists after registration");
+    check (accounts.getLastUsername() == "ana", "the last user is remembered for the next login");
+    check (accounts.getCurrentUser() == "ana", "registering signs the student in");
+
+    // ---- the password is never stored in the clear
+    const auto storedHash = settings.getValue ("auth/users/ana/hash");
+    const auto storedSalt = settings.getValue ("auth/users/ana/salt");
+
+    check (storedHash.isNotEmpty() && storedSalt.isNotEmpty(), "the digest and the salt are stored");
+    check (! storedHash.contains ("segredo1"), "the stored digest is not the password");
+    check (! settings.getValue ("auth/users/ana/display").contains ("segredo"),
+           "no stored field carries the password");
+    check (settings.getIntValue ("auth/users/ana/iterations", 0) == 1000,
+           "the hashing cost is stored with the digest");
+    check (storedSalt != storedHash, "salt and digest are different values");
+
+    // ---- duplicates are refused, case-insensitively
+    check (accounts.registerUser ("ana", "outrasenha", "outrasenha").isNotEmpty(),
+           "a duplicate user name is refused");
+    check (accounts.registerUser ("ANA", "outrasenha", "outrasenha").isNotEmpty(),
+           "a duplicate with different case is refused");
+
+    // ---- authentication
+    check (accounts.authenticate ("ana", "segredo1"), "the right password signs in");
+    check (accounts.authenticate ("ANA", "segredo1"), "the user name is case-insensitive");
+    check (! accounts.authenticate ("ana", "segredo2"), "a wrong password is refused");
+    check (! accounts.authenticate ("ana", ""), "an empty password is refused");
+    check (! accounts.authenticate ("ninguem", "segredo1"), "an unknown user is refused");
+
+    // ---- two accounts with the same password get different digests
+    check (accounts.registerUser ("bia", "segredo1", "segredo1").isEmpty(), "a second account is created");
+    check (settings.getValue ("auth/users/bia/salt") != storedSalt,
+           "each account gets its own salt");
+    check (settings.getValue ("auth/users/bia/hash") != storedHash,
+           "the same password produces a different digest per account");
+    check (accounts.authenticate ("bia", "segredo1") && accounts.authenticate ("ana", "segredo1"),
+           "both accounts keep working with the same password");
+
+    // ---- session
+    accounts.setCurrentUser ("ana");
+    check (accounts.getCurrentUser() == "ana", "the session remembers the signed-in user");
+    {
+        UserAccounts reopened (settings);
+        check (reopened.getCurrentUser() == "ana", "the session survives a new instance");
+    }
+    accounts.setCurrentUser ({});
+    check (accounts.getCurrentUser().isEmpty(), "signing out clears the session");
+
+    // ---- progress is per account (REQ-025)
+    {
+        cursomusica::course::ProgressStore ana ("ana");
+        ana.setUnlockAll (false);
+        ana.recordGateResult (1, true);
+        ana.recordExerciseResult ("EX-13.A.1", 80);
+
+        cursomusica::course::ProgressStore bia ("bia");
+        bia.setUnlockAll (false);
+
+        check (ana.getHighestPassedModule() == 1, "the first account keeps its own gate result");
+        check (bia.getHighestPassedModule() == 0, "another account starts from zero");
+        check (ana.getExerciseAccuracy ("EX-13.A.1") == 80,
+               "the first account keeps its own exercise percentage");
+        check (bia.getExerciseAccuracy ("EX-13.A.1") == -1,
+               "another account does not see the first one's percentage");
+
+        // The legacy single-profile record is untouched by a named profile.
+        cursomusica::course::ProgressStore legacy;
+        legacy.setUnlockAll (false);
+        check (legacy.getHighestPassedModule() != 1,
+               "a named profile does not write into the legacy keys");
+
+        ana.reset();
+        bia.reset();
+    }
+
+    // ---- wipe
+    accounts.clearAll();
+    check (! accounts.hasUsers(), "clearing removes every account");
+    check (accounts.getLastUsername().isEmpty(), "clearing forgets the last user");
+    check (accounts.getCurrentUser().isEmpty(), "clearing ends the session");
+}
+
 int main()
 {
     testNoteMath();
@@ -5792,6 +5914,7 @@ int main()
     testDeviceSettings();
     testExerciseFilter();
     testDatabaseConfigPersistence();
+    testUserAccounts();
 
     std::cout << "\n" << (checks - failures) << "/" << checks << " checks passed\n";
     if (failures > 0)

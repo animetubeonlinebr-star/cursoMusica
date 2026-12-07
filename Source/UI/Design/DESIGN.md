@@ -73,6 +73,24 @@ Escala `xs=4`, `sm=8`, `md=16`, `lg=24`, `xl=40`.
 | `DevicePanel` | `DevicePanel.*` | Seleção de dispositivo, taxa e buffer |
 | `TransportPanel` | `TransportPanel.*` | Play, loop, velocidade e nível |
 | `SettingsComponent` | `SettingsComponent.*` | Configuração de dispositivo e cadeia VST3 |
+| `LoginComponent` | `LoginComponent.*` | Entrada e cadastro: usuário, senha e confirmação (REQ-025) |
+
+### Tela de entrada (REQ-025)
+
+- **Cobre a janela inteira** enquanto não há sessão; nada da área de estudo fica
+  clicável atrás dela.
+- Cabeçalho com a marca (`title`) e uma linha de contexto (`body`, secundária).
+- Um único `Panel` centralizado (460 px) com o título do modo — **ENTRAR** ou
+  **CRIAR CONTA** —, cada campo com o rótulo acima (`caption` em negrito,
+  `textSecondary`) e dois botões na mesma linha: a ação primária
+  (Entrar/Criar conta) e a troca de modo (Criar conta/Já tenho conta).
+- O erro aparece **dentro do cartão**, em `danger`, logo acima dos botões; o
+  sucesso (nada a mostrar hoje) usaria `success`.
+- Campos de senha usam o caractere `•` e **não** guardam histórico.
+- O modo de cadastro mostra o terceiro campo (Confirmar senha) e limpa o nome;
+  o modo de entrada pré-preenche o último usuário, selecionado para digitar.
+- Depois do login o cabeçalho principal mostra `Aluno: <usuário>` (`caption`,
+  `accentAlt`) e o botão **Sair**.
 
 ## Contraste
 

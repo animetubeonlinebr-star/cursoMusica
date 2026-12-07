@@ -29,7 +29,11 @@ namespace cursomusica::course
 class ProgressStore
 {
 public:
-    ProgressStore();
+    // `profile` is the signed-in student (REQ-025). It namespaces the local
+    // keys (`user/<profile>/...`) and names the row in the database mirror, so
+    // two accounts on the same machine never share progress. Empty keeps the
+    // legacy single-profile keys.
+    explicit ProgressStore (const juce::String& profile = {});
     ~ProgressStore();
 
     // True when the module can be opened: either it is unlocked by the linear
@@ -76,8 +80,8 @@ private:
     void enqueueRemoteExercise (const juce::String& exerciseId, double accuracyPercent);
     void enqueueRemoteWipe();
 
-    // The key is "exercise/<id>", the value is the accuracy in percent.
-    static juce::String exerciseKey (const juce::String& exerciseId);
+    // The key is "<prefix>exercise/<id>", the value is the accuracy in percent.
+    juce::String exerciseKey (const juce::String& exerciseId) const;
 
     std::atomic<int> highestPassedModule { 0 };
     std::atomic<bool> unlockAll { false };
@@ -94,6 +98,8 @@ private:
     // Shared with every other persisting component (see AppSettings): a second
     // PropertiesFile over the same file would drop the keys it never loaded.
     juce::PropertiesFile& properties;
+    juce::String keyPrefix;
+    juce::String highestPassedKey;
     data::PostgresConfig config;
     std::unique_ptr<SyncThread> sync;
 
