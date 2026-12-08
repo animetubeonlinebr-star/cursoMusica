@@ -1,8 +1,8 @@
 #pragma once
 
-#include <juce_data_structures/juce_data_structures.h>
+#include <juce_core/juce_core.h>
 
-#include "Data/AppSettings.h"
+#include "Data/DataStore.h"
 
 #include <atomic>
 #include <memory>
@@ -23,7 +23,7 @@ public:
     static constexpr float minReferenceHz     = 400.0f;
     static constexpr float maxReferenceHz     = 480.0f;
 
-    TuningSettings();
+    explicit TuningSettings (data::DataStore& store);
 
     float getReferenceHz() const noexcept { return referenceHz.load(); }
 
@@ -38,8 +38,7 @@ private:
     void save() const;
 
     std::atomic<float> referenceHz { defaultReferenceHz };
-    // Shared with every other persisting component (see AppSettings).
-    juce::PropertiesFile& properties;
+    data::DataStore& store;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TuningSettings)
 };

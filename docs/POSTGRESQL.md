@@ -84,6 +84,45 @@ sozinho, de forma idempotente, na primeira conexão (`ProgressDatabase::ensureSc
 
 ## 4. Configurar o app
 
+Depois da centralização (ADR 0010) o banco **é** o armazenamento. A escolha do
+modo e o endereço do servidor ficam num arquivo pequeno,
+`%APPDATA%\CursoMusica\CursoMusica.bootstrap` (Linux:
+`~/.config/CursoMusica/CursoMusica.bootstrap`), que o instalador escreve:
+
+```xml
+<PROPERTIES>
+  <VALUE name="storage/mode" val="postgres"/>   <!-- ou "local" -->
+  <VALUE name="database/host" val="localhost"/>
+  <VALUE name="database/port" val="5432"/>
+  <VALUE name="database/user" val="cursomusica"/>
+  <VALUE name="database/name" val="curso-musica"/>
+  <VALUE name="database/schema" val="curso-musica"/>
+</PROPERTIES>
+```
+
+Sem `storage/mode = postgres` (ou com `CURSOMUSICA_PG_DISABLE=1`) o app roda no
+modo local, com o `CursoMusica.settings` — útil para desenvolvimento e para a
+suíte de testes. A senha do banco **não** entra no bootstrap: vem de
+`PGPASSWORD`/`pgpass`.
+
+### 4.0 Migrar os dados de uma instalação anterior
+
+```powershell
+# o instalador faz isso sozinho quando acha o arquivo antigo; à mão:
+& "$env:ProgramFiles\CursoMusica\CursoMusicaMigrator.exe" `
+    --settings "$env:APPDATA\CursoMusica\CursoMusica.settings" `
+    --host localhost --port 5432 --user cursomusica `
+    --database curso-musica --schema curso-musica
+
+# conferir sem gravar, e devolver o arquivo original (byte a byte)
+& .\CursoMusicaMigrator.exe --dry-run --settings ...
+& .\CursoMusicaMigrator.exe --export "C:\temp\restaurado.settings"
+```
+
+O migrador copia salt/digest/custo das contas **como estão** (não vê a senha),
+grava o arquivo inteiro em `settings_snapshot.payload` (`bytea`) e é
+reexecutável (UPSERT/`NOT EXISTS`). Log em `%TEMP%\cursomusica-storage.log`.
+
 ### 4.1 Pela janela de Configurações (recomendado no Windows)
 
 A forma normal de ligar o espelhamento é a janela **Configurações → Banco de

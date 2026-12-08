@@ -237,10 +237,44 @@ Regras de integridade:
 - O `exercise_id` é o identificador estável do exercício no catálogo
   (`Exercise::id`); não é dado pessoal.
 
+## Armazenamento central — migração v6 (ADR 0010)
+
+Pedido do cliente: **centralizar** os dados no PostgreSQL, com um **migrador**
+ao lado do instalador e com os dados podendo ser guardados como **array de
+bytes** e devolvidos ao formato original.
+
+| Objeto | Colunas | Chaves | Versão |
+|---|---|---|---|
+| `student` | id, username, display_name, **salt, hash, iterations**, created_at | PK id, UK username | v6 |
+| `module_attempt` | id, student_id, module_id, passed, **source**, recorded_at | PK id, FK student | v6 |
+| `exercise_progress` | student_id, exercise_id, accuracy, updated_at | PK (student_id, exercise_id) | v2 |
+| `app_setting` | key, value, updated_at | PK key | v6 |
+| `settings_snapshot` | id, taken_at, source, **payload bytea** | PK id | v6 |
+| `v_student_progress` | student_id, highest_passed_module, updated_at | view | v2 |
+
+Regras:
+
+- **Contas no banco**: o digest da senha (PBKDF2-HMAC-SHA256) vai como está —
+  o migrador **não** recalcula nada e nunca vê a senha (ADR 0009).
+- **`source`** em `module_attempt`: `gate` (o aluno tocou) ou `migrated` (o
+  migrador reconstruiu o "módulo mais alto" que a v1 guardava sem histórico).
+- **Preferências** (`tuner/referenceHz`, `audio/deviceSelection`, `vst3…`) vão
+  para `app_setting` como chave/valor; o XML do dispositivo/plugin vai literal.
+- **Array de bytes**: o arquivo antigo inteiro é guardado em
+  `settings_snapshot.payload` (`bytea`); `CursoMusicaMigrator --export` escreve
+  esse blob de volta e o resultado é **idêntico byte a byte** ao original
+  (verificado com `cmp`).
+- **Migração idempotente e não destrutiva**: contas e acertos são UPSERT, gates
+  usam `NOT EXISTS`, e o arquivo original não é apagado.
+- O que fica na máquina é só o `CursoMusica.bootstrap` (modo, endereço do
+  servidor e sessão) — nenhum dado do aluno.
+
 ## Governança
 
 - **Nada de dado pessoal** nesta fase: `student_id` é um rótulo local.
 - Credenciais vêm **só do ambiente**; ver `docs/SECURITY.md`.
 - Como ligar o banco (Windows/Linux, inclusive PostgreSQL 18): `docs/POSTGRESQL.md`; script pronto em `tools/setup_postgres.sh`.
-- O app continua **local-first**: o banco é espelho, não dependência de
+- O modo local continua existindo (sem servidor); no modo central o banco **é**
+  o armazenamento (ADR 0010). Comportamento antigo, mantido só como referência:
+  o app continua **local-first**: o banco é espelho, não dependência de
   execução. `main` e o instalador permanecem funcionais sem banco.

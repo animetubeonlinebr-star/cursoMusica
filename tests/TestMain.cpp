@@ -35,6 +35,8 @@
 #include "Course/Transposition.h"
 #include "Course/ProgressStore.h"
 #include "Data/AppSettings.h"
+#include "Data/Bootstrap.h"
+#include "Data/LocalDataStore.h"
 #include "Data/ProgressDatabase.h"
 #include "Data/UserAccounts.h"
 
@@ -663,18 +665,41 @@ void testModuleCatalog()
     }
 }
 
-// Progress persistence in PostgreSQL (ADR 0006). The unit part always runs; the
-// integration part runs only when a real database is reachable, so CI without a
-// server still passes and a developer with one gets the real path exercised.
+namespace
+{
+    // Hermetic storage for the tests: a throwaway settings file, never the real
+    // one of the machine running the suite.
+    std::unique_ptr<juce::PropertiesFile> makeTempSettings()
+    {
+        auto file = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                        .getNonexistentChildFile ("cursomusica-test", ".settings", false);
+
+        juce::PropertiesFile::Options options;
+        options.applicationName = "CursoMusicaTest";
+        options.filenameSuffix = ".settings";
+        options.folderName = "CursoMusicaTest";
+        options.storageFormat = juce::PropertiesFile::storeAsXML;
+
+        return std::make_unique<juce::PropertiesFile> (file, options);
+    }
+
+    juce::File makeTempBootstrapFile()
+    {
+        return juce::File::getSpecialLocation (juce::File::tempDirectory)
+                   .getNonexistentChildFile ("cursomusica-bootstrap", ".bootstrap", false);
+    }
+}
+
+// Central schema (docs/DATA-MODEL.md, ADR 0010). The unit part always runs; the
+// integration part runs only when a real database is reachable.
 void testProgressDatabase()
 {
-    std::cout << "ProgressDatabase\n";
+    std::cout << "ProgressDatabase (schema v2)\n";
     using namespace cursomusica::data;
 
     const auto config = PostgresConfig::fromEnvironment();
     check (config.port == "5432", "default PostgreSQL port is 5432");
-    check (config.schema == "curso", "default schema is curso");
-    check (config.student.isNotEmpty(), "a student id is always present");
+    check (config.schema == "curso-musica", "default schema is curso-musica");
 
     ProgressDatabase database;
 
@@ -682,8 +707,8 @@ void testProgressDatabase()
     {
         // Local-only build: every call must be a safe no-op, never a crash.
         check (! database.connect (config), "connect is a no-op without libpq");
-        check (database.loadHighestPassedModule() == -1, "load returns -1 without libpq");
-        check (! database.saveHighestPassedModule (1), "save is a no-op without libpq");
+        check (database.loadHighestPassed ("aluno") == 0, "load returns 0 without libpq");
+        check (database.loadAccounts().empty(), "no account is read without libpq");
         check (! database.ensureSchema(), "ensureSchema is a no-op without libpq");
         std::cout << "  (built without libpq: local-only path verified)\n";
         return;
@@ -691,144 +716,190 @@ void testProgressDatabase()
 
     if (! config.isEnabled() || ! database.connect (config))
     {
-        // No database in this environment (CI): the code must degrade cleanly.
         check (! database.isConnected(), "not connected without a server");
-        check (database.loadHighestPassedModule() == -1, "load returns -1 when offline");
+        check (database.loadHighestPassed ("aluno") == 0, "load returns 0 when offline");
         check (database.lastError().isNotEmpty(), "an offline attempt reports an error");
         std::cout << "  (no PostgreSQL reachable: offline path verified)\n";
         return;
     }
 
     check (database.isConnected(), "connected to PostgreSQL");
-    check (database.ensureSchema(), "schema and tables are created (idempotent)");
+    check (database.ensureSchema(), "schema and tables are created");
     check (database.ensureSchema(), "ensureSchema is idempotent");
 
-    // Use a throwaway student id, unique per run, so the test never disturbs
-    // real progress and is repeatable (each run starts from a clean row).
-    auto testConfig = config;
-    testConfig.student = "qa-integration-" + juce::String (juce::Time::currentTimeMillis());
-    ProgressDatabase scoped;
-    check (scoped.connect (testConfig), "scoped connection opens");
+    // A throwaway student, unique per run, so the test never disturbs real data.
+    const auto suffix = juce::String (juce::Time::currentTimeMillis()).substring (3);
+    const auto student = "qa" + suffix;
 
-    check (scoped.ensureSchema(), "scoped schema ready");
+    AccountRecord account;
+    account.username = student;
+    account.displayName = "QA " + suffix;
+    account.salt = "c2FsdA==";
+    account.iterations = 1000;
+    account.hash = "aGFzaA==";
 
-    check (scoped.loadHighestPassedModule() == -1, "a fresh student has no record");
+    check (database.saveAccount (account), "an account is saved");
 
-    check (scoped.saveHighestPassedModule (3), "first save succeeds");
-    check (scoped.loadHighestPassedModule() == 3, "saved value is read back");
+    bool found = false;
+    for (const auto& loaded : database.loadAccounts())
+        if (loaded.username == student)
+        {
+            found = true;
+            check (loaded.salt == account.salt && loaded.hash == account.hash,
+                   "salt and digest round-trip");
+        }
 
-    // Monotonicity: a lower value must never overwrite a higher one.
-    check (scoped.saveHighestPassedModule (1), "lower save is accepted");
-    check (scoped.loadHighestPassedModule() == 3, "progress never goes backwards");
+    check (found, "the account is read back");
 
-    check (scoped.saveHighestPassedModule (5), "higher save succeeds");
-    check (scoped.loadHighestPassedModule() == 5, "progress advances");
+    // The highest passed module is derived from the attempts (the view), so the
+    // same fact is never stored twice.
+    check (database.loadHighestPassed (student) == 0, "a fresh student has no progress");
+    check (database.recordModuleAttempt (student, 1, true), "a passed gate is appended");
+    check (database.recordModuleAttempt (student, 2, true), "a second gate is appended");
+    check (database.loadHighestPassed (student) == 2, "the view derives the highest module");
+    check (database.recordModuleAttempt (student, 3, false), "a failed attempt is appended too");
+    check (database.loadHighestPassed (student) == 2, "a failure does not advance");
 
-    check (scoped.recordModuleResult (5, true), "gate result is appended");
-    check (scoped.recordModuleResult (5, false), "a failed attempt is appended too");
+    check (database.saveExerciseResult (student, "EX-1.A.1", 80), "exercise accuracy is saved");
+    check (database.saveExerciseResult (student, "EX-1.A.1", 95), "a later attempt replaces it");
 
-    // Per-exercise accuracy: last value wins, and reading an unknown id misses.
-    check (scoped.loadExerciseResult ("gate-1") == -1, "an unseen exercise has no result");
-    check (scoped.saveExerciseResult ("gate-1", 80.0), "exercise result is saved");
-    check (scoped.loadExerciseResult ("gate-1") == 80, "the exercise result is read back");
-    check (scoped.saveExerciseResult ("gate-1", 95.0), "a later attempt overwrites it");
-    check (scoped.loadExerciseResult ("gate-1") == 95, "the last percentage is what stays");
-    check (scoped.saveExerciseResult ("gate-2", 100.0), "a second exercise is saved");
+    auto results = database.loadExerciseResults (student);
+    check (results.size() == 1, "only the last percentage per exercise is kept");
+    check (! results.empty() && results[0].second == 95, "the last percentage is what stays");
 
-    const auto all = scoped.loadExerciseResults();
-    check (all.size() == 2, "all exercise results of the student are listed");
+    check (database.saveSetting ("tuner/referenceHz", "442.0"), "a preference is saved");
+    check (database.loadSetting ("tuner/referenceHz") == "442.0", "the preference is read back");
 
-    // The student can erase their data (docs/DATA.md): clearProgress() must wipe
-    // every row of this student and leave the other students untouched.
-    check (scoped.clearProgress(), "clearProgress wipes the student's rows");
-    check (scoped.loadHighestPassedModule() == -1, "the progress record is gone");
-    check (scoped.loadExerciseResult ("gate-1") == -1, "the exercise result is gone");
-    check (scoped.loadExerciseResults().empty(), "no exercise result survives the wipe");
-    check (scoped.clearProgress(), "clearing an already empty record is fine");
+    // The original settings file, kept as bytes so the migration can be undone.
+    const juce::String xml = "<PROPERTIES><VALUE name=\"x\" val=\"1\"/></PROPERTIES>";
+    juce::MemoryBlock payload (xml.toRawUTF8(), xml.getNumBytesAsUTF8());
+    check (database.saveSnapshot (payload, "test"), "the snapshot is stored as bytes");
+    const auto restored = database.loadLatestSnapshot();
+    check (restored == payload, "the snapshot comes back byte for byte");
+
+    check (database.clearProgress (student), "clearProgress wipes the progress");
+    check (database.loadHighestPassed (student) == 0, "the derived record is gone");
+    check (database.loadExerciseResults (student).empty(), "no exercise result survives the wipe");
+
+    check (database.removeAccount (student), "the account is removed");
+    check (database.clearProgress (student), "clearing an already empty record is fine");
 
     std::cout << "  (integration against PostgreSQL verified)\n";
 }
 
-// End-to-end: the ProgressStore must save locally and mirror to PostgreSQL
-// without blocking, and the module gate must follow the saved record.
+// The progress store keeps the values in memory and hands them to the store.
 void testProgressStore()
 {
     std::cout << "ProgressStore\n";
     using namespace cursomusica::course;
+    using namespace cursomusica::data;
+
+    auto properties = makeTempSettings();
+    const auto path = properties->getFile();
 
     {
-        ProgressStore store;
-        store.setUnlockAll (false);
+        LocalDataStore store (*properties);
+        ProgressStore progress (store);
+        progress.setUnlockAll (false);
 
-        check (! store.isModuleUnlocked (2), "module 2 starts locked");
+        check (! progress.isModuleUnlocked (2), "module 2 starts locked");
 
-        store.recordGateResult (1, true);
-        check (store.getHighestPassedModule() == 1, "passing module 1 is recorded");
-        check (store.isModuleUnlocked (2), "passing module 1 unlocks module 2");
-        check (! store.isModuleUnlocked (3), "module 3 stays locked");
+        progress.recordGateResult (1, true);
+        check (progress.getHighestPassedModule() == 1, "passing module 1 is recorded");
+        check (progress.isModuleUnlocked (2), "passing module 1 unlocks module 2");
+        check (! progress.isModuleUnlocked (3), "module 3 stays locked");
 
-        // A failure never advances, and never regresses an earlier pass.
-        store.recordGateResult (2, false);
-        check (store.getHighestPassedModule() == 1, "a failure does not advance");
-        store.recordGateResult (1, true);
-        check (store.getHighestPassedModule() == 1, "re-passing does not regress");
-    }
+        progress.recordGateResult (2, false);
+        check (progress.getHighestPassedModule() == 1, "a failure does not advance");
+        progress.recordGateResult (1, true);
+        check (progress.getHighestPassedModule() == 1, "re-passing does not regress");
 
-    // The local record survives a new instance (offline persistence).
-    {
-        ProgressStore reopened;
-        check (reopened.getHighestPassedModule() == 1,
-               "local progress survives a restart");
-
-        // Per-exercise accuracy is remembered locally too (client request).
-        check (reopened.getExerciseAccuracy ("never-attempted") == -1,
+        check (progress.getExerciseAccuracy ("never-attempted") == -1,
                "an exercise never attempted has no stored percentage");
-        reopened.recordExerciseResult ("gate-1", 80.4);
-        check (reopened.getExerciseAccuracy ("gate-1") == 80,
+
+        progress.recordExerciseResult ("gate-1", 80.4);
+        check (progress.getExerciseAccuracy ("gate-1") == 80,
                "the last accuracy is stored (rounded)");
 
-        // A later attempt replaces the previous percentage.
-        reopened.recordExerciseResult ("gate-1", 92.0);
-        check (reopened.getExerciseAccuracy ("gate-1") == 92,
-               "a new attempt updates the stored percentage");
-
-        // Out-of-range values are clamped, so the UI can never show 130%.
-        reopened.recordExerciseResult ("gate-1", 130.0);
-        check (reopened.getExerciseAccuracy ("gate-1") == 100,
+        progress.recordExerciseResult ("gate-1", 130.0);
+        check (progress.getExerciseAccuracy ("gate-1") == 100,
                "the stored percentage is clamped to 100");
 
-        // Clean up the shared local record so reruns start from scratch.
-        reopened.reset();
-        check (reopened.getHighestPassedModule() == 0, "reset clears the record");
-        check (reopened.getExerciseAccuracy ("gate-1") == -1,
-               "reset clears the per-exercise percentages too");
+        progress.recordExerciseResult ("gate-9", 55.0);
 
-        // Regression: the mirror must not resurrect the erased record. A reset
-        // also wipes the database rows, and until that wipe lands the background
-        // reconcile is blocked; otherwise it would raise highestPassedModule back
-        // from the stale remote row (this made the suite flaky in CI, where a
-        // real PostgreSQL is present).
-        if (reopened.isRemoteConfigured())
-        {
-            juce::Thread::sleep (2500);
-            check (reopened.getHighestPassedModule() == 0,
-                   "the mirror does not restore the erased record");
-        }
+        check (progress.getRemoteStatus().contains ("local"),
+               "the status names the local store");
     }
 
-    // And the per-exercise percentage survives a restart as well.
+    // A new instance over the same file sees the same record: the persistence is
+    // real, not just the in-memory cache.
     {
-        ProgressStore store;
-        store.recordExerciseResult ("gate-9", 55.0);
+        auto reopenedProperties = std::make_unique<juce::PropertiesFile> (
+            path, juce::PropertiesFile::Options {});
+        LocalDataStore store (*reopenedProperties);
+        ProgressStore reopened (store);
 
-        ProgressStore reopened;
+        check (reopened.getHighestPassedModule() == 1, "progress survives a restart");
         check (reopened.getExerciseAccuracy ("gate-9") == 55,
                "the per-exercise percentage survives a restart");
+
         reopened.reset();
+        check (reopened.getHighestPassedModule() == 0, "reset clears the record");
+        check (reopened.getExerciseAccuracy ("gate-9") == -1,
+               "reset clears the per-exercise percentages too");
     }
 }
 
+void testBootstrap()
+{
+    std::cout << "Bootstrap (connection + session)\n";
+    using namespace cursomusica::data;
 
+    const auto file = makeTempBootstrapFile();
+    file.deleteFile();
+
+    {
+        Bootstrap bootstrap (file);
+
+        check (! bootstrap.usesPostgres(), "a fresh bootstrap stays local");
+        check (! bootstrap.getDatabaseConfig().isEnabled(), "no server is configured");
+
+        PostgresConfig config;
+        config.host = "db.example";
+        config.port = "5433";
+        config.user = "cursomusica";
+        config.dbname = "curso-musica";
+        config.schema = "curso-musica";
+
+        bootstrap.setDatabaseConfig (config);
+        bootstrap.setUsesPostgres (true);
+
+        check (bootstrap.usesPostgres(), "the database mode is remembered");
+        check (bootstrap.getDatabaseConfig().host == "db.example", "the host round-trips");
+        check (bootstrap.getDatabaseConfig().port == "5433", "the port round-trips");
+        check (bootstrap.getDatabaseConfig().schema == "curso-musica", "the schema round-trips");
+
+        bootstrap.setLastUsername ("Aluno");
+        bootstrap.setCurrentUsername ("aluno");
+
+        // The password is never written (docs/SECURITY.md).
+        const auto text = file.loadFileAsString();
+        check (! text.contains ("PGPASSWORD"), "the bootstrap never mentions the password");
+        check (! text.contains ("password"), "no password key is stored");
+    }
+
+    {
+        Bootstrap reopened (file);
+        check (reopened.usesPostgres(), "the mode survives a restart");
+        check (reopened.getLastUsername() == "Aluno", "the last user survives a restart");
+        check (reopened.getCurrentUsername() == "aluno", "the session survives a restart");
+
+        reopened.setCurrentUsername ({});
+        check (reopened.getCurrentUsername().isEmpty(), "signing out clears the session");
+    }
+
+    file.deleteFile();
+}
 
 void testExerciseFilter()
 {
@@ -875,58 +946,6 @@ void testExerciseFilter()
     // An empty filter means "all exercises of the module" (the all-topics link).
     check ((int) exercisesForTopic (*m1, {}).size() == (int) m1->exercises.size(),
            "an empty filter lists the whole module");
-}
-
-void testDatabaseConfigPersistence()
-{
-    std::cout << "PostgresConfig persistence (Settings window)\n";
-    using namespace cursomusica::data;
-
-    auto& settings = AppSettings::get();
-
-    // Clean slate: with nothing saved and no PGHOST, the mirror is off, so the
-    // app never tried to create the schema (the reported bug).
-    settings.removeValue ("database/enabled");
-    settings.removeValue ("database/host");
-    check (! PostgresConfig::fromSettings().isEnabled(),
-           "no saved configuration means local-only mode");
-
-    // What the Settings window writes must round-trip, host and all.
-    PostgresConfig saved;
-    saved.host   = "db.example";
-    saved.port   = "5433";
-    saved.user   = "cursomusica";
-    saved.dbname = "curso-musica";
-    saved.schema = "curso";
-    saved.disabled = false;
-    saved.saveToSettings();
-
-    const auto loaded = PostgresConfig::fromSettings();
-    check (loaded.isEnabled(), "a saved host turns the mirror on");
-    check (loaded.host == "db.example", "the host round-trips");
-    check (loaded.port == "5433", "the port round-trips");
-    check (loaded.user == "cursomusica", "the user round-trips");
-    check (loaded.schema == "curso", "the schema round-trips");
-
-    // The password must never be written to the settings file (docs/SECURITY.md).
-    const auto text = settings.getFile().loadFileAsString();
-    check (! text.contains ("PGPASSWORD"), "the settings file never mentions the password");
-    check (! text.contains ("database/password"), "no password key is stored");
-
-    // Turning the mirror off again is honoured.
-    auto off = saved;
-    off.disabled = true;
-    off.saveToSettings();
-    check (! PostgresConfig::fromSettings().isEnabled(),
-           "clearing the toggle returns to local-only mode");
-
-    settings.removeValue ("database/enabled");
-    settings.removeValue ("database/host");
-    settings.removeValue ("database/port");
-    settings.removeValue ("database/user");
-    settings.removeValue ("database/name");
-    settings.removeValue ("database/schema");
-    settings.saveIfNeeded();
 }
 
 void testSharedSettings()
@@ -5753,11 +5772,25 @@ void testUserAccounts()
     std::cout << "UserAccounts\n";
     using namespace cursomusica::data;
 
-    auto& settings = AppSettings::get();
+    auto properties = makeTempSettings();
+    LocalDataStore store (*properties);
 
-    UserAccounts accounts (settings);
+    const auto bootstrapFile = makeTempBootstrapFile();
+    bootstrapFile.deleteFile();
+    Bootstrap bootstrap (bootstrapFile);
+
+    UserAccounts accounts (store, bootstrap);
     accounts.clearAll();
     accounts.setIterationsForTesting (1000);
+
+    const auto accountFor = [&store] (const juce::String& name)
+    {
+        for (const auto& account : store.loadAccounts())
+            if (account.username == name)
+                return account;
+
+        return AccountRecord {};
+    };
 
     // ---- user name and password rules (REQ-025)
     check (UserAccounts::validateUsername ("").isNotEmpty(), "an empty user name is refused");
@@ -5778,7 +5811,7 @@ void testUserAccounts()
            "a password longer than 64 is refused");
 
     // ---- registration
-    check (! accounts.hasUsers(), "a clean settings file has no accounts");
+    check (! accounts.hasUsers(), "a clean store has no accounts");
     check (accounts.getCurrentUser().isEmpty(), "nobody is signed in after a wipe");
 
     check (accounts.registerUser ("ana", "segredo1", "segredo2").isNotEmpty(),
@@ -5792,16 +5825,13 @@ void testUserAccounts()
     check (accounts.getCurrentUser() == "ana", "registering signs the student in");
 
     // ---- the password is never stored in the clear
-    const auto storedHash = settings.getValue ("auth/users/ana/hash");
-    const auto storedSalt = settings.getValue ("auth/users/ana/salt");
+    const auto ana = accountFor ("ana");
 
-    check (storedHash.isNotEmpty() && storedSalt.isNotEmpty(), "the digest and the salt are stored");
-    check (! storedHash.contains ("segredo1"), "the stored digest is not the password");
-    check (! settings.getValue ("auth/users/ana/display").contains ("segredo"),
-           "no stored field carries the password");
-    check (settings.getIntValue ("auth/users/ana/iterations", 0) == 1000,
-           "the hashing cost is stored with the digest");
-    check (storedSalt != storedHash, "salt and digest are different values");
+    check (ana.hash.isNotEmpty() && ana.salt.isNotEmpty(), "the digest and the salt are stored");
+    check (! ana.hash.contains ("segredo1"), "the stored digest is not the password");
+    check (! ana.displayName.contains ("segredo"), "no stored field carries the password");
+    check (ana.iterations == 1000, "the hashing cost is stored with the digest");
+    check (ana.salt != ana.hash, "salt and digest are different values");
 
     // ---- duplicates are refused, case-insensitively
     check (accounts.registerUser ("ana", "outrasenha", "outrasenha").isNotEmpty(),
@@ -5818,18 +5848,19 @@ void testUserAccounts()
 
     // ---- two accounts with the same password get different digests
     check (accounts.registerUser ("bia", "segredo1", "segredo1").isEmpty(), "a second account is created");
-    check (settings.getValue ("auth/users/bia/salt") != storedSalt,
-           "each account gets its own salt");
-    check (settings.getValue ("auth/users/bia/hash") != storedHash,
-           "the same password produces a different digest per account");
+
+    const auto bia = accountFor ("bia");
+
+    check (bia.salt != ana.salt, "each account gets its own salt");
+    check (bia.hash != ana.hash, "the same password produces a different digest per account");
     check (accounts.authenticate ("bia", "segredo1") && accounts.authenticate ("ana", "segredo1"),
            "both accounts keep working with the same password");
 
-    // ---- session
+    // ---- session lives in the bootstrap, not in the shared store
     accounts.setCurrentUser ("ana");
     check (accounts.getCurrentUser() == "ana", "the session remembers the signed-in user");
     {
-        UserAccounts reopened (settings);
+        UserAccounts reopened (store, bootstrap);
         check (reopened.getCurrentUser() == "ana", "the session survives a new instance");
     }
     accounts.setCurrentUser ({});
@@ -5837,29 +5868,30 @@ void testUserAccounts()
 
     // ---- progress is per account (REQ-025)
     {
-        cursomusica::course::ProgressStore ana ("ana");
-        ana.setUnlockAll (false);
-        ana.recordGateResult (1, true);
-        ana.recordExerciseResult ("EX-13.A.1", 80);
+        cursomusica::course::ProgressStore anaProgress (store, "ana");
+        anaProgress.setUnlockAll (false);
+        anaProgress.recordGateResult (1, true);
+        anaProgress.recordExerciseResult ("EX-13.A.1", 80);
 
-        cursomusica::course::ProgressStore bia ("bia");
-        bia.setUnlockAll (false);
+        cursomusica::course::ProgressStore biaProgress (store, "bia");
+        biaProgress.setUnlockAll (false);
 
-        check (ana.getHighestPassedModule() == 1, "the first account keeps its own gate result");
-        check (bia.getHighestPassedModule() == 0, "another account starts from zero");
-        check (ana.getExerciseAccuracy ("EX-13.A.1") == 80,
+        check (anaProgress.getHighestPassedModule() == 1, "the first account keeps its own gate result");
+        check (biaProgress.getHighestPassedModule() == 0, "another account starts from zero");
+        check (anaProgress.getExerciseAccuracy ("EX-13.A.1") == 80,
                "the first account keeps its own exercise percentage");
-        check (bia.getExerciseAccuracy ("EX-13.A.1") == -1,
+        check (biaProgress.getExerciseAccuracy ("EX-13.A.1") == -1,
                "another account does not see the first one's percentage");
 
         // The legacy single-profile record is untouched by a named profile.
-        cursomusica::course::ProgressStore legacy;
+        cursomusica::course::ProgressStore legacy (store);
         legacy.setUnlockAll (false);
         check (legacy.getHighestPassedModule() != 1,
                "a named profile does not write into the legacy keys");
 
-        ana.reset();
-        bia.reset();
+        anaProgress.reset();
+        biaProgress.reset();
+        legacy.reset();
     }
 
     // ---- wipe
@@ -5913,7 +5945,7 @@ int main()
     testSharedSettings();
     testDeviceSettings();
     testExerciseFilter();
-    testDatabaseConfigPersistence();
+    testBootstrap();
     testUserAccounts();
 
     std::cout << "\n" << (checks - failures) << "/" << checks << " checks passed\n";

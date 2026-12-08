@@ -94,6 +94,10 @@ target_sources(CursoMusica PRIVATE
     Source/Course/ModuleCatalog.cpp
     Source/Data/ProgressDatabase.cpp
     Source/Data/AppSettings.cpp
+    Source/Data/Bootstrap.cpp
+    Source/Data/LocalDataStore.cpp
+    Source/Data/PostgresDataStore.cpp
+    Source/Data/Storage.cpp
     Source/Data/UserAccounts.cpp
     Source/Course/Content/Topics.cpp
     Source/Course/Content/Diagrams.cpp
@@ -403,6 +407,10 @@ target_sources(CursoMusicaTests PRIVATE
     Source/Course/ProgressStore.cpp
     Source/Data/ProgressDatabase.cpp
     Source/Data/AppSettings.cpp
+    Source/Data/Bootstrap.cpp
+    Source/Data/LocalDataStore.cpp
+    Source/Data/PostgresDataStore.cpp
+    Source/Data/Storage.cpp
     Source/Data/UserAccounts.cpp
     Source/Course/Content/Topics.cpp
     Source/Course/Content/Diagrams.cpp
@@ -559,6 +567,40 @@ target_link_libraries(CursoMusicaTests
 add_test(NAME course_logic COMMAND CursoMusicaTests)
 
 # ---------------------------------------------------------------------------
+# Migrator (ADR 0010): moves the old CursoMusica.settings into the central
+# PostgreSQL schema and can put the original file back byte for byte. It is
+# shipped next to the installer, so an existing install can be converted
+# without losing the student's progress or password.
+# ---------------------------------------------------------------------------
+juce_add_console_app(CursoMusicaMigrator PRODUCT_NAME "CursoMusicaMigrator")
+
+target_sources(CursoMusicaMigrator PRIVATE
+    tools/migrator/Migrator.cpp
+    Source/Data/AppSettings.cpp
+    Source/Data/Bootstrap.cpp
+    Source/Data/ProgressDatabase.cpp)
+
+target_include_directories(CursoMusicaMigrator PRIVATE Source)
+
+target_compile_definitions(CursoMusicaMigrator PRIVATE
+    JUCE_USE_CURL=0
+    JUCE_WEB_BROWSER=0)
+
+target_link_libraries(CursoMusicaMigrator
+    PRIVATE
+        juce::juce_core
+        juce::juce_data_structures
+    PUBLIC
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_warning_flags)
+
+if(PostgreSQL_FOUND)
+    target_include_directories(CursoMusicaMigrator PRIVATE ${PostgreSQL_INCLUDE_DIRS})
+    target_link_libraries(CursoMusicaMigrator PRIVATE PostgreSQL::PostgreSQL)
+    target_compile_definitions(CursoMusicaMigrator PRIVATE CURSOMUSICA_HAS_POSTGRES=1)
+endif()
+
+# ---------------------------------------------------------------------------
 # Usage test (end-to-end acceptance, REQ-024 flow + tuner + modules).
 #
 # A separate console target that drives the real engine, plugin host, database
@@ -619,6 +661,10 @@ if(CURSOMUSICA_USAGE_TEST)
         Source/Course/ModuleCatalog.cpp
         Source/Data/ProgressDatabase.cpp
         Source/Data/AppSettings.cpp
+        Source/Data/Bootstrap.cpp
+        Source/Data/LocalDataStore.cpp
+        Source/Data/PostgresDataStore.cpp
+        Source/Data/Storage.cpp
     Source/Data/UserAccounts.cpp
         Source/Course/Content/Topics.cpp
         Source/Course/Content/Diagrams.cpp)

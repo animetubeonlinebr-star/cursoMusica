@@ -20,8 +20,9 @@ namespace
     constexpr const char* deviceSelectionKey = "audio/deviceSelection";
 }
 
-AudioEngine::AudioEngine()
-    : juce::Thread ("CursoMusica analysis")
+AudioEngine::AudioEngine (data::DataStore& storeToUse)
+    : juce::Thread ("CursoMusica analysis"),
+      store (storeToUse)
 {
     // Every device change made in Settings lands here, so the chosen device is
     // remembered and the next launch reopens it (see restoreSavedDevice()).
@@ -153,8 +154,7 @@ juce::String AudioEngine::openBestInputDevice()
 
 bool AudioEngine::restoreSavedDevice()
 {
-    const auto saved = audio::parseDeviceSelection (
-        data::AppSettings::get().getValue (deviceSelectionKey));
+    const auto saved = audio::parseDeviceSelection (store.getSetting (deviceSelectionKey));
 
     if (saved.isEmpty())
         return false;
@@ -218,7 +218,6 @@ void AudioEngine::saveCurrentDevice()
     if (device == nullptr)
         return;
 
-    auto& properties = data::AppSettings::get();
     const auto setup = deviceManager.getAudioDeviceSetup();
 
     audio::DeviceSelection selection;
@@ -228,8 +227,7 @@ void AudioEngine::saveCurrentDevice()
     selection.sampleRate = device->getCurrentSampleRate();
     selection.bufferSize = device->getCurrentBufferSizeSamples();
 
-    properties.setValue (deviceSelectionKey, audio::serialiseDeviceSelection (selection));
-    properties.saveIfNeeded();
+    store.setSetting (deviceSelectionKey, audio::serialiseDeviceSelection (selection));
 }
 
 void AudioEngine::changeListenerCallback (juce::ChangeBroadcaster* source)

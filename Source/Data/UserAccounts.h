@@ -1,7 +1,11 @@
 #pragma once
 
 #include <juce_core/juce_core.h>
-#include <juce_data_structures/juce_data_structures.h>
+
+#include <map>
+
+#include "Data/Bootstrap.h"
+#include "Data/DataStore.h"
 
 namespace cursomusica::data
 {
@@ -9,16 +13,20 @@ namespace cursomusica::data
 // Local student accounts: a user name and a password, nothing else.
 //
 // The account exists for two reasons only: keep one student's progress apart
-// from another's on the same machine, and name the row in the PostgreSQL mirror
-// (ADR 0006). No e-mail, no birth date, no personal data (ADR 0009).
+// from another's, and name the row that owns the progress in the store (ADR
+// 0009, ADR 0010). No e-mail, no birth date, no personal data.
 //
-// The password is never stored. The settings file keeps a random salt and a
-// PBKDF2-HMAC-SHA256 digest, so a copy of `CursoMusica.settings` does not reveal
-// any password (docs/SECURITY.md).
+// The password is never stored. What is stored is a random salt and a
+// PBKDF2-HMAC-SHA256 digest, so a copy of the database does not reveal any
+// password (docs/SECURITY.md).
+//
+// Which session is open on this machine lives in the bootstrap file, not in the
+// shared store: two computers pointed at the same server must not share "who is
+// signed in".
 class UserAccounts
 {
 public:
-    explicit UserAccounts (juce::PropertiesFile& storage);
+    UserAccounts (DataStore& store, Bootstrap& bootstrap);
 
     // Hashing cost. Stored with each digest, so raising the default later keeps
     // the accounts created before it verifying.
@@ -40,16 +48,20 @@ public:
 
     bool authenticate (const juce::String& username, const juce::String& password) const;
 
-    bool hasUsers() const;
+    bool hasUsers() const { return ! accounts.empty(); }
     juce::String getLastUsername() const;
 
     // Session: the account signed in right now, empty when signed out. It
-    // namespaces the local progress and names the student row in the mirror.
+    // namespaces the progress, so two accounts never share it.
     void setCurrentUser (const juce::String& username);
     juce::String getCurrentUser() const;
 
     // Removes every account (tests and a fresh start); the session goes with it.
     void clearAll();
+
+    // Re-reads the account list from the store (another machine may have added
+    // one while this one was open).
+    void reload();
 
 private:
     static juce::String canonical (const juce::String& username);
@@ -59,10 +71,12 @@ private:
                                       int iterations);
     static bool equalsConstantTime (const juce::String& a, const juce::String& b);
 
-    juce::String keyFor (const juce::String& canonicalName, const char* field) const;
-
-    juce::PropertiesFile& properties;
+    DataStore& store;
+    Bootstrap& bootstrap;
+    std::map<juce::String, AccountRecord> accounts;
     int iterations = defaultIterations;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (UserAccounts)
 };
 
 } // namespace cursomusica::data

@@ -44,6 +44,10 @@
 #include "Audio/PluginSearchPaths.h"
 #include "Audio/PitchDetector.h"
 #include "Data/AppSettings.h"
+#include "Data/Bootstrap.h"
+#include "Data/DataStore.h"
+#include "Data/LocalDataStore.h"
+#include "Data/PostgresDataStore.h"
 #include "Course/ExerciseEvaluator.h"
 #include "Course/ModuleCatalog.h"
 #include "Course/PracticeSession.h"
@@ -53,6 +57,36 @@
 
 namespace
 {
+    // Everything that persists goes through the same seam the app uses. The
+    // steps run on a throwaway local store, so a run never touches the real
+    // settings of the machine.
+    juce::File usageSettingsFile()
+    {
+        static const auto file = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                     .getNonexistentChildFile ("cursomusica-usage", ".settings", false);
+        return file;
+    }
+
+    cursomusica::data::DataStore& usageStore()
+    {
+        static std::unique_ptr<juce::PropertiesFile> properties;
+        static std::unique_ptr<cursomusica::data::LocalDataStore> store;
+
+        if (store == nullptr)
+        {
+            juce::PropertiesFile::Options options;
+            options.applicationName = "CursoMusicaUsage";
+            options.filenameSuffix = ".settings";
+            options.folderName = "CursoMusicaUsage";
+            options.storageFormat = juce::PropertiesFile::storeAsXML;
+
+            properties = std::make_unique<juce::PropertiesFile> (usageSettingsFile(), options);
+            store = std::make_unique<cursomusica::data::LocalDataStore> (*properties);
+        }
+
+        return *store;
+    }
+
     int checks = 0;
     int failures = 0;
     int skips = 0;
@@ -96,13 +130,13 @@ namespace
 
     void runDatabaseStep()
     {
-        step ("1. Banco de dados (PostgreSQL 5432)");
+        step ("1. Banco de dados (PostgreSQL 5432, schema v2)");
 
         using namespace cursomusica::data;
 
         const auto config = PostgresConfig::fromEnvironment();
         check (config.port == "5432", "porta padrao do PostgreSQL e 5432");
-        check (config.schema == "curso", "schema padrao e curso");
+        check (config.schema == "curso-musica", "schema padrao e curso-musica");
         check (config.dbname == "curso-musica" || config.dbname.isEmpty(),
                "banco configurado e curso-musica (ou o default do ambiente)");
 
@@ -121,15 +155,73 @@ namespace
         }
 
         check (db.isConnected(), "conectou ao PostgreSQL");
-        check (db.ensureSchema(), "criou o schema curso e as 3 tabelas");
+        check (db.ensureSchema(), "criou o schema, as tabelas e a view (v2)");
 
-        check (db.saveHighestPassedModule (2), "gravou highest_passed_module = 2");
-        check (db.loadHighestPassedModule() == 2, "leu de volta highest_passed_module = 2");
-        check (db.recordModuleResult (2, true), "registrou o resultado do modulo 2");
-        check (db.saveExerciseResult ("EX-2.B.2", 100.0), "gravou o acerto de EX-2.B.2");
-        check (db.loadExerciseResult ("EX-2.B.2") == 100, "leu de volta o acerto de EX-2.B.2");
-        check (db.clearProgress(), "limpou o progresso (reset)");
-        check (db.loadHighestPassedModule() == -1, "apos o reset nao ha registro");
+        const auto student = "uso" + juce::String (juce::Time::currentTimeMillis()).substring (4);
+
+        AccountRecord account;
+        account.username = student;
+        account.displayName = "Aluno de uso";
+        account.salt = "c2FsdA==";
+        account.iterations = 1000;
+        account.hash = "aGFzaA==";
+
+        check (db.saveAccount (account), "gravou a conta do aluno");
+        check (db.recordModuleAttempt (student, 1, true), "gravou o gate do modulo 1");
+        check (db.loadHighestPassed (student) == 1, "a view derivou o modulo liberado");
+        check (db.saveExerciseResult (student, "EX-2.B.2", 100), "gravou o acerto de EX-2.B.2");
+        check (db.loadExerciseResults (student).size() == 1, "leu de volta o acerto");
+
+        juce::MemoryBlock raw;
+        raw.append ("<PROPERTIES/>", 13);
+        check (db.saveSnapshot (raw, "usage"), "guardou o arquivo original como bytes");
+        check (db.loadLatestSnapshot() == raw, "o arquivo original volta byte a byte");
+
+        check (db.clearProgress (student), "limpou o progresso (reset)");
+        check (db.loadHighestPassed (student) == 0, "apos o reset nao ha registro");
+        check (db.removeAccount (student), "removeu a conta de teste");
+
+        // And the app-facing store on top of the same schema: this is exactly
+        // what the GUI reads and writes through Storage (ADR 0010).
+        PostgresDataStore store (config);
+        const auto error = store.open();
+        check (error.isEmpty(), "PostgresDataStore abre: " + error);
+        check (store.isRemote(), "o store se identifica como central");
+        check (store.describe().contains ("PostgreSQL"), "descreve o servidor");
+
+        const auto guiStudent = student + "g";
+
+        AccountRecord guiAccount;
+        guiAccount.username = guiStudent;
+        guiAccount.displayName = "Aluno da GUI";
+        guiAccount.salt = "c2FsdA==";
+        guiAccount.iterations = 1000;
+        guiAccount.hash = "aGFzaA==";
+
+        check (store.saveAccount (guiAccount), "store: gravou a conta");
+        bool guiFound = false;
+        for (const auto& loaded : store.loadAccounts())
+            if (loaded.username == guiStudent)
+                guiFound = true;
+        check (guiFound, "store: a conta volta na lista (login)");
+
+        store.recordGateResult (guiStudent, 2, true);
+        check (store.loadHighestPassed (guiStudent) == 2,
+               "store: o gate libera o modulo seguinte na hora");
+        store.recordExerciseResult (guiStudent, "EX-2.B.2", 91);
+        check (store.loadExerciseAccuracy (guiStudent)["EX-2.B.2"] == 91,
+               "store: o ultimo acerto fica em cache");
+        store.setSetting ("tuner/referenceHz", "443.0");
+        check (store.getSetting ("tuner/referenceHz") == "443.0",
+               "store: a preferencia volta");
+        store.flush();
+        check (db.loadHighestPassed (guiStudent) == 2,
+               "store: a gravacao chegou ao banco (flush)");
+
+        store.clearProgress (guiStudent);
+        store.removeAccount (guiStudent);
+        store.flush();
+        store.close();
 
         db.disconnect();
     }
@@ -158,7 +250,7 @@ namespace
             return;
         }
 
-        cursomusica::PluginHost host;
+        cursomusica::PluginHost host (usageStore());
 
         // The client's script: "select the directory with vst3 in the system
         // folders option". That is exactly PluginSearchPaths + saveSearchPaths.
@@ -227,20 +319,20 @@ namespace
         // A session that only read the cache must not rewrite the settings file
         // when it closes: the old shutdown save wrote an empty <KNOWNPLUGINS/>
         // element and flushed the whole file on every exit.
-        auto& settings = cursomusica::data::AppSettings::get();
-        const auto storedList = settings.getValue ("knownVst3Plugins");
-        settings.removeValue ("knownVst3Plugins");
-        settings.setValue ("usage/save-guard", "1");
-        settings.saveIfNeeded();
+        auto& settings = usageStore();
+        const auto storedList = settings.getSetting ("knownVst3Plugins");
+        settings.setSetting ("knownVst3Plugins", {});
+        settings.setSetting ("usage/save-guard", "1");
+        settings.flush();
         juce::Thread::sleep (10);
 
         {
-            cursomusica::PluginHost fresh;
+            cursomusica::PluginHost fresh (usageStore());
             fresh.loadKnownPlugins();   // nothing cached, nothing to write
 
             fresh.saveKnownPlugins();   // exactly what ~PluginHost() calls
 
-            const auto text = settings.getFile().loadFileAsString();
+            const auto text = usageSettingsFile().loadFileAsString();
             check (! text.contains ("KNOWNPLUGINS"),
                    "fechar o app nao grava a lista de plugins quando ela nao mudou");
             check (text.contains ("usage/save-guard"),
@@ -248,9 +340,10 @@ namespace
         }
 
         if (storedList.isNotEmpty())
-            settings.setValue ("knownVst3Plugins", storedList);
-        settings.removeValue ("usage/save-guard");
-        settings.saveIfNeeded();
+            settings.setSetting ("knownVst3Plugins", storedList);
+
+        settings.setSetting ("usage/save-guard", {});
+        settings.flush();
     }
 
     // ---- Step 3b: the device chosen in Settings survives a restart --------
@@ -362,13 +455,13 @@ namespace
         step ("3b. Audio: o dispositivo escolhido nas Configuracoes sobrevive ao reinicio");
 
         const juce::String key = "audio/deviceSelection";
-        cursomusica::data::AppSettings::get().removeValue (key);
-        cursomusica::data::AppSettings::get().saveIfNeeded();
+        usageStore().setSetting (key, {});
+        usageStore().flush();
 
         juce::String restoredInput;
 
         {
-            cursomusica::AudioEngine engine;
+            cursomusica::AudioEngine engine (usageStore());
             engine.getDeviceManager().addAudioDeviceType (std::make_unique<TwoPortDeviceType>());
             engine.initialise();
 
@@ -388,7 +481,7 @@ namespace
         }
 
         {
-            cursomusica::AudioEngine engine;
+            cursomusica::AudioEngine engine (usageStore());
             engine.getDeviceManager().addAudioDeviceType (std::make_unique<TwoPortDeviceType>());
             engine.initialise();
 
@@ -404,8 +497,8 @@ namespace
             engine.shutdown();
         }
 
-        cursomusica::data::AppSettings::get().removeValue (key);
-        cursomusica::data::AppSettings::get().saveIfNeeded();
+        usageStore().setSetting (key, {});
+        usageStore().flush();
     }
 
     // ---- Step 3: audio devices and tuner ----------------------------------
@@ -455,7 +548,7 @@ namespace
     {
         step ("3. Audio: dispositivos + afinador (3 notas)");
 
-        cursomusica::AudioEngine engine;
+        cursomusica::AudioEngine engine (usageStore());
         engine.initialise();
 
         auto* device = engine.getDeviceManager().getCurrentAudioDevice();

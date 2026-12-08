@@ -90,18 +90,32 @@ jobs:
           # which rejects forward slashes ("no files found").
           $runtime = Join-Path $PWD "build/runtime"
           $dbCheck = Join-Path $PWD "deploy/windows/ensure-database.ps1"
-          $defines = @("-DAPPEXE=$app", "-DOUTFILE=$out", "-DAPPICON=$icon", "-DRUNTIMEDIR=$runtime", "-DDBCHECKSCRIPT=$dbCheck")
+          $configScript = Join-Path $PWD "deploy/windows/configure-storage.ps1"
+          # The migrator (ADR 0010) is built by the same `cmake --build build`.
+          $migrator = Join-Path $PWD "build/CursoMusicaMigrator_artefacts/Release/CursoMusicaMigrator.exe"
+          if (-not (Test-Path $migrator)) {
+            Write-Error "Migrator not found at $migrator"
+            Get-ChildItem -Recurse -Filter *Migrator*.exe build | Select-Object FullName
+            exit 1
+          }
+          $defines = @("-DAPPEXE=$app", "-DOUTFILE=$out", "-DAPPICON=$icon", "-DRUNTIMEDIR=$runtime", "-DDBCHECKSCRIPT=$dbCheck", "-DCONFIGSCRIPT=$configScript", "-DMIGRATOREXE=$migrator")
           if (Test-Path "build/runtime") {
             $defines += "-DRUNTIME"
           }
           makensis @defines deploy/windows/installer.nsi
           Get-Item $out | Format-List Name, Length
+          # The migrator also ships next to the installer file, so a machine that
+          # already has the app can convert its data without reinstalling.
+          Copy-Item $migrator (Join-Path $PWD "instalador/CursoMusicaMigrator.exe") -Force
+          Get-Item (Join-Path $PWD "instalador/CursoMusicaMigrator.exe") | Format-List Name, Length
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: Instalador-CursoMusica-${{ github.event.inputs.module || 'test' }}
-          path: instalador/Instalador CursoMusica.exe
+          path: |
+            instalador/Instalador CursoMusica.exe
+            instalador/CursoMusicaMigrator.exe
 
       - name: Commit installer to the test branch
         if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.commit_installer == 'true' }}
@@ -109,12 +123,14 @@ jobs:
         run: |
           git config user.name "openhands"
           git config user.email "openhands@all-hands.dev"
-          git add -f "instalador/Instalador CursoMusica.exe"
-          git commit -m "build(test): instalador CursoMusica com todos os modulos liberados (REQ-013)"
+          git add -f "instalador/Instalador CursoMusica.exe" "instalador/CursoMusicaMigrator.exe"
+          git commit -m "build(test): instalador CursoMusica (PostgreSQL central) + migrador (REQ-013, ADR 0010)"
           git push
 
       - name: Attach to release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: instalador/Instalador CursoMusica.exe
+          files: |
+            instalador/Instalador CursoMusica.exe
+            instalador/CursoMusicaMigrator.exe

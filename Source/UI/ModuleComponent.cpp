@@ -1154,8 +1154,9 @@ private:
     bool implemented = false;
 };
 
-ModuleComponent::ModuleComponent (AudioEngine& engine, const juce::String& profile)
-    : audioEngine (engine), progressStore (profile)
+ModuleComponent::ModuleComponent (AudioEngine& engine, data::DataStore& storeToUse,
+                                  const juce::String& profile)
+    : audioEngine (engine), store (storeToUse), progressStore (storeToUse, profile)
 {
     titleLabel.setText (juce::String::fromUTF8 ("Módulos do curso"), juce::dontSendNotification);
     titleLabel.setFont (th::type::makeFont (th::type::title, true));
