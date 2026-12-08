@@ -714,7 +714,28 @@ void testProgressDatabase()
         return;
     }
 
-    if (! config.isEnabled() || ! database.connect (config))
+    // A server that cannot exist: the port is closed and nobody listens. The
+    // offline path must fail loudly and never pretend to have data.
+    PostgresConfig unreachable;
+    unreachable.host = "127.0.0.1";
+    unreachable.port = "1";
+    unreachable.user = "ninguem";
+    unreachable.dbname = "nada";
+
+    check (! database.connect (unreachable), "an unreachable server fails to connect");
+    check (! database.isConnected(), "the connection state is not faked");
+    check (database.lastError().isNotEmpty(), "a failed connection reports why");
+    check (database.loadHighestPassed ("aluno") == 0, "load returns 0 when offline");
+    check (database.loadAccounts().empty(), "no account is invented when offline");
+    check (! database.saveAccount (AccountRecord {}), "a write fails when offline");
+
+    if (! config.isEnabled())
+    {
+        std::cout << "  (no server configured: offline path verified)\n";
+        return;
+    }
+
+    if (! database.connect (config))
     {
         check (! database.isConnected(), "not connected without a server");
         check (database.loadHighestPassed ("aluno") == 0, "load returns 0 when offline");
