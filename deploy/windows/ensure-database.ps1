@@ -1,7 +1,7 @@
 # CursoMusica — verifica o banco de progresso no PostgreSQL (REQ-014, ADR 0006).
 #
 # O instalador roda este script depois de copiar os arquivos. Ele confere que o
-# banco "curso-musica" existe na porta 5432 e que o schema "curso" existe,
+# banco "curso-musica" existe na porta 5432 e que o schema "curso-musica" existe,
 # criando ambos quando o usuário do PostgreSQL tem permissão. O banco é opcional
 # (ADR 0006: o app funciona só local sem ele), então uma falha aqui NUNCA aborta
 # a instalação — apenas informa o aluno e registra o motivo no log.
@@ -16,7 +16,7 @@ param(
     [string]$DbHost  = "localhost",
     [int]   $DbPort  = 5432,
     [string]$Database = "curso-musica",
-    [string]$Schema   = "curso",
+    [string]$Schema   = "curso-musica",
     [string]$DbUser   = "postgres"
 )
 

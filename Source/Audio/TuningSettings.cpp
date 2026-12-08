@@ -8,15 +8,15 @@ namespace
     constexpr const char* referenceKey = "tuner/referenceHz";
 }
 
-TuningSettings::TuningSettings()
-    : properties (data::AppSettings::get())
+TuningSettings::TuningSettings (data::DataStore& storeToUse)
+    : store (storeToUse)
 {
     load();
 }
 
 void TuningSettings::load()
 {
-    const auto stored = (float) properties.getDoubleValue (referenceKey, defaultReferenceHz);
+    const auto stored = (float) store.getSetting (referenceKey, juce::String (defaultReferenceHz)).getDoubleValue();
     referenceHz.store (juce::jlimit (minReferenceHz, maxReferenceHz, stored));
 }
 
@@ -33,8 +33,7 @@ void TuningSettings::setReferenceHz (float newReferenceHz)
 
 void TuningSettings::save() const
 {
-    properties.setValue (referenceKey, (double) referenceHz.load());
-    properties.saveIfNeeded();
+    store.setSetting (referenceKey, juce::String (referenceHz.load(), 1));
 }
 
 } // namespace cursomusica

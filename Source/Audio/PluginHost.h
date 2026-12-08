@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "Audio/PluginSearchPaths.h"
+#include "Data/DataStore.h"
 
 namespace cursomusica
 {
@@ -18,7 +19,7 @@ namespace cursomusica
 class PluginHost
 {
 public:
-    PluginHost();
+    explicit PluginHost (data::DataStore& store);
     ~PluginHost();
 
     juce::AudioPluginFormatManager& getFormatManager() noexcept { return formatManager; }
@@ -63,8 +64,7 @@ private:
 
     PluginSearchPaths searchPaths;
 
-    // Shared with every other persisting component (see AppSettings).
-    juce::PropertiesFile& properties;
+    data::DataStore& store;
     std::unique_ptr<ScanJob> scanJob;
     std::atomic<bool> scanning { false };
 

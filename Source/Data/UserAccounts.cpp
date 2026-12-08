@@ -76,9 +76,19 @@ namespace
     }
 }
 
-UserAccounts::UserAccounts (juce::PropertiesFile& storage)
-    : properties (storage)
+UserAccounts::UserAccounts (DataStore& storeToUse, Bootstrap& bootstrapToUse)
+    : store (storeToUse), bootstrap (bootstrapToUse)
 {
+    reload();
+}
+
+void UserAccounts::reload()
+{
+    accounts.clear();
+
+    for (const auto& account : store.loadAccounts())
+        if (account.hash.isNotEmpty())
+            accounts[account.username] = account;
 }
 
 juce::String UserAccounts::validateUsername (const juce::String& username)
@@ -132,81 +142,64 @@ juce::String UserAccounts::registerUser (const juce::String& username,
 
     const auto name = canonical (username);
 
-    if (properties.containsKey (keyFor (name, "hash")))
+    if (accounts.count (name) > 0)
         return juce::String::fromUTF8 ("Já existe uma conta com esse nome de usuário.");
 
-    const auto salt = makeSalt();
-    const auto display = username.trim();
+    AccountRecord account;
+    account.username = name;
+    account.displayName = username.trim();
+    account.salt = makeSalt();
+    account.iterations = iterations;
+    account.hash = hashPassword (password, account.salt, iterations);
 
-    properties.setValue (keyFor (name, "salt"), salt);
-    properties.setValue (keyFor (name, "iterations"), iterations);
-    properties.setValue (keyFor (name, "hash"), hashPassword (password, salt, iterations));
-    properties.setValue (keyFor (name, "display"), display);
-    properties.setValue ("auth/lastUser", display);
-    properties.saveIfNeeded();
+    store.saveAccount (account);
+    reload();
 
-    setCurrentUser (display);
+    bootstrap.setLastUsername (account.displayName);
+    setCurrentUser (account.displayName);
     return {};
 }
 
 bool UserAccounts::authenticate (const juce::String& username, const juce::String& password) const
 {
-    const auto name = canonical (username);
-    const auto salt = properties.getValue (keyFor (name, "salt"));
-    const auto storedHash = properties.getValue (keyFor (name, "hash"));
+    const auto it = accounts.find (canonical (username));
 
-    if (salt.isEmpty() || storedHash.isEmpty())
+    if (it == accounts.end())
         return false;
 
-    const auto storedIterations = (int) properties.getIntValue (keyFor (name, "iterations"),
-                                                                defaultIterations);
-    return equalsConstantTime (hashPassword (password, salt, storedIterations), storedHash);
-}
+    const auto& account = it->second;
 
-bool UserAccounts::hasUsers() const
-{
-    const auto& all = properties.getAllProperties();
+    if (account.salt.isEmpty() || account.hash.isEmpty())
+        return false;
 
-    for (const auto& key : all.getAllKeys())
-        if (key.startsWith ("auth/users/") && key.endsWith ("/hash"))
-            return true;
-
-    return false;
+    const auto cost = account.iterations > 0 ? account.iterations : defaultIterations;
+    return equalsConstantTime (hashPassword (password, account.salt, cost), account.hash);
 }
 
 juce::String UserAccounts::getLastUsername() const
 {
-    return properties.getValue ("auth/lastUser");
+    return bootstrap.getLastUsername();
 }
 
 void UserAccounts::setCurrentUser (const juce::String& username)
 {
-    if (username.trim().isEmpty())
-        properties.removeValue ("auth/currentUser");
-    else
-        properties.setValue ("auth/currentUser", canonical (username));
-
-    properties.saveIfNeeded();
+    bootstrap.setCurrentUsername (username.trim().isEmpty() ? juce::String()
+                                                            : canonical (username));
 }
 
 juce::String UserAccounts::getCurrentUser() const
 {
-    return properties.getValue ("auth/currentUser");
+    return bootstrap.getCurrentUsername();
 }
 
 void UserAccounts::clearAll()
 {
-    const auto& all = properties.getAllProperties();
-    juce::StringArray keys;
+    for (const auto& entry : accounts)
+        store.removeAccount (entry.first);
 
-    for (const auto& key : all.getAllKeys())
-        if (key.startsWith ("auth/"))
-            keys.add (key);
-
-    for (const auto& key : keys)
-        properties.removeValue (key);
-
-    properties.saveIfNeeded();
+    accounts.clear();
+    bootstrap.setCurrentUsername ({});
+    bootstrap.setLastUsername ({});
 }
 
 juce::String UserAccounts::canonical (const juce::String& username)
@@ -240,9 +233,5 @@ bool UserAccounts::equalsConstantTime (const juce::String& a, const juce::String
     return difference == 0;
 }
 
-juce::String UserAccounts::keyFor (const juce::String& canonicalName, const char* field) const
-{
-    return "auth/users/" + canonicalName + "/" + field;
-}
 
 } // namespace cursomusica::data

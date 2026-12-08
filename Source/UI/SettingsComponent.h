@@ -8,6 +8,7 @@
 #include "UI/AudioPortsPanel.h"
 #include "UI/Design/Panel.h"
 #include "UI/PluginPathsComponent.h"
+#include "Data/Storage.h"
 
 #include <vector>
 
@@ -19,7 +20,7 @@ class SettingsComponent final : public juce::Component,
                                 private juce::ChangeListener
 {
 public:
-    SettingsComponent (AudioEngine& engine, PluginHost& host);
+    SettingsComponent (AudioEngine& engine, PluginHost& host, data::Storage& storage);
     ~SettingsComponent() override;
 
     void paint (juce::Graphics& g) override;
@@ -52,6 +53,7 @@ private:
     void changeListenerCallback (juce::ChangeBroadcaster* source) override;
 
     AudioEngine& audioEngine;
+    data::Storage& storage;
     PluginHost& pluginHost;
 
     juce::Label titleLabel;

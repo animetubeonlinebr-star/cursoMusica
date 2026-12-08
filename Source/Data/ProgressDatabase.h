@@ -5,113 +5,87 @@
 #include <utility>
 #include <vector>
 
+#include "Data/Bootstrap.h"
+#include "Data/DataStore.h"
+
 namespace cursomusica::data
 {
 
-// Connection settings for the PostgreSQL progress database (ADR 0006).
+// Thin, synchronous client for the central schema (docs/DATA-MODEL.md, ADR 0010):
 //
-// The values come from the environment, never from the binary: the standard
-// libpq variables (PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE) plus two
-// CursoMusica-specific ones (CURSOMUSICA_PG_SCHEMA, CURSOMUSICA_PG_STUDENT).
-// CURSOMUSICA_PG_DISABLE=1 forces local-only mode.
-struct PostgresConfig
-{
-    juce::String host;
-    juce::String port { "5432" };
-    juce::String user;
-    juce::String password;
-    juce::String dbname;
-    juce::String schema { "curso" };
-    juce::String student { "local" };
-    bool disabled = false;
-
-    static PostgresConfig fromEnvironment();
-
-    // Reads the connection settings saved from the Settings window. Unlike
-    // fromEnvironment(), a host here means the student turned the mirror on, so
-    // `disabled` is false only when the saved toggle is on.
-    //
-    // The password is never read from (nor written to) the settings file
-    // (docs/SECURITY.md): it comes from the PGPASSWORD environment variable.
-    static PostgresConfig fromSettings();
-
-    // Persists the non-secret fields (never the password) so the choice survives
-    // a restart.
-    void saveToSettings() const;
-
-    // Remote persistence is only attempted when a host is set and the build was
-    // not told to stay local. The password is optional (peer/trust auth).
-    bool isEnabled() const noexcept { return host.isNotEmpty() && ! disabled; }
-};
-
-// Thin wrapper over libpq that stores the student's progress in a PostgreSQL
-// schema (default "curso"). Three tables (ADR 0006, docs/DATA.md v5):
-//
-//   progress         one row per student: highest_passed_module (monotonic)
-//   module_result    append-only history of gate results, for audit/BI
-//   exercise_result  last accuracy per exercise, so the UI can show it again
+//   student            one row per account: name, salt, PBKDF2 digest
+//   module_attempt     append-only history of gate results
+//   exercise_progress  last accuracy per exercise
+//   app_setting        tuner reference, audio device, VST3 folders and cache
+//   settings_snapshot  the original settings file, kept as bytes for rollback
+//   v_student_progress view: highest passed module, derived from the attempts
 //
 // The class is deliberately low-level and synchronous: the caller decides the
-// thread. The ProgressStore calls it from a background thread so neither the
-// audio nor the UI thread ever blocks on the network (AGENTS.md §1).
+// thread. PostgresDataStore calls it from a writer thread so neither the audio
+// nor the UI thread ever blocks on the network (AGENTS.md §1).
 //
-// When the build has no libpq (CURSOMUSICA_HAS_POSTGRES undefined), every
-// method degrades to a no-op: the app still runs, purely local.
+// When the build has no libpq (CURSOMUSICA_HAS_POSTGRES undefined), every method
+// degrades to a no-op and the app runs on the local file.
 class ProgressDatabase
 {
 public:
     ProgressDatabase();
     ~ProgressDatabase();
 
-    // True when this build was compiled against libpq. False means the app runs
-    // in local-only mode regardless of the environment.
+    // True when this build was compiled against libpq.
     static bool isCompiledIn() noexcept;
 
-    // Opens the connection. Returns false and sets lastError() on failure; the
-    // caller falls back to local storage and keeps working.
+    // Opens the connection. Returns false and sets lastError() on failure.
     bool connect (const PostgresConfig& config);
-
     void disconnect();
     bool isConnected() const noexcept { return connection != nullptr; }
 
-    // Creates the schema and the two tables if they do not exist (idempotent).
+    // Creates the schema, the tables and the view if they do not exist, and
+    // migrates the v1 tables when they are present (idempotent).
     bool ensureSchema();
 
-    // Highest module passed in the database, or -1 when the row is absent or the
-    // query fails.
-    int loadHighestPassedModule();
+    // Round trip used by the settings window ("Testar conexão").
+    bool testConnection();
 
-    // Monotonic upsert: the stored value never goes backwards.
-    bool saveHighestPassedModule (int moduleNumber);
+    // Accounts (REQ-025)
+    std::vector<AccountRecord> loadAccounts();
+    bool saveAccount (const AccountRecord& account);
+    bool removeAccount (const juce::String& username);
 
-    // Appends one gate result to the history (never updates, never deletes).
-    bool recordModuleResult (int moduleNumber, bool passed);
+    // Progress (REQ-002/REQ-009)
+    int loadHighestPassed (const juce::String& username);
+    bool recordModuleAttempt (const juce::String& username, int module, bool passed,
+                              const juce::String& source = "gate");
+    std::vector<std::pair<juce::String, int>> loadExerciseResults (const juce::String& username);
+    bool saveExerciseResult (const juce::String& username, const juce::String& exerciseId,
+                             int accuracyPercent);
+    bool clearProgress (const juce::String& username);
 
-    // Upserts the last accuracy (0..100) of one exercise, so reopening it can
-    // show the student their previous result. `accuracyPercent` is rounded.
-    bool saveExerciseResult (const juce::String& exerciseId, double accuracyPercent);
+    // Preferences (tuner, audio device, VST3)
+    std::vector<std::pair<juce::String, juce::String>> loadSettings();
+    juce::String loadSetting (const juce::String& key);
+    bool saveSetting (const juce::String& key, const juce::String& value);
 
-    // Last stored accuracy of the exercise in percent, or -1 when there is no
-    // row or the query fails.
-    int loadExerciseResult (const juce::String& exerciseId);
+    // The whole settings file as bytes, so a migration can be undone exactly
+    // (ADR 0010: "converter em array de bytes e devolver ao formato original").
+    bool saveSnapshot (const juce::MemoryBlock& payload, const juce::String& source);
+    juce::MemoryBlock loadLatestSnapshot();
 
-    // Every stored exercise result of the student: (exercise_id, accuracy).
-    // Loaded once when the connection opens, so the UI thread never queries.
-    std::vector<std::pair<juce::String, int>> loadExerciseResults();
+    // Canonical account name used as the row identity (lower case, 3..24 chars).
+    static juce::String canonicalUsername (const juce::String& username);
 
-    // Erases every row of this student: the progress record, the gate history
-    // and the per-exercise percentages. The student asked to wipe their data
-    // (docs/DATA.md), so both the local file and the mirror must be cleared;
-    // otherwise the next reconcile would bring the old record back.
-    bool clearProgress();
-
-    // Last error text, for logs and diagnostics. Never contains the password.
     const juce::String& lastError() const noexcept { return error; }
-
     const PostgresConfig& getConfig() const noexcept { return config; }
 
 private:
-    bool execCommand (const juce::String& sql);
+    bool query (const juce::String& sql, const std::vector<juce::String>& params,
+                std::vector<std::vector<juce::String>>& rows);
+    bool command (const juce::String& sql, const std::vector<juce::String>& params = {});
+
+    // Multi-statement scripts (DDL, migration): PQexec, not PQexecParams.
+    bool execScript (const juce::String& sql);
+    bool ensureStudent (const juce::String& username, juce::int64& id);
+    juce::String schemaIdent();
 
     // PGconn* kept opaque so this header needs no libpq include; that keeps the
     // no-libpq build and the unit tests able to compile it.

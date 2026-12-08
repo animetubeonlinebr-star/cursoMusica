@@ -30,7 +30,7 @@ class ModuleComponent final : public juce::Component,
 public:
     // `profile` is the signed-in student (REQ-025); it decides which slice of
     // the progress record this screen reads and writes.
-    explicit ModuleComponent (AudioEngine& engine, const juce::String& profile = {});
+    ModuleComponent (AudioEngine& engine, data::DataStore& store, const juce::String& profile = {});
     ~ModuleComponent() override;
 
     void paint (juce::Graphics& g) override;
@@ -72,6 +72,7 @@ private:
     void setPracticeVisible (bool shouldBeVisible);
 
     AudioEngine& audioEngine;
+    data::DataStore& store;
     course::ProgressStore progressStore;
 
     Selection selection;

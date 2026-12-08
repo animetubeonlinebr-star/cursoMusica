@@ -12,7 +12,9 @@ MainComponent::MainComponent()
     juce::LookAndFeel::setDefaultLookAndFeel (&lookAndFeel);
 
     audioEngine.initialise();
-    pluginHost.loadKnownPlugins();
+
+    if (storage.isOpen())
+        pluginHost.loadKnownPlugins();
 
     titleLabel.setText ("Curso Musica Studio", juce::dontSendNotification);
     titleLabel.setFont (th::type::makeFont (th::type::title, true));
@@ -56,10 +58,33 @@ MainComponent::MainComponent()
 
     setSize (1040, 680);
 
+    storageErrorLabel.setFont (th::type::makeFont (th::type::body));
+    storageErrorLabel.setColour (juce::Label::textColourId, th::colour::danger);
+    storageErrorLabel.setJustificationType (juce::Justification::centred);
+    addChildComponent (storageErrorLabel);
+
+    storageRetryButton.onClick = [this]
+    {
+        if (storage.reopen())
+        {
+            hideStorageError();
+            pluginHost.loadKnownPlugins();
+            showLogin();
+        }
+        else
+        {
+            showStorageError();
+        }
+    };
+    addChildComponent (storageRetryButton);
+
     // Poll the engine so the tuner and meter show real values, not dummies.
     startTimerHz (30);
 
-    showLogin();
+    if (storage.isOpen())
+        showLogin();
+    else
+        showStorageError();
 }
 
 MainComponent::~MainComponent()
@@ -71,6 +96,26 @@ MainComponent::~MainComponent()
     settings.reset();
     audioEngine.shutdown();
     juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
+}
+
+void MainComponent::showStorageError()
+{
+    storageErrorLabel.setText (
+        juce::String::fromUTF8 ("Sem conexao com o banco de dados central.\n")
+            + storage.getOpenError()
+            + juce::String::fromUTF8 ("\nConfira a conexao em Configuracoes -> Banco de dados."),
+        juce::dontSendNotification);
+
+    storageErrorLabel.setVisible (true);
+    storageRetryButton.setVisible (true);
+    setStudyEnabled (false);
+    resized();
+}
+
+void MainComponent::hideStorageError()
+{
+    storageErrorLabel.setVisible (false);
+    storageRetryButton.setVisible (false);
 }
 
 void MainComponent::showLogin()
@@ -126,7 +171,7 @@ void MainComponent::showModules()
 {
     if (modules == nullptr)
     {
-        modules = std::make_unique<ModuleComponent> (audioEngine, currentUser);
+        modules = std::make_unique<ModuleComponent> (audioEngine, storage.getStore(), currentUser);
         modules->onCloseRequested = [this] { hideModules(); };
         addAndMakeVisible (*modules);
     }
@@ -169,7 +214,7 @@ void MainComponent::showSettings()
 {
     if (settings == nullptr)
     {
-        settings = std::make_unique<SettingsComponent> (audioEngine, pluginHost);
+        settings = std::make_unique<SettingsComponent> (audioEngine, pluginHost, storage);
         settings->onCloseRequested = [this] { hideSettings(); };
         addAndMakeVisible (*settings);
     }
@@ -205,6 +250,13 @@ void MainComponent::resized()
 
     if (login != nullptr)
         login->setBounds (getLocalBounds());
+
+    if (storageErrorLabel.isVisible())
+    {
+        auto box = getLocalBounds().reduced (th::spacing::lg * 2).withSizeKeepingCentre (620, 200);
+        storageErrorLabel.setBounds (box.removeFromTop (140));
+        storageRetryButton.setBounds (box.withSizeKeepingCentre (180, 36));
+    }
 
     auto bounds = getLocalBounds().reduced (th::spacing::lg);
 

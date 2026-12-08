@@ -30,6 +30,12 @@ Unicode true
 !ifndef DBCHECKSCRIPT
 !define DBCHECKSCRIPT "deploy/windows/ensure-database.ps1"
 !endif
+!ifndef CONFIGSCRIPT
+!define CONFIGSCRIPT "deploy/windows/configure-storage.ps1"
+!endif
+!ifndef MIGRATOREXE
+!define MIGRATOREXE "build/CursoMusicaMigrator_artefacts/Release/CursoMusicaMigrator.exe"
+!endif
 
 ; Installer/uninstaller icon and the icon the shortcuts point at. NSIS resolves
 ; these against the script's directory, so the release workflow passes an
@@ -77,6 +83,11 @@ Section "CursoMusica" SecMain
     File "${APPEXE}"
     File "${APPICON}"
 
+    ; The migrator ships next to the app (and next to the installer file, see the
+    ; release workflow): it moves an older CursoMusica.settings into the central
+    ; database and can write the original file back byte for byte (ADR 0010).
+    File "${MIGRATOREXE}"
+
     ; Bundled runtime (SoundFont/samples/DLLs) when the build produced it; the
     ; installer still succeeds when it did not (the build passes -DRUNTIME).
 !ifdef RUNTIME
@@ -109,7 +120,22 @@ Section "CursoMusica" SecMain
     Pop $1
     DetailPrint "Verificacao do banco: $0"
     ${If} $0 != "0"
-        MessageBox MB_ICONINFORMATION|MB_OK "Nao foi possivel confirmar o banco de progresso (curso-musica / schema curso). O app funciona normalmente sem ele e tenta criar o schema ao abrir. Detalhes: %TEMP%\cursomusica-db-check.log"
+        MessageBox MB_ICONINFORMATION|MB_OK "Nao foi possivel confirmar o banco de progresso (curso-musica / schema curso-musica). O app avisa na abertura quando nao consegue conectar. Detalhes: %TEMP%\cursomusica-db-check.log"
+    ${EndIf}
+
+    ; Central storage (ADR 0010): the installed app reads and writes accounts,
+    ; progress and preferences in PostgreSQL. This writes the only local file
+    ; left — the bootstrap with the server address — and, when an older
+    ; CursoMusica.settings exists, runs the migrator so nothing is lost.
+    File "${CONFIGSCRIPT}"
+    nsExec::ExecToStack 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\configure-storage.ps1" -InstallDir "$INSTDIR" -Migrate'
+    Pop $0
+    Pop $1
+    DetailPrint "Armazenamento central: $0"
+    ${If} $0 == "2"
+        MessageBox MB_ICONINFORMATION|MB_OK "O banco foi configurado, mas a migracao dos dados antigos nao terminou. O arquivo CursoMusica.settings continua intacto em %APPDATA%\CursoMusica. Detalhes: %TEMP%\cursomusica-storage.log"
+    ${ElseIf} $0 != "0"
+        MessageBox MB_ICONINFORMATION|MB_OK "Nao foi possivel gravar a configuracao do banco. Abra Configuracoes -> Banco de dados no app. Detalhes: %TEMP%\cursomusica-storage.log"
     ${EndIf}
 SectionEnd
 
@@ -117,6 +143,8 @@ Section "Uninstall"
     Delete "$INSTDIR\${APP_EXE}"
     Delete "$INSTDIR\${APP_ICON}"
     Delete "$INSTDIR\ensure-database.ps1"
+    Delete "$INSTDIR\configure-storage.ps1"
+    Delete "$INSTDIR\CursoMusicaMigrator.exe"
     Delete "$INSTDIR\uninstall.exe"
     RMDir /r "$INSTDIR"
     Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"

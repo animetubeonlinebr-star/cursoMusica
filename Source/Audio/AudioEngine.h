@@ -13,6 +13,7 @@
 #include "Audio/TonePlayer.h"
 #include "Course/ExerciseEvaluator.h"
 #include "Course/NoteMath.h"
+#include "Data/DataStore.h"
 
 namespace cursomusica
 {
@@ -31,7 +32,7 @@ class AudioEngine final : public juce::AudioIODeviceCallback,
                           private juce::Thread
 {
 public:
-    AudioEngine();
+    explicit AudioEngine (data::DataStore& store);
     ~AudioEngine() override;
 
     // Prepares the device manager and opens the device the student last chose,
@@ -111,6 +112,8 @@ private:
     // Records the device now open, so the next launch reopens exactly what
     // Settings left selected. Does nothing when no device is open.
     void saveCurrentDevice();
+
+    data::DataStore& store;
 
     void changeListenerCallback (juce::ChangeBroadcaster* source) override;
 

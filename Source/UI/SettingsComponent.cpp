@@ -84,8 +84,9 @@ private:
     Kind kind;
 };
 
-SettingsComponent::SettingsComponent (AudioEngine& engine, PluginHost& host)
-    : audioEngine (engine), pluginHost (host), audioPortsPanel (engine.getDeviceManager())
+SettingsComponent::SettingsComponent (AudioEngine& engine, PluginHost& host, data::Storage& storageToUse)
+    : audioEngine (engine), storage (storageToUse), pluginHost (host),
+      audioPortsPanel (engine.getDeviceManager())
 {
     titleLabel.setText ("Settings", juce::dontSendNotification);
     titleLabel.setFont (th::type::makeFont (th::type::title, true));
@@ -353,7 +354,7 @@ void SettingsComponent::openDatabaseWindow()
 
     // Start from what is already configured (Settings window first, environment
     // as fallback), so opening the window never silently blanks a working setup.
-    auto current = data::PostgresConfig::fromSettings();
+    auto current = storage.getBootstrap().getDatabaseConfig();
 
     if (! current.isEnabled())
     {
@@ -365,9 +366,12 @@ void SettingsComponent::openDatabaseWindow()
 
     auto content = std::make_unique<DatabaseSettingsComponent> (current);
     content->onCloseRequested = [this] { closeDatabaseWindow(); };
-    content->onSave = [](const data::PostgresConfig& config)
+    content->onSave = [this] (const data::PostgresConfig& config)
     {
-        config.saveToSettings();
+        auto& bootstrap = storage.getBootstrap();
+        bootstrap.setDatabaseConfig (config);
+        bootstrap.setUsesPostgres (config.host.isNotEmpty());
+        storage.reopen();
     };
 
     auto window = std::make_unique<PathsWindow> (juce::String::fromUTF8 ("Banco de dados do progresso"),

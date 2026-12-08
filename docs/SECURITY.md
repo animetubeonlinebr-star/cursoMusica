@@ -26,6 +26,29 @@ PostgreSQL; este documento cobre essa superfície.
 - Repositório e instalador não contêm credenciais. O `.gitignore` cobre arquivos
   de ambiente locais.
 
+## Contas e progresso no banco (ADR 0010)
+
+- Depois da centralização, o schema `curso-musica` guarda **contas** (nome,
+  grafia, salt, digest, custo), **progresso** (gates e acertos),
+  **preferências** e o **snapshot** do arquivo antigo (`bytea`).
+- **A senha continua não existindo** em lugar nenhum: o banco guarda só salt +
+  digest PBKDF2-HMAC-SHA256 + custo. O migrador copia esses três campos como
+  estão — não há como recalcular o digest sem a senha, e ele não tenta.
+- O `CursoMusica.bootstrap` (na máquina) tem **modo, endereço do servidor e a
+  sessão** (quem está logado neste computador). **Não tem senha** de banco nem
+  do aluno; a do PostgreSQL vem de `PGPASSWORD`/`pgpass`.
+- O `CursoMusicaMigrator` recebe o caminho do arquivo e os dados de conexão por
+  argumento; a senha do banco continua vindo do ambiente. Ele grava log do que
+  fez em `%TEMP%\cursomusica-storage.log` (sem valores sensíveis) e **não
+  apaga** o arquivo original.
+- O instalador escreve o bootstrap e roda o migrador com
+  `powershell -ExecutionPolicy Bypass -File`. O script
+  (`deploy/windows/configure-storage.ps1`) só toca em `%APPDATA%\CursoMusica` e
+  na pasta de instalação; nenhum download, nenhuma elevação extra.
+- Acesso ao banco é por **rede** quando o servidor é remoto: TLS/`sslmode` é
+  responsabilidade do servidor e do `pg_hba.conf` do operador (documentado em
+  `docs/POSTGRESQL.md`); o app não abre porta nenhuma.
+
 ## Contas locais do aluno (REQ-025, ADR 0009)
 
 - O cadastro pede **apenas** nome de usuário, senha e confirmação. Nenhum dado
@@ -44,7 +67,7 @@ PostgreSQL; este documento cobre essa superfície.
   local e quem tem o arquivo já tem o controle da máquina. Se o produto passar a
   sincronizar contas entre máquinas, isso volta para revisão (servidor de
   identidade, limite de tentativas, transporte seguro).
-- O progresso é **por conta** (`user/<usuário>/…` no arquivo e `student` no
+- O progresso é **por conta** (`user/<usuário>/…` no modo local e `student` no
   banco), então uma conta não lê nem sobrescreve a outra.
 
 ## Superfície de rede

@@ -14,7 +14,7 @@
 #include "Audio/AudioEngine.h"
 #include "Audio/PluginHost.h"
 #include "Audio/TuningSettings.h"
-#include "Data/AppSettings.h"
+#include "Data/Storage.h"
 #include "Data/UserAccounts.h"
 
 namespace cursomusica
@@ -48,11 +48,18 @@ private:
 
     CursoLookAndFeel lookAndFeel;
 
-    AudioEngine audioEngine;
-    PluginHost pluginHost;
-    TuningSettings tuningSettings;
-    data::UserAccounts accounts { data::AppSettings::get() };
+    // Chosen once, before anything that persists is constructed (ADR 0010).
+    data::Storage storage;
+    AudioEngine audioEngine { storage.getStore() };
+    PluginHost pluginHost { storage.getStore() };
+    TuningSettings tuningSettings { storage.getStore() };
+    data::UserAccounts accounts { storage.getStore(), storage.getBootstrap() };
     juce::String currentUser;
+
+    juce::Label storageErrorLabel;
+    juce::TextButton storageRetryButton { juce::String::fromUTF8 ("Tentar novamente") };
+    void showStorageError();
+    void hideStorageError();
 
     juce::Label titleLabel;
     juce::Label subtitleLabel;

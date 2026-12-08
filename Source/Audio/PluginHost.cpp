@@ -119,8 +119,8 @@ private:
     std::function<void()> onFinished;
 };
 
-PluginHost::PluginHost()
-    : properties (data::AppSettings::get())
+PluginHost::PluginHost (data::DataStore& storeToUse)
+    : store (storeToUse)
 {
     formatManager.addDefaultFormats();
 }
@@ -138,9 +138,9 @@ PluginHost::~PluginHost()
 
 void PluginHost::loadKnownPlugins()
 {
-    searchPaths = PluginSearchPaths::deserialise (properties.getValue (pluginSearchPathsKey));
+    searchPaths = PluginSearchPaths::deserialise (store.getSetting (pluginSearchPathsKey));
 
-    const auto xmlText = properties.getValue (pluginListXmlKey);
+    const auto xmlText = store.getSetting (pluginListXmlKey);
     if (xmlText.isEmpty())
         return;
 
@@ -155,7 +155,7 @@ void PluginHost::saveKnownPlugins()
         return;
 
     const auto text = xml->toString();
-    const auto stored = properties.getValue (pluginListXmlKey);
+    const auto stored = store.getSetting (pluginListXmlKey);
 
     // The list only goes to disk when it differs from what is stored, or when an
     // existing list has to be emptied: the shutdown save used to rewrite the
@@ -163,19 +163,15 @@ void PluginHost::saveKnownPlugins()
     if (text == stored || (stored.isEmpty() && knownList.getNumTypes() == 0))
         return;
 
-    properties.setValue (pluginListXmlKey, text);
+    store.setSetting (pluginListXmlKey, text);
 
-    // Flush now: the shared instance is not torn down at exit, so a scan that
-    // finishes just before the app closes must not wait for the properties timer.
-    properties.saveIfNeeded();
+    store.flush();
 }
 
 void PluginHost::saveSearchPaths()
 {
-    properties.setValue (pluginSearchPathsKey, searchPaths.serialise());
-    // Flush now: the window writes through on every edit, and the app may be
-    // closed before the properties timer fires.
-    properties.saveIfNeeded();
+    store.setSetting (pluginSearchPathsKey, searchPaths.serialise());
+    store.flush();
     prunePluginsOutsideSearchPaths();
     saveKnownPlugins();   // the prune dropped types: persist the shorter list now
 }

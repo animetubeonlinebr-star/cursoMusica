@@ -69,7 +69,7 @@ jobs:
           PGUSER: cursomusica
           PGPASSWORD: cursomusica
           PGDATABASE: curso-musica
-          CURSOMUSICA_PG_SCHEMA: curso
+          CURSOMUSICA_PG_SCHEMA: curso-musica
         # -V so the integration evidence (online vs offline path) is visible
         # in the CI log, not only on failure.
         run: ctest --test-dir build -V
