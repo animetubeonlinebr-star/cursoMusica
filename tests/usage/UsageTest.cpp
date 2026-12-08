@@ -134,9 +134,11 @@ namespace
 
         using namespace cursomusica::data;
 
+        const PostgresConfig defaults;
+        check (defaults.port == "5432", "porta padrao do PostgreSQL e 5432");
+        check (defaults.schema == "curso-musica", "schema padrao e curso-musica");
+
         const auto config = PostgresConfig::fromEnvironment();
-        check (config.port == "5432", "porta padrao do PostgreSQL e 5432");
-        check (config.schema == "curso-musica", "schema padrao e curso-musica");
         check (config.dbname == "curso-musica" || config.dbname.isEmpty(),
                "banco configurado e curso-musica (ou o default do ambiente)");
 

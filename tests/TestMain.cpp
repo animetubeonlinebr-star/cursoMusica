@@ -697,9 +697,12 @@ void testProgressDatabase()
     std::cout << "ProgressDatabase (schema v2)\n";
     using namespace cursomusica::data;
 
+    const PostgresConfig defaults;
+    check (defaults.port == "5432", "default PostgreSQL port is 5432");
+    check (defaults.schema == "curso-musica", "default schema is curso-musica");
+
     const auto config = PostgresConfig::fromEnvironment();
-    check (config.port == "5432", "default PostgreSQL port is 5432");
-    check (config.schema == "curso-musica", "default schema is curso-musica");
+    check (config.port.isNotEmpty(), "the environment resolves a port");
 
     ProgressDatabase database;
 
