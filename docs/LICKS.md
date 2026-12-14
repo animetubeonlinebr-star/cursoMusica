@@ -88,7 +88,7 @@ Notas na ordem tocada (nome + oitava): <ex.: B3 D4 F#4 A4>
 - **Trecho:** 0:04 a 0:06 (início do tema; compassos a confirmar)
 - **Sonoridade / intenção:** menor com sétima sobre `Bm7` (F#, A, B, D = 5ª, 7ª, 1ª, 3ª), passando por G (11ª) e A# (7ª maior, cromatismo de aproximação); a segunda frase pousa em `D9` (D, F#, A, C, E) com C# (7ª maior) e B (13ª) como cores de passagem. Terceiro compasso: `E D E` na 5ª corda (dominante do centro, preparando o que vem).
 - **Base do exercício:** a definir (candidatos: centro estático `Bm7` ou vamp `Bm7 – D9`)
-- **BPM de referência:** a medir no áudio (ver "Conferência" abaixo)
+- **BPM de referência:** 96 BPM, 4/4, semicolcheias (medido no áudio — §5)
 - **Pattern do curso:** a definir
 - **Apostila de origem:** — (transcrição enviada pelo cliente, 2026-11-17)
 - **Status:** bruto
@@ -117,7 +117,7 @@ MIDI (o app toca e cobra esta sequência): `54 55 62 58 62 57 59 61 59 57 61 54 
 - **Trecho:** 0:25 a 0:31 (desenvolvimento do tema, depois da exposição inicial)
 - **Sonoridade / intenção:** padrão de **pares** (nota grave → nota aguda) que se desloca entre a 4ª e a 3ª corda, sempre com o mesmo desenho rítmico, sobre a progressão `Bm7 – D9 – Gmaj7 – F#alt`. Sobre `Bm7` os pares são A#3/B3 e D4/E4 (7ª maior e 11ª como cores); sobre `D9`, A#3/B3 e D4/E4 (5ª aumentada e 13ª); sobre `Gmaj7`, entra o F#4 (7ª maior) e o A#3 funciona como 3ª menor de blues; sobre `F#alt` a frase **desce cromaticamente** A4 – G#4 – G4 – F#4 – F4 – E4 (9ª, b9, 1ª, 7ª maior, b7 enarmônica), resolvendo no E.
 - **Base do exercício:** a definir (candidatos: `Bm7 – D9 – Gmaj7 – F#alt`, quatro compassos)
-- **BPM de referência:** a medir no áudio (ver "Conferência" abaixo)
+- **BPM de referência:** 96 BPM, 4/4, semicolcheias (medido no áudio — §5)
 - **Pattern do curso:** a definir (o desenho de pares lembra `PTN-M-3`/`PTN-M-SCALE`; o músico decide)
 - **Apostila de origem:** — (transcrição enviada pelo cliente, 2026-11-17)
 - **Status:** bruto
@@ -189,3 +189,105 @@ registrada em `docs/MUSIC.md` §1.1.
 bloqueado pelo YouTube para o IP do container (`Sign in to confirm you're not a
 bot` / HTTP 403 no fluxo de mídia). O cliente colocará o arquivo manualmente em
 `docs/inbox/wst.mp3`.
+
+### Conclusões da medição
+
+- **O tempo e a métrica estão fechados:** 95,96 BPM (batida 0,625 s), 4/4, semicolcheia = 0,156 s,
+  compasso = 2,501 s. A grade encaixa as notas com desvio médio de 36–41 ms (máximo 74 ms), ou seja,
+  menos de meia semicolcheia — a rítmica da tab é **semicolcheias contínuas**, sem tercinas.
+- **As frases ficam no áudio em:** 4,164 s – 7,000 s (primeira nota da tab em **4,355 s**) e
+  25,300 s – 31,400 s (primeira nota da tab em **25,503 s**).
+- **A tab não é a gravação nota a nota.** Na frase 1, as notas 5–7 da tab (`D4 A3 B3`) soam
+  **F#4 D4 E4** no disco; na frase 2 os cromatismos `A3`/`A#3` existem, mas são tão curtos que o
+  rastreador só os pega em parte (daí a aderência de 69% e 78%). Antes de promover, o músico
+  precisa decidir se o catálogo ensina a **tab do cliente** ou o **que a gravação toca**.
+- **As barras da tab não são compassos reais:** a frase 1 começa no tempo 3 do compasso 2 e termina
+  no tempo 3 do compasso 3 (2 compassos, não 3); a frase 2 ocupa ~2,4 compassos (não 4).
+
+## 5. Medição da gravação de estúdio (2026-11-17)
+
+Áudio: `mp3/Wonderful Slippery Thing.mp3` (MP3 320 kbps, 48 kHz, 200,803 s).
+Ferramenta: `tools/align_lick.py` (beat tracking + YIN na faixa 140–900 Hz).
+
+- **Tempo:** 95.96 BPM (batida de 0.6252 s; pulso duplo 191.93 BPM).
+  Desvio entre batidas rastreadas: 24.8 ms em 308 batidas.
+- **Compasso:** 4/4 — contraste de acentuação 4/4 = 0.6624 contra 3/4 = 0.0608.
+- **Grade:** semicolcheia = 0.1563 s, compasso = 2.501 s, primeiro tempo do compasso 1 em 0.433 s.
+
+### Frase 1 — 4164 ms a 7000 ms
+
+- Notas detectadas: 15 de 16 escritas na tab (aderência de altura 69%).
+- Figuras medidas: {'semicolcheia': 9, 'sem detecção': 3, 'colcheia': 2, 'nota de passagem (mesma semicolcheia)': 1, 'colcheia pontuada': 1}.
+
+| # | nota da tab | onset (ms) | figura | compasso.tempo.subdivisão | desvio |
+|---|---|---|---|---|---|
+| 1 | F#3 | 4355 | semicolcheia | 2.3.e | 15 |
+| 2 | G3 | 4472 | semicolcheia | 2.3.contratempo | -25 |
+| 3 | D4 | 4675 | semicolcheia | 2.3.a | 22 |
+| 4 | A#3 | 4866 | semicolcheia | 2.4.tempo | 57 |
+| 5 | D4 | 5191 | semicolcheia | 2.4.contratempo | 69 |
+| 6 | A3 | — | não detectada | — | — |
+| 7 | B3 | 5313 | semicolcheia | 2.4.a | 35 |
+| 8 | C#4 | 5487 | semicolcheia | 3.1.tempo | 53 |
+| 9 | B3 | 5673 | colcheia | 3.1.contratempo | -74 |
+| 10 | A3 | 5812 | nota de passagem (mesma semicolcheia) | 3.1.contratempo | 65 |
+| 11 | C#4 | 5963 | semicolcheia | 3.1.a | 60 |
+| 12 | F#3 | — | não detectada | — | — |
+| 13 | A3 | 6370 | colcheia pontuada | 3.2.contratempo | -3 |
+| 14 | E3 | 6631 | colcheia | 3.3.tempo | -54 |
+| 15 | D3 | — | não detectada | — | — |
+| 16 | E3 | 6852 | semicolcheia | 3.3.e | 10 |
+
+### Frase 2 — 25300 ms a 31400 ms
+
+- Notas detectadas: 43 de 46 escritas na tab (aderência de altura 78%).
+- Figuras medidas: {'semicolcheia': 29, 'colcheia': 2, 'nota de passagem (mesma semicolcheia)': 6, 'sem detecção': 9}.
+
+| # | nota da tab | onset (ms) | figura | compasso.tempo.subdivisão | desvio |
+|---|---|---|---|---|---|
+| 1 | A#3 | 25503 | semicolcheia | 11.1.tempo | 62 |
+| 2 | B3 | 25735 | colcheia | 11.1.contratempo | -18 |
+| 3 | D4 | 25840 | semicolcheia | 11.1.a | -70 |
+| 4 | E4 | 25950 | nota de passagem (mesma semicolcheia) | 11.1.a | 40 |
+| 5 | A3 | — | não detectada | — | — |
+| 6 | B3 | 26136 | semicolcheia | 11.2.tempo | 70 |
+| 7 | D4 | 26269 | semicolcheia | 11.2.e | 47 |
+| 8 | E4 | 26403 | semicolcheia | 11.2.contratempo | 24 |
+| 9 | A3 | — | não detectada | — | — |
+| 10 | B3 | 26595 | semicolcheia | 11.2.a | 59 |
+| 11 | D4 | 26711 | semicolcheia | 11.3.tempo | 19 |
+| 12 | E4 | 26833 | semicolcheia | 11.3.e | -15 |
+| 13 | A#3 | 26966 | semicolcheia | 11.3.contratempo | -38 |
+| 14 | B3 | 27024 | nota de passagem (mesma semicolcheia) | 11.3.contratempo | 20 |
+| 15 | D4 | 27129 | semicolcheia | 11.3.a | -32 |
+| 16 | E4 | 27245 | semicolcheia | 11.4.tempo | -72 |
+| 17 | A#3 | — | não detectada | — | — |
+| 18 | B3 | 27419 | semicolcheia | 11.4.e | -54 |
+| 19 | D4 | 27541 | nota de passagem (mesma semicolcheia) | 11.4.e | 68 |
+| 20 | E4 | 27651 | semicolcheia | 11.4.contratempo | 22 |
+| 21 | A#3 | — | não detectada | — | — |
+| 22 | B3 | 27825 | semicolcheia | 11.4.a | 40 |
+| 23 | D4 | 27959 | semicolcheia | 12.1.tempo | 17 |
+| 24 | E4 | 28052 | semicolcheia | 12.1.e | -47 |
+| 25 | A#3 | — | não detectada | — | — |
+| 26 | B3 | 28255 | semicolcheia | 12.1.contratempo | 0 |
+| 27 | D4 | 28365 | semicolcheia | 12.1.a | -46 |
+| 28 | F#4 | — | não detectada | — | — |
+| 29 | A#3 | 28568 | semicolcheia | 12.2.tempo | 1 |
+| 30 | B3 | 28655 | semicolcheia | 12.2.e | -68 |
+| 31 | D4 | 28777 | nota de passagem (mesma semicolcheia) | 12.2.e | 54 |
+| 32 | E4 | 28876 | semicolcheia | 12.2.contratempo | -4 |
+| 33 | A3 | — | não detectada | — | — |
+| 34 | A#3 | 29079 | semicolcheia | 12.2.a | 43 |
+| 35 | D4 | 29189 | semicolcheia | 12.3.tempo | -3 |
+| 36 | E4 | 29294 | semicolcheia | 12.3.e | -55 |
+| 37 | A3 | — | não detectada | — | — |
+| 38 | A#3 | 29509 | semicolcheia | 12.3.contratempo | 4 |
+| 39 | D4 | 29607 | semicolcheia | 12.3.a | -54 |
+| 40 | E4 | 29706 | nota de passagem (mesma semicolcheia) | 12.3.a | 45 |
+| 41 | A4 | — | não detectada | — | — |
+| 42 | G#4 | 29921 | colcheia | 12.4.e | -53 |
+| 43 | G4 | 30025 | nota de passagem (mesma semicolcheia) | 12.4.e | 52 |
+| 44 | F#4 | 30124 | semicolcheia | 12.4.contratempo | -6 |
+| 45 | F4 | 30408 | semicolcheia | 13.1.tempo | -34 |
+| 46 | E4 | 30664 | semicolcheia | 13.1.e | 65 |

@@ -1,0 +1,2574 @@
+{
+  "file": "mp3/Wonderful Slippery Thing.mp3",
+  "duration_s": 200.803,
+  "tempo": {
+    "bpm": 95.96,
+    "bpm_double_time": 191.93,
+    "beat_s": 0.6252,
+    "beats_tracked": 308,
+    "beat_jitter_ms": 24.8,
+    "downbeat_s": 0.433,
+    "time_signature": {
+      "numerator": 4,
+      "denominator": 4,
+      "accent_contrast": {
+        "4/4": 0.6624,
+        "3/4": 0.0608
+      }
+    }
+  },
+  "grid": {
+    "sixteenth_s": 0.1563,
+    "bar_s": 2.501,
+    "downbeat_s": 0.433
+  },
+  "phrases": [
+    {
+      "index": 1,
+      "window_s": [
+        4.1,
+        7.0
+      ],
+      "start_ms": 4164,
+      "end_ms": 7000,
+      "start_on_grid": "compasso 2, tempo 3 (tempo)",
+      "detected_notes": 15,
+      "notes": [
+        {
+          "i": 1,
+          "note": "E3",
+          "midi": 52,
+          "onset_s": 4.164,
+          "onset_ms": 4164,
+          "duration_ms": 192,
+          "slot_16th": 24,
+          "grid_deviation_ms": -20,
+          "in_tune": true,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "figure": "—",
+          "figure_slots": null
+        },
+        {
+          "i": 2,
+          "note": "F#3",
+          "midi": 54,
+          "onset_s": 4.355,
+          "onset_ms": 4355,
+          "duration_ms": 116,
+          "slot_16th": 25,
+          "grid_deviation_ms": 15,
+          "in_tune": true,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 3,
+          "note": "G3",
+          "midi": 55,
+          "onset_s": 4.472,
+          "onset_ms": 4472,
+          "duration_ms": 203,
+          "slot_16th": 26,
+          "grid_deviation_ms": -25,
+          "in_tune": true,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 4,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 4.675,
+          "onset_ms": 4675,
+          "duration_ms": 192,
+          "slot_16th": 27,
+          "grid_deviation_ms": 22,
+          "in_tune": true,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 5,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 4.866,
+          "onset_ms": 4866,
+          "duration_ms": 157,
+          "slot_16th": 28,
+          "grid_deviation_ms": 57,
+          "in_tune": false,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 6,
+          "note": "F#4",
+          "midi": 66,
+          "onset_s": 5.023,
+          "onset_ms": 5023,
+          "duration_ms": 168,
+          "slot_16th": 29,
+          "grid_deviation_ms": 57,
+          "in_tune": false,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 7,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 5.191,
+          "onset_ms": 5191,
+          "duration_ms": 122,
+          "slot_16th": 30,
+          "grid_deviation_ms": 69,
+          "in_tune": false,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 8,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 5.313,
+          "onset_ms": 5313,
+          "duration_ms": 174,
+          "slot_16th": 31,
+          "grid_deviation_ms": 35,
+          "in_tune": true,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 9,
+          "note": "C#4",
+          "midi": 61,
+          "onset_s": 5.487,
+          "onset_ms": 5487,
+          "duration_ms": 186,
+          "slot_16th": 32,
+          "grid_deviation_ms": 53,
+          "in_tune": true,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 10,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 5.673,
+          "onset_ms": 5673,
+          "duration_ms": 139,
+          "slot_16th": 34,
+          "grid_deviation_ms": -74,
+          "in_tune": false,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 2,
+          "figure": "colcheia"
+        },
+        {
+          "i": 11,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 5.812,
+          "onset_ms": 5812,
+          "duration_ms": 151,
+          "slot_16th": 34,
+          "grid_deviation_ms": 65,
+          "in_tune": false,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 12,
+          "note": "C#4",
+          "midi": 61,
+          "onset_s": 5.963,
+          "onset_ms": 5963,
+          "duration_ms": 406,
+          "slot_16th": 35,
+          "grid_deviation_ms": 60,
+          "in_tune": false,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 13,
+          "note": "A3",
+          "midi": 57,
+          "onset_s": 6.37,
+          "onset_ms": 6370,
+          "duration_ms": 261,
+          "slot_16th": 38,
+          "grid_deviation_ms": -3,
+          "in_tune": true,
+          "position": {
+            "bar": 3,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 3,
+          "figure": "colcheia pontuada"
+        },
+        {
+          "i": 14,
+          "note": "E3",
+          "midi": 52,
+          "onset_s": 6.631,
+          "onset_ms": 6631,
+          "duration_ms": 221,
+          "slot_16th": 40,
+          "grid_deviation_ms": -54,
+          "in_tune": true,
+          "position": {
+            "bar": 3,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 2,
+          "figure": "colcheia"
+        },
+        {
+          "i": 15,
+          "note": "E3",
+          "midi": 52,
+          "onset_s": 6.852,
+          "onset_ms": 6852,
+          "duration_ms": 148,
+          "slot_16th": 41,
+          "grid_deviation_ms": 10,
+          "in_tune": true,
+          "position": {
+            "bar": 3,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        }
+      ],
+      "alignment": [
+        {
+          "tab_i": 1,
+          "tab_note": "F#3",
+          "detected_i": 2,
+          "detected_note": "F#3",
+          "onset_ms": 4355,
+          "match": true
+        },
+        {
+          "tab_i": 2,
+          "tab_note": "G3",
+          "detected_i": 3,
+          "detected_note": "G3",
+          "onset_ms": 4472,
+          "match": true
+        },
+        {
+          "tab_i": 3,
+          "tab_note": "D4",
+          "detected_i": 4,
+          "detected_note": "D4",
+          "onset_ms": 4675,
+          "match": true
+        },
+        {
+          "tab_i": 4,
+          "tab_note": "A#3",
+          "detected_i": 5,
+          "detected_note": "A#3",
+          "onset_ms": 4866,
+          "match": true
+        },
+        {
+          "tab_i": 5,
+          "tab_note": "D4",
+          "detected_i": 7,
+          "detected_note": "D4",
+          "onset_ms": 5191,
+          "match": true
+        },
+        {
+          "tab_i": 6,
+          "tab_note": "A3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 7,
+          "tab_note": "B3",
+          "detected_i": 8,
+          "detected_note": "E4",
+          "onset_ms": 5313,
+          "match": false
+        },
+        {
+          "tab_i": 8,
+          "tab_note": "C#4",
+          "detected_i": 9,
+          "detected_note": "C#4",
+          "onset_ms": 5487,
+          "match": true
+        },
+        {
+          "tab_i": 9,
+          "tab_note": "B3",
+          "detected_i": 10,
+          "detected_note": "B3",
+          "onset_ms": 5673,
+          "match": true
+        },
+        {
+          "tab_i": 10,
+          "tab_note": "A3",
+          "detected_i": 11,
+          "detected_note": "A#3",
+          "onset_ms": 5812,
+          "match": false
+        },
+        {
+          "tab_i": 11,
+          "tab_note": "C#4",
+          "detected_i": 12,
+          "detected_note": "C#4",
+          "onset_ms": 5963,
+          "match": true
+        },
+        {
+          "tab_i": 12,
+          "tab_note": "F#3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 13,
+          "tab_note": "A3",
+          "detected_i": 13,
+          "detected_note": "A3",
+          "onset_ms": 6370,
+          "match": true
+        },
+        {
+          "tab_i": 14,
+          "tab_note": "E3",
+          "detected_i": 14,
+          "detected_note": "E3",
+          "onset_ms": 6631,
+          "match": true
+        },
+        {
+          "tab_i": 15,
+          "tab_note": "D3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 16,
+          "tab_note": "E3",
+          "detected_i": 15,
+          "detected_note": "E3",
+          "onset_ms": 6852,
+          "match": true
+        }
+      ],
+      "match_rate": 0.688,
+      "tab_notes": 16,
+      "by_tab_note": [
+        {
+          "i": 1,
+          "note": "F#3",
+          "midi": 54,
+          "onset_ms": 4355,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 116,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 15,
+          "detected_note": "F#3"
+        },
+        {
+          "i": 2,
+          "note": "G3",
+          "midi": 55,
+          "onset_ms": 4472,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 203,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -25,
+          "detected_note": "G3"
+        },
+        {
+          "i": 3,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 4675,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 192,
+          "position": {
+            "bar": 2,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 22,
+          "detected_note": "D4"
+        },
+        {
+          "i": 4,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 4866,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 157,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 57,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 5,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 5191,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 122,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 69,
+          "detected_note": "D4"
+        },
+        {
+          "i": 6,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 7,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 5313,
+          "match": false,
+          "figure": "semicolcheia",
+          "duration_ms": 174,
+          "position": {
+            "bar": 2,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 35,
+          "detected_note": "E4"
+        },
+        {
+          "i": 8,
+          "note": "C#4",
+          "midi": 61,
+          "onset_ms": 5487,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 186,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 53,
+          "detected_note": "C#4"
+        },
+        {
+          "i": 9,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 5673,
+          "match": true,
+          "figure": "colcheia",
+          "duration_ms": 139,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -74,
+          "detected_note": "B3"
+        },
+        {
+          "i": 10,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": 5812,
+          "match": false,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 151,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 65,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 11,
+          "note": "C#4",
+          "midi": 61,
+          "onset_ms": 5963,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 406,
+          "position": {
+            "bar": 3,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 60,
+          "detected_note": "C#4"
+        },
+        {
+          "i": 12,
+          "note": "F#3",
+          "midi": 54,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 13,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": 6370,
+          "match": true,
+          "figure": "colcheia pontuada",
+          "duration_ms": 261,
+          "position": {
+            "bar": 3,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -3,
+          "detected_note": "A3"
+        },
+        {
+          "i": 14,
+          "note": "E3",
+          "midi": 52,
+          "onset_ms": 6631,
+          "match": true,
+          "figure": "colcheia",
+          "duration_ms": 221,
+          "position": {
+            "bar": 3,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": -54,
+          "detected_note": "E3"
+        },
+        {
+          "i": 15,
+          "note": "D3",
+          "midi": 50,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 16,
+          "note": "E3",
+          "midi": 52,
+          "onset_ms": 6852,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 148,
+          "position": {
+            "bar": 3,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 10,
+          "detected_note": "E3"
+        }
+      ],
+      "figure_summary": {
+        "semicolcheia": 9,
+        "sem detecção": 3,
+        "colcheia": 2,
+        "nota de passagem (mesma semicolcheia)": 1,
+        "colcheia pontuada": 1
+      }
+    },
+    {
+      "index": 2,
+      "window_s": [
+        25.3,
+        31.4
+      ],
+      "start_ms": 25300,
+      "end_ms": 31400,
+      "start_on_grid": "compasso 10, tempo 4 (a)",
+      "detected_notes": 43,
+      "notes": [
+        {
+          "i": 1,
+          "note": "F#3",
+          "midi": 54,
+          "onset_s": 25.3,
+          "onset_ms": 25300,
+          "duration_ms": 203,
+          "slot_16th": 159,
+          "grid_deviation_ms": 15,
+          "in_tune": true,
+          "position": {
+            "bar": 10,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "figure": "—",
+          "figure_slots": null
+        },
+        {
+          "i": 2,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 25.503,
+          "onset_ms": 25503,
+          "duration_ms": 232,
+          "slot_16th": 160,
+          "grid_deviation_ms": 62,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 3,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 25.735,
+          "onset_ms": 25735,
+          "duration_ms": 104,
+          "slot_16th": 162,
+          "grid_deviation_ms": -18,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 2,
+          "figure": "colcheia"
+        },
+        {
+          "i": 4,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 25.84,
+          "onset_ms": 25840,
+          "duration_ms": 110,
+          "slot_16th": 163,
+          "grid_deviation_ms": -70,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 5,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 25.95,
+          "onset_ms": 25950,
+          "duration_ms": 186,
+          "slot_16th": 163,
+          "grid_deviation_ms": 40,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 6,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 26.136,
+          "onset_ms": 26136,
+          "duration_ms": 134,
+          "slot_16th": 164,
+          "grid_deviation_ms": 70,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 7,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 26.269,
+          "onset_ms": 26269,
+          "duration_ms": 134,
+          "slot_16th": 165,
+          "grid_deviation_ms": 47,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 8,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 26.403,
+          "onset_ms": 26403,
+          "duration_ms": 192,
+          "slot_16th": 166,
+          "grid_deviation_ms": 24,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 9,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 26.595,
+          "onset_ms": 26595,
+          "duration_ms": 116,
+          "slot_16th": 167,
+          "grid_deviation_ms": 59,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 10,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 26.711,
+          "onset_ms": 26711,
+          "duration_ms": 122,
+          "slot_16th": 168,
+          "grid_deviation_ms": 19,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 11,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 26.833,
+          "onset_ms": 26833,
+          "duration_ms": 134,
+          "slot_16th": 169,
+          "grid_deviation_ms": -15,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 12,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 26.966,
+          "onset_ms": 26966,
+          "duration_ms": 58,
+          "slot_16th": 170,
+          "grid_deviation_ms": -38,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 13,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 27.024,
+          "onset_ms": 27024,
+          "duration_ms": 104,
+          "slot_16th": 170,
+          "grid_deviation_ms": 20,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 14,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 27.129,
+          "onset_ms": 27129,
+          "duration_ms": 116,
+          "slot_16th": 171,
+          "grid_deviation_ms": -32,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 15,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 27.245,
+          "onset_ms": 27245,
+          "duration_ms": 174,
+          "slot_16th": 172,
+          "grid_deviation_ms": -72,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 16,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 27.419,
+          "onset_ms": 27419,
+          "duration_ms": 122,
+          "slot_16th": 173,
+          "grid_deviation_ms": -54,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 17,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 27.541,
+          "onset_ms": 27541,
+          "duration_ms": 110,
+          "slot_16th": 173,
+          "grid_deviation_ms": 68,
+          "in_tune": false,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 18,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 27.651,
+          "onset_ms": 27651,
+          "duration_ms": 174,
+          "slot_16th": 174,
+          "grid_deviation_ms": 22,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 19,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 27.825,
+          "onset_ms": 27825,
+          "duration_ms": 134,
+          "slot_16th": 175,
+          "grid_deviation_ms": 40,
+          "in_tune": true,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 20,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 27.959,
+          "onset_ms": 27959,
+          "duration_ms": 93,
+          "slot_16th": 176,
+          "grid_deviation_ms": 17,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 21,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 28.052,
+          "onset_ms": 28052,
+          "duration_ms": 203,
+          "slot_16th": 177,
+          "grid_deviation_ms": -47,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 22,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 28.255,
+          "onset_ms": 28255,
+          "duration_ms": 110,
+          "slot_16th": 178,
+          "grid_deviation_ms": 0,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 23,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 28.365,
+          "onset_ms": 28365,
+          "duration_ms": 203,
+          "slot_16th": 179,
+          "grid_deviation_ms": -46,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 24,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 28.568,
+          "onset_ms": 28568,
+          "duration_ms": 87,
+          "slot_16th": 180,
+          "grid_deviation_ms": 1,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 25,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 28.655,
+          "onset_ms": 28655,
+          "duration_ms": 122,
+          "slot_16th": 181,
+          "grid_deviation_ms": -68,
+          "in_tune": false,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 26,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 28.777,
+          "onset_ms": 28777,
+          "duration_ms": 99,
+          "slot_16th": 181,
+          "grid_deviation_ms": 54,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 27,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 28.876,
+          "onset_ms": 28876,
+          "duration_ms": 203,
+          "slot_16th": 182,
+          "grid_deviation_ms": -4,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 28,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 29.079,
+          "onset_ms": 29079,
+          "duration_ms": 110,
+          "slot_16th": 183,
+          "grid_deviation_ms": 43,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 29,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 29.189,
+          "onset_ms": 29189,
+          "duration_ms": 104,
+          "slot_16th": 184,
+          "grid_deviation_ms": -3,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 30,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 29.294,
+          "onset_ms": 29294,
+          "duration_ms": 215,
+          "slot_16th": 185,
+          "grid_deviation_ms": -55,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 31,
+          "note": "A#3",
+          "midi": 58,
+          "onset_s": 29.509,
+          "onset_ms": 29509,
+          "duration_ms": 99,
+          "slot_16th": 186,
+          "grid_deviation_ms": 4,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 32,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 29.607,
+          "onset_ms": 29607,
+          "duration_ms": 99,
+          "slot_16th": 187,
+          "grid_deviation_ms": -54,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 33,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 29.706,
+          "onset_ms": 29706,
+          "duration_ms": 215,
+          "slot_16th": 187,
+          "grid_deviation_ms": 45,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 34,
+          "note": "G#4",
+          "midi": 68,
+          "onset_s": 29.921,
+          "onset_ms": 29921,
+          "duration_ms": 104,
+          "slot_16th": 189,
+          "grid_deviation_ms": -53,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "figure_slots": 2,
+          "figure": "colcheia"
+        },
+        {
+          "i": 35,
+          "note": "G4",
+          "midi": 67,
+          "onset_s": 30.025,
+          "onset_ms": 30025,
+          "duration_ms": 99,
+          "slot_16th": 189,
+          "grid_deviation_ms": 52,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 36,
+          "note": "F#4",
+          "midi": 66,
+          "onset_s": 30.124,
+          "onset_ms": 30124,
+          "duration_ms": 180,
+          "slot_16th": 190,
+          "grid_deviation_ms": -6,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 37,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 30.304,
+          "onset_ms": 30304,
+          "duration_ms": 104,
+          "slot_16th": 191,
+          "grid_deviation_ms": 18,
+          "in_tune": true,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 38,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 30.408,
+          "onset_ms": 30408,
+          "duration_ms": 255,
+          "slot_16th": 192,
+          "grid_deviation_ms": -34,
+          "in_tune": true,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 39,
+          "note": "E4",
+          "midi": 64,
+          "onset_s": 30.664,
+          "onset_ms": 30664,
+          "duration_ms": 93,
+          "slot_16th": 193,
+          "grid_deviation_ms": 65,
+          "in_tune": false,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "e"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 40,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 30.757,
+          "onset_ms": 30757,
+          "duration_ms": 145,
+          "slot_16th": 194,
+          "grid_deviation_ms": 1,
+          "in_tune": true,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 41,
+          "note": "C4",
+          "midi": 60,
+          "onset_s": 30.902,
+          "onset_ms": 30902,
+          "duration_ms": 70,
+          "slot_16th": 195,
+          "grid_deviation_ms": -10,
+          "in_tune": true,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        },
+        {
+          "i": 42,
+          "note": "B3",
+          "midi": 59,
+          "onset_s": 30.971,
+          "onset_ms": 30971,
+          "duration_ms": 139,
+          "slot_16th": 195,
+          "grid_deviation_ms": 60,
+          "in_tune": false,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "figure_slots": 0,
+          "figure": "nota de passagem (mesma semicolcheia)"
+        },
+        {
+          "i": 43,
+          "note": "D4",
+          "midi": 62,
+          "onset_s": 31.111,
+          "onset_ms": 31111,
+          "duration_ms": 289,
+          "slot_16th": 196,
+          "grid_deviation_ms": 43,
+          "in_tune": true,
+          "position": {
+            "bar": 13,
+            "beat": 2,
+            "subdivision": "tempo"
+          },
+          "figure_slots": 1,
+          "figure": "semicolcheia"
+        }
+      ],
+      "alignment": [
+        {
+          "tab_i": 1,
+          "tab_note": "A#3",
+          "detected_i": 2,
+          "detected_note": "A#3",
+          "onset_ms": 25503,
+          "match": true
+        },
+        {
+          "tab_i": 2,
+          "tab_note": "B3",
+          "detected_i": 3,
+          "detected_note": "B3",
+          "onset_ms": 25735,
+          "match": true
+        },
+        {
+          "tab_i": 3,
+          "tab_note": "D4",
+          "detected_i": 4,
+          "detected_note": "D4",
+          "onset_ms": 25840,
+          "match": true
+        },
+        {
+          "tab_i": 4,
+          "tab_note": "E4",
+          "detected_i": 5,
+          "detected_note": "E4",
+          "onset_ms": 25950,
+          "match": true
+        },
+        {
+          "tab_i": 5,
+          "tab_note": "A3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 6,
+          "tab_note": "B3",
+          "detected_i": 6,
+          "detected_note": "B3",
+          "onset_ms": 26136,
+          "match": true
+        },
+        {
+          "tab_i": 7,
+          "tab_note": "D4",
+          "detected_i": 7,
+          "detected_note": "D4",
+          "onset_ms": 26269,
+          "match": true
+        },
+        {
+          "tab_i": 8,
+          "tab_note": "E4",
+          "detected_i": 8,
+          "detected_note": "E4",
+          "onset_ms": 26403,
+          "match": true
+        },
+        {
+          "tab_i": 9,
+          "tab_note": "A3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 10,
+          "tab_note": "B3",
+          "detected_i": 9,
+          "detected_note": "B3",
+          "onset_ms": 26595,
+          "match": true
+        },
+        {
+          "tab_i": 11,
+          "tab_note": "D4",
+          "detected_i": 10,
+          "detected_note": "D4",
+          "onset_ms": 26711,
+          "match": true
+        },
+        {
+          "tab_i": 12,
+          "tab_note": "E4",
+          "detected_i": 11,
+          "detected_note": "E4",
+          "onset_ms": 26833,
+          "match": true
+        },
+        {
+          "tab_i": 13,
+          "tab_note": "A#3",
+          "detected_i": 12,
+          "detected_note": "A#3",
+          "onset_ms": 26966,
+          "match": true
+        },
+        {
+          "tab_i": 14,
+          "tab_note": "B3",
+          "detected_i": 13,
+          "detected_note": "B3",
+          "onset_ms": 27024,
+          "match": true
+        },
+        {
+          "tab_i": 15,
+          "tab_note": "D4",
+          "detected_i": 14,
+          "detected_note": "D4",
+          "onset_ms": 27129,
+          "match": true
+        },
+        {
+          "tab_i": 16,
+          "tab_note": "E4",
+          "detected_i": 15,
+          "detected_note": "E4",
+          "onset_ms": 27245,
+          "match": true
+        },
+        {
+          "tab_i": 17,
+          "tab_note": "A#3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 18,
+          "tab_note": "B3",
+          "detected_i": 16,
+          "detected_note": "B3",
+          "onset_ms": 27419,
+          "match": true
+        },
+        {
+          "tab_i": 19,
+          "tab_note": "D4",
+          "detected_i": 17,
+          "detected_note": "D4",
+          "onset_ms": 27541,
+          "match": true
+        },
+        {
+          "tab_i": 20,
+          "tab_note": "E4",
+          "detected_i": 18,
+          "detected_note": "E4",
+          "onset_ms": 27651,
+          "match": true
+        },
+        {
+          "tab_i": 21,
+          "tab_note": "A#3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 22,
+          "tab_note": "B3",
+          "detected_i": 19,
+          "detected_note": "B3",
+          "onset_ms": 27825,
+          "match": true
+        },
+        {
+          "tab_i": 23,
+          "tab_note": "D4",
+          "detected_i": 20,
+          "detected_note": "D4",
+          "onset_ms": 27959,
+          "match": true
+        },
+        {
+          "tab_i": 24,
+          "tab_note": "E4",
+          "detected_i": 21,
+          "detected_note": "E4",
+          "onset_ms": 28052,
+          "match": true
+        },
+        {
+          "tab_i": 25,
+          "tab_note": "A#3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 26,
+          "tab_note": "B3",
+          "detected_i": 22,
+          "detected_note": "B3",
+          "onset_ms": 28255,
+          "match": true
+        },
+        {
+          "tab_i": 27,
+          "tab_note": "D4",
+          "detected_i": 23,
+          "detected_note": "D4",
+          "onset_ms": 28365,
+          "match": true
+        },
+        {
+          "tab_i": 28,
+          "tab_note": "F#4",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 29,
+          "tab_note": "A#3",
+          "detected_i": 24,
+          "detected_note": "A#3",
+          "onset_ms": 28568,
+          "match": true
+        },
+        {
+          "tab_i": 30,
+          "tab_note": "B3",
+          "detected_i": 25,
+          "detected_note": "B3",
+          "onset_ms": 28655,
+          "match": true
+        },
+        {
+          "tab_i": 31,
+          "tab_note": "D4",
+          "detected_i": 26,
+          "detected_note": "D4",
+          "onset_ms": 28777,
+          "match": true
+        },
+        {
+          "tab_i": 32,
+          "tab_note": "E4",
+          "detected_i": 27,
+          "detected_note": "E4",
+          "onset_ms": 28876,
+          "match": true
+        },
+        {
+          "tab_i": 33,
+          "tab_note": "A3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 34,
+          "tab_note": "A#3",
+          "detected_i": 28,
+          "detected_note": "A#3",
+          "onset_ms": 29079,
+          "match": true
+        },
+        {
+          "tab_i": 35,
+          "tab_note": "D4",
+          "detected_i": 29,
+          "detected_note": "D4",
+          "onset_ms": 29189,
+          "match": true
+        },
+        {
+          "tab_i": 36,
+          "tab_note": "E4",
+          "detected_i": 30,
+          "detected_note": "E4",
+          "onset_ms": 29294,
+          "match": true
+        },
+        {
+          "tab_i": 37,
+          "tab_note": "A3",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 38,
+          "tab_note": "A#3",
+          "detected_i": 31,
+          "detected_note": "A#3",
+          "onset_ms": 29509,
+          "match": true
+        },
+        {
+          "tab_i": 39,
+          "tab_note": "D4",
+          "detected_i": 32,
+          "detected_note": "D4",
+          "onset_ms": 29607,
+          "match": true
+        },
+        {
+          "tab_i": 40,
+          "tab_note": "E4",
+          "detected_i": 33,
+          "detected_note": "E4",
+          "onset_ms": 29706,
+          "match": true
+        },
+        {
+          "tab_i": 41,
+          "tab_note": "A4",
+          "detected_i": null,
+          "detected_note": null,
+          "onset_ms": null,
+          "match": false
+        },
+        {
+          "tab_i": 42,
+          "tab_note": "G#4",
+          "detected_i": 34,
+          "detected_note": "G#4",
+          "onset_ms": 29921,
+          "match": true
+        },
+        {
+          "tab_i": 43,
+          "tab_note": "G4",
+          "detected_i": 35,
+          "detected_note": "G4",
+          "onset_ms": 30025,
+          "match": true
+        },
+        {
+          "tab_i": 44,
+          "tab_note": "F#4",
+          "detected_i": 36,
+          "detected_note": "F#4",
+          "onset_ms": 30124,
+          "match": true
+        },
+        {
+          "tab_i": 45,
+          "tab_note": "F4",
+          "detected_i": 38,
+          "detected_note": "D4",
+          "onset_ms": 30408,
+          "match": false
+        },
+        {
+          "tab_i": 46,
+          "tab_note": "E4",
+          "detected_i": 39,
+          "detected_note": "E4",
+          "onset_ms": 30664,
+          "match": true
+        }
+      ],
+      "match_rate": 0.783,
+      "tab_notes": 46,
+      "by_tab_note": [
+        {
+          "i": 1,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 25503,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 232,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 62,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 2,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 25735,
+          "match": true,
+          "figure": "colcheia",
+          "duration_ms": 104,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -18,
+          "detected_note": "B3"
+        },
+        {
+          "i": 3,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 25840,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 110,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": -70,
+          "detected_note": "D4"
+        },
+        {
+          "i": 4,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 25950,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 186,
+          "position": {
+            "bar": 11,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 40,
+          "detected_note": "E4"
+        },
+        {
+          "i": 5,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 6,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 26136,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 134,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 70,
+          "detected_note": "B3"
+        },
+        {
+          "i": 7,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 26269,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 134,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 47,
+          "detected_note": "D4"
+        },
+        {
+          "i": 8,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 26403,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 192,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 24,
+          "detected_note": "E4"
+        },
+        {
+          "i": 9,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 10,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 26595,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 116,
+          "position": {
+            "bar": 11,
+            "beat": 2,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 59,
+          "detected_note": "B3"
+        },
+        {
+          "i": 11,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 26711,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 122,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 19,
+          "detected_note": "D4"
+        },
+        {
+          "i": 12,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 26833,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 134,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -15,
+          "detected_note": "E4"
+        },
+        {
+          "i": 13,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 26966,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 58,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -38,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 14,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 27024,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 104,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 20,
+          "detected_note": "B3"
+        },
+        {
+          "i": 15,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 27129,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 116,
+          "position": {
+            "bar": 11,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": -32,
+          "detected_note": "D4"
+        },
+        {
+          "i": 16,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 27245,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 174,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": -72,
+          "detected_note": "E4"
+        },
+        {
+          "i": 17,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 18,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 27419,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 122,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -54,
+          "detected_note": "B3"
+        },
+        {
+          "i": 19,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 27541,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 110,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 68,
+          "detected_note": "D4"
+        },
+        {
+          "i": 20,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 27651,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 174,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 22,
+          "detected_note": "E4"
+        },
+        {
+          "i": 21,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 22,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 27825,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 134,
+          "position": {
+            "bar": 11,
+            "beat": 4,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 40,
+          "detected_note": "B3"
+        },
+        {
+          "i": 23,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 27959,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 93,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 17,
+          "detected_note": "D4"
+        },
+        {
+          "i": 24,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 28052,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 203,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -47,
+          "detected_note": "E4"
+        },
+        {
+          "i": 25,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 26,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 28255,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 110,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 0,
+          "detected_note": "B3"
+        },
+        {
+          "i": 27,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 28365,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 203,
+          "position": {
+            "bar": 12,
+            "beat": 1,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": -46,
+          "detected_note": "D4"
+        },
+        {
+          "i": 28,
+          "note": "F#4",
+          "midi": 66,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 29,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 28568,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 87,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": 1,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 30,
+          "note": "B3",
+          "midi": 59,
+          "onset_ms": 28655,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 122,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -68,
+          "detected_note": "B3"
+        },
+        {
+          "i": 31,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 28777,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 99,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 54,
+          "detected_note": "D4"
+        },
+        {
+          "i": 32,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 28876,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 203,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -4,
+          "detected_note": "E4"
+        },
+        {
+          "i": 33,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 34,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 29079,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 110,
+          "position": {
+            "bar": 12,
+            "beat": 2,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 43,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 35,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 29189,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 104,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": -3,
+          "detected_note": "D4"
+        },
+        {
+          "i": 36,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 29294,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 215,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -55,
+          "detected_note": "E4"
+        },
+        {
+          "i": 37,
+          "note": "A3",
+          "midi": 57,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 38,
+          "note": "A#3",
+          "midi": 58,
+          "onset_ms": 29509,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 99,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": 4,
+          "detected_note": "A#3"
+        },
+        {
+          "i": 39,
+          "note": "D4",
+          "midi": 62,
+          "onset_ms": 29607,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 99,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": -54,
+          "detected_note": "D4"
+        },
+        {
+          "i": 40,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 29706,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 215,
+          "position": {
+            "bar": 12,
+            "beat": 3,
+            "subdivision": "a"
+          },
+          "grid_deviation_ms": 45,
+          "detected_note": "E4"
+        },
+        {
+          "i": 41,
+          "note": "A4",
+          "midi": 69,
+          "onset_ms": null,
+          "match": false,
+          "figure": null,
+          "duration_ms": null,
+          "position": null,
+          "grid_deviation_ms": null,
+          "detected_note": null,
+          "reason": "não detectada na gravação (legato rápido, nota curta ou fora da faixa)"
+        },
+        {
+          "i": 42,
+          "note": "G#4",
+          "midi": 68,
+          "onset_ms": 29921,
+          "match": true,
+          "figure": "colcheia",
+          "duration_ms": 104,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": -53,
+          "detected_note": "G#4"
+        },
+        {
+          "i": 43,
+          "note": "G4",
+          "midi": 67,
+          "onset_ms": 30025,
+          "match": true,
+          "figure": "nota de passagem (mesma semicolcheia)",
+          "duration_ms": 99,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 52,
+          "detected_note": "G4"
+        },
+        {
+          "i": 44,
+          "note": "F#4",
+          "midi": 66,
+          "onset_ms": 30124,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 180,
+          "position": {
+            "bar": 12,
+            "beat": 4,
+            "subdivision": "contratempo"
+          },
+          "grid_deviation_ms": -6,
+          "detected_note": "F#4"
+        },
+        {
+          "i": 45,
+          "note": "F4",
+          "midi": 65,
+          "onset_ms": 30408,
+          "match": false,
+          "figure": "semicolcheia",
+          "duration_ms": 255,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "tempo"
+          },
+          "grid_deviation_ms": -34,
+          "detected_note": "D4"
+        },
+        {
+          "i": 46,
+          "note": "E4",
+          "midi": 64,
+          "onset_ms": 30664,
+          "match": true,
+          "figure": "semicolcheia",
+          "duration_ms": 93,
+          "position": {
+            "bar": 13,
+            "beat": 1,
+            "subdivision": "e"
+          },
+          "grid_deviation_ms": 65,
+          "detected_note": "E4"
+        }
+      ],
+      "figure_summary": {
+        "semicolcheia": 29,
+        "colcheia": 2,
+        "nota de passagem (mesma semicolcheia)": 6,
+        "sem detecção": 9
+      }
+    }
+  ]
+}
