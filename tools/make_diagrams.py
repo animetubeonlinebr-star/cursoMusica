@@ -1631,47 +1631,47 @@ def d_m3_percussao_sanfona():
 
 
 def d_m3_partitura_leitura():
-    return _score_image("leitura", [("C", 4, None), ("C", 4, None), ("D", 4, None), ("E", 4, None)],
+    return _score_image("m3_partitura_leitura", [("C", 4, None), ("C", 4, None), ("D", 4, None), ("E", 4, None)],
                         "Partitura: leitura ritmica em Do (contar e tocar)")
 
 
 def d_m3_partitura_subdivisao():
-    return _score_image("subdivisao", [("C", 4, None), ("D", 4, None), ("E", 4, None), ("F", 4, None),
+    return _score_image("m3_partitura_subdivisao", [("C", 4, None), ("D", 4, None), ("E", 4, None), ("F", 4, None),
                                        ("G", 4, None), ("F", 4, None), ("E", 4, None), ("D", 4, None)],
                         "Partitura: escala em Do, um passo por pulso")
 
 
 def d_m3_partitura_cifrado():
-    return _score_image("cifrado", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("G", 4, None),
+    return _score_image("m3_partitura_cifrado", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("G", 4, None),
                                     ("E", 4, None), ("C", 4, None)],
                         "Partitura: arpejo de Do maior dividindo o compasso")
 
 
 def d_m3_partitura_celula():
-    return _score_image("celula", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("E", 4, None)],
+    return _score_image("m3_partitura_celula", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("E", 4, None)],
                         "Partitura: celula de acompanhamento (Do maior)")
 
 
 def d_m3_partitura_palheta():
-    return _score_image("palheta", [("E", 3, None), ("E", 3, None), ("E", 3, None), ("E", 3, None),
+    return _score_image("m3_partitura_palheta", [("E", 3, None), ("E", 3, None), ("E", 3, None), ("E", 3, None),
                                     ("E", 3, None), ("E", 3, None), ("E", 3, None), ("E", 3, None)],
                         "Partitura: palhetada alternada na corda 6 (Mi)")
 
 
 def d_m3_partitura_dedos():
-    return _score_image("dedos", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("C", 5, None),
+    return _score_image("m3_partitura_dedos", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("C", 5, None),
                                   ("G", 4, None), ("E", 4, None), ("C", 4, None), ("G", 3, None)],
                         "Partitura: arpejo com os dedos (Do maior)")
 
 
 def d_m3_partitura_compasso():
-    return _score_image("compasso", [("C", 4, None), ("D", 4, None), ("E", 4, None),
+    return _score_image("m3_partitura_compasso", [("C", 4, None), ("D", 4, None), ("E", 4, None),
                                      ("D", 4, None), ("C", 4, None), ("D", 4, None)],
                         "Partitura: 6/8 em Do (agrupar as colcheias em 3 + 3)")
 
 
 def d_m3_partitura_konokol():
-    return _score_image("konokol", [("C", 4, None), ("E", 4, None), ("D", 4, None), ("F", 4, None),
+    return _score_image("m3_partitura_konokol", [("C", 4, None), ("E", 4, None), ("D", 4, None), ("F", 4, None),
                                     ("E", 4, None), ("G", 4, None), ("C", 5, None), ("G", 4, None)],
                         "Partitura: celula ritmica em Do para falar e tocar")
 
@@ -1931,29 +1931,29 @@ def d_m4_distribuicao_braco():
 
 
 def d_m4_partitura_triade():
-    return _score_image("m4_triade", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("C", 5, None)],
+    return _score_image("m4_partitura_triade", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("C", 5, None)],
                         "Partitura: triade de Do maior (Do-Mi-Sol-Do)")
 
 
 def d_m4_partitura_inversao():
-    return _score_image("m4_inversao", [("E", 4, None), ("G", 4, None), ("C", 5, None)],
+    return _score_image("m4_partitura_inversao", [("E", 4, None), ("G", 4, None), ("C", 5, None)],
                         "Partitura: 1a inversao (Mi-Sol-Do)")
 
 
 def d_m4_partitura_tetrade():
-    return _score_image("m4_tetrade", [("C", 4, None), ("E", 4, None), ("G", 4, None),
+    return _score_image("m4_partitura_tetrade", [("C", 4, None), ("E", 4, None), ("G", 4, None),
                                        ("B", 4, None), ("C", 5, None)],
                         "Partitura: tetrade de Do7M (Do-Mi-Sol-Si)")
 
 
 def d_m4_partitura_familia():
-    return _score_image("m4_familia", [("C", 4, None), ("E", 4, None), ("G", 4, None),
+    return _score_image("m4_partitura_familia", [("C", 4, None), ("E", 4, None), ("G", 4, None),
                                        ("E", 4, "b"), ("G", 4, "b")],
                         "Partitura: familia de Do (maior -> diminuta)")
 
 
 def d_m4_partitura_progressao():
-    return _score_image("m4_progressao", [("C", 4, None), ("A", 4, None), ("D", 4, None), ("G", 4, None)],
+    return _score_image("m4_partitura_progressao", [("C", 4, None), ("A", 4, None), ("D", 4, None), ("G", 4, None)],
                         "Partitura: fundamentais da progressao C-Am-Dm-G")
 
 
@@ -2286,7 +2286,9 @@ def d_m5_harmonizacao_braco():
     return img
 
 
-def _score_image_m5(caption, notes):
+def _score_image_m5(name, caption, notes):
+    SCORE_NOTES[name] = [_midi(letter, octave, accidental)
+                         for (letter, octave, accidental) in notes]
     h = 420
     img, d = canvas(h, BG)
     frame(d, h)
@@ -2296,32 +2298,32 @@ def _score_image_m5(caption, notes):
 
 
 def d_m5_partitura_escala():
-    return _score_image_m5("Partitura: escala de Do maior",
+    return _score_image_m5("m5_partitura_escala", "Partitura: escala de Do maior",
                            [("C", 4, None), ("D", 4, None), ("E", 4, None), ("F", 4, None),
                             ("G", 4, None), ("A", 4, None), ("B", 4, None), ("C", 5, None)])
 
 
 def d_m5_partitura_campo():
-    return _score_image_m5("Partitura: campo harmonico de Do (C - Dm - Em)",
+    return _score_image_m5("m5_partitura_campo", "Partitura: campo harmonico de Do (C - Dm - Em)",
                            [("C", 4, None), ("E", 4, None), ("G", 4, None),
                             ("D", 4, None), ("F", 4, None), ("A", 4, None),
                             ("E", 4, None), ("G", 4, None), ("B", 4, None)])
 
 
 def d_m5_partitura_triade_tonica():
-    return _score_image_m5("Partitura: triade de tonica (Do maior)",
+    return _score_image_m5("m5_partitura_triade_tonica", "Partitura: triade de tonica (Do maior)",
                            [("C", 4, None), ("E", 4, None), ("G", 4, None)])
 
 
 def d_m5_partitura_iv_v_i():
-    return _score_image_m5("Partitura: IV - V - I em Do (F - G - C)",
+    return _score_image_m5("m5_partitura_iv_v_i", "Partitura: IV - V - I em Do (F - G - C)",
                            [("F", 4, None), ("A", 4, None), ("C", 5, None),
                             ("G", 4, None), ("B", 4, None), ("D", 5, None),
                             ("C", 5, None), ("E", 5, None), ("G", 5, None)])
 
 
 def d_m5_partitura_relativos():
-    return _score_image_m5("Partitura: vi - IV - V - vi (Am - F - G - Am)",
+    return _score_image_m5("m5_partitura_relativos", "Partitura: vi - IV - V - vi (Am - F - G - Am)",
                            [("A", 3, None), ("C", 4, None), ("E", 4, None),
                             ("F", 4, None), ("A", 4, None), ("C", 5, None),
                             ("G", 4, None), ("B", 4, None), ("D", 5, None),
@@ -2329,14 +2331,14 @@ def d_m5_partitura_relativos():
 
 
 def d_m5_partitura_cadencia():
-    return _score_image_m5("Partitura: cadencia autentica I - V - I (C - G - C)",
+    return _score_image_m5("m5_partitura_cadencia", "Partitura: cadencia autentica I - V - I (C - G - C)",
                            [("C", 4, None), ("E", 4, None), ("G", 4, None),
                             ("G", 4, None), ("B", 4, None), ("D", 5, None),
                             ("C", 5, None), ("E", 5, None), ("G", 5, None)])
 
 
 def d_m5_partitura_modo():
-    return _score_image_m5("Partitura: modo dorico (as notas de Do maior a partir de Re)",
+    return _score_image_m5("m5_partitura_modo", "Partitura: modo dorico (as notas de Do maior a partir de Re)",
                            [("D", 4, None), ("E", 4, None), ("F", 4, None), ("G", 4, None),
                             ("A", 4, None), ("B", 4, None), ("C", 5, None), ("D", 5, None)])
 
@@ -2539,28 +2541,28 @@ def d_m6_modos_gregos():
 
 
 def d_m6_partitura_menor_natural():
-    return _score_image("menor natural", [("A", 3, None), ("B", 3, None), ("C", 4, None),
+    return _score_image("m6_partitura_menor_natural", [("A", 3, None), ("B", 3, None), ("C", 4, None),
                                           ("D", 4, None), ("E", 4, None), ("F", 4, None),
                                           ("G", 4, None), ("A", 4, None)],
                         "Partitura: escala de La menor natural (A B C D E F G A)")
 
 
 def d_m6_partitura_menor_harmonica():
-    return _score_image("menor harmonica", [("A", 3, None), ("B", 3, None), ("C", 4, None),
+    return _score_image("m6_partitura_menor_harmonica", [("A", 3, None), ("B", 3, None), ("C", 4, None),
                                             ("D", 4, None), ("E", 4, None), ("F", 4, None),
                                             ("G", 4, "#"), ("A", 4, None)],
                         "Partitura: escala de La menor harmonica (G# como sensivel)")
 
 
 def d_m6_partitura_menor_melodica():
-    return _score_image("menor melodica", [("A", 3, None), ("B", 3, None), ("C", 4, None),
+    return _score_image("m6_partitura_menor_melodica", [("A", 3, None), ("B", 3, None), ("C", 4, None),
                                            ("D", 4, None), ("E", 4, None), ("F", 4, "#"),
                                            ("G", 4, "#"), ("A", 4, None)],
                         "Partitura: escala de La menor melodica (F# e G#)")
 
 
 def d_m6_partitura_campo_menor():
-    return _score_image("campo menor", [("A", 3, None), ("C", 4, None), ("E", 4, None),
+    return _score_image("m6_partitura_campo_menor", [("A", 3, None), ("C", 4, None), ("E", 4, None),
                                         ("D", 4, None), ("F", 4, None), ("A", 4, None),
                                         ("E", 4, None), ("G", 4, "#"), ("B", 4, None),
                                         ("A", 3, None), ("C", 4, None), ("E", 4, None)],
@@ -2568,7 +2570,7 @@ def d_m6_partitura_campo_menor():
 
 
 def d_m6_partitura_subdominante():
-    return _score_image("subdominante", [("C", 4, None), ("E", 4, None), ("G", 4, None),
+    return _score_image("m6_partitura_subdominante", [("C", 4, None), ("E", 4, None), ("G", 4, None),
                                          ("B", 4, None), ("F", 4, None), ("A", 4, "b"),
                                          ("C", 5, None), ("E", 5, "b"),
                                          ("C", 4, None), ("E", 4, None), ("G", 4, None),
@@ -2577,14 +2579,14 @@ def d_m6_partitura_subdominante():
 
 
 def d_m6_partitura_dorico():
-    return _score_image("dorico", [("D", 4, None), ("E", 4, None), ("F", 4, None),
+    return _score_image("m6_partitura_dorico", [("D", 4, None), ("E", 4, None), ("F", 4, None),
                                    ("G", 4, None), ("A", 4, None), ("B", 4, None),
                                    ("C", 5, None), ("D", 5, None)],
                         "Partitura: escala de Re dorico (D E F G A B C D)")
 
 
 def d_m6_partitura_gregos():
-    return _score_image("modos gregos", [("C", 4, None), ("D", 4, None), ("E", 4, None),
+    return _score_image("m6_partitura_gregos", [("C", 4, None), ("D", 4, None), ("E", 4, None),
                                          ("F", 4, None), ("G", 4, None), ("A", 4, None),
                                          ("B", 4, None), ("C", 5, None)],
                         "Partitura: Do jonio (= escala de Do maior) — base dos modos")
@@ -2828,55 +2830,55 @@ def d_m7_aplicacoes_rock():
 
 
 def d_m7_partitura_tercas():
-    return _score_image("tercas", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("B", 4, None)],
+    return _score_image("m7_partitura_tercas", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("B", 4, None)],
                         "Partitura: Cmaj7 (empilhamento de tercas)")
 
 
 def d_m7_partitura_quartal():
-    return _score_image("quartal", [("C", 4, None), ("F", 4, None), ("B", 4, "b"), ("E", 5, "b"), ("G", 5, None)],
+    return _score_image("m7_partitura_quartal", [("C", 4, None), ("F", 4, None), ("B", 4, "b"), ("E", 5, "b"), ("G", 5, None)],
                         "Partitura: acorde quartal (estilo So What)")
 
 
 def d_m7_partitura_outros():
-    return _score_image("outros", [("C", 3, None), ("G", 3, None), ("D", 4, None), ("A", 4, None)],
+    return _score_image("m7_partitura_outros", [("C", 3, None), ("G", 3, None), ("D", 4, None), ("A", 4, None)],
                         "Partitura: empilhamento de quintas")
 
 
 def d_m7_partitura_triade_meio():
-    return _score_image("triade_meio", [("C", 3, None), ("G", 3, None), ("B", 3, None), ("D", 4, None)],
+    return _score_image("m7_partitura_triade_meio", [("C", 3, None), ("G", 3, None), ("B", 3, None), ("D", 4, None)],
                         "Partitura: Do com a triade de Sol por cima (Cmaj9)")
 
 
 def d_m7_partitura_familias():
-    return _score_image("familias", [("D", 3, None), ("F", 3, None), ("A", 3, None), ("C", 4, None), ("E", 4, None)],
+    return _score_image("m7_partitura_familias", [("D", 3, None), ("F", 3, None), ("A", 3, None), ("C", 4, None), ("E", 4, None)],
                         "Partitura: Dm9 (dorico)")
 
 
 def d_m7_partitura_caged():
-    return _score_image("caged", [("C", 4, None), ("D", 4, None), ("E", 4, None), ("F", 4, None),
+    return _score_image("m7_partitura_caged", [("C", 4, None), ("D", 4, None), ("E", 4, None), ("F", 4, None),
                                   ("G", 4, None), ("A", 4, None), ("B", 4, None), ("C", 5, None)],
                         "Partitura: escala de Do maior (base dos modos)")
 
 
 def d_m7_partitura_dorico():
-    return _score_image("dorico", [("C", 4, None), ("D", 4, None), ("E", 4, "b"), ("F", 4, None),
+    return _score_image("m7_partitura_dorico", [("C", 4, None), ("D", 4, None), ("E", 4, "b"), ("F", 4, None),
                                    ("G", 4, None), ("A", 4, None), ("B", 4, "b"), ("C", 5, None)],
                         "Partitura: escala dorica em Do")
 
 
 def d_m7_partitura_sus():
-    return _score_image("sus", [("C", 4, None), ("F", 4, None), ("G", 4, None), ("B", 4, "b")],
+    return _score_image("m7_partitura_sus", [("C", 4, None), ("F", 4, None), ("G", 4, None), ("B", 4, "b")],
                         "Partitura: acorde sus de Do (C7sus4)")
 
 
 def d_m7_partitura_alterado():
-    return _score_image("alterado", [("C", 4, None), ("D", 4, "b"), ("D", 4, "#"), ("E", 4, None),
+    return _score_image("m7_partitura_alterado", [("C", 4, None), ("D", 4, "b"), ("D", 4, "#"), ("E", 4, None),
                                      ("G", 4, "b"), ("A", 4, "b"), ("B", 4, "b")],
                         "Partitura: escala alterada em Do (Alt.7)")
 
 
 def d_m7_partitura_vamp_modal():
-    return _score_image("vamp_modal", [("C", 4, None), ("D", 4, None), ("E", 4, "b"), ("F", 4, None),
+    return _score_image("m7_partitura_vamp_modal", [("C", 4, None), ("D", 4, None), ("E", 4, "b"), ("F", 4, None),
                                        ("G", 4, None), ("A", 4, None), ("B", 4, "b"), ("C", 5, None)],
                         "Partitura: vamp modal em Do dorico")
 
@@ -3161,43 +3163,43 @@ def d_m8_nao_ii_v_i():
 
 
 def d_m8_partitura_v7():
-    return _score_image("v7", [("G", 4, None), ("B", 4, None), ("D", 5, None), ("F", 5, None)],
+    return _score_image("m8_partitura_v7", [("G", 3, None), ("B", 3, None), ("D", 4, None), ("F", 4, None)],
                         "Partitura: arpejo de G7 (V7 de Do)")
 
 
 def d_m8_partitura_alterado():
-    return _score_image("alterado", [("G", 4, None), ("B", 4, None), ("D", 4, "b"), ("F", 4, None),
+    return _score_image("m8_partitura_alterado", [("G", 3, None), ("B", 3, None), ("D", 4, "b"), ("F", 4, None),
                                      ("A", 4, "b")],
                         "Partitura: G7b5(b9) alterado resolvendo")
 
 
 def d_m8_partitura_subv7():
-    return _score_image("subv7", [("D", 4, "b"), ("F", 4, None), ("A", 4, "b"), ("C", 5, "b")],
+    return _score_image("m8_partitura_subv7", [("D", 3, "b"), ("F", 3, None), ("A", 3, "b"), ("C", 4, "b")],
                         "Partitura: arpejo de Db7 (SubV7 de Do)")
 
 
 def d_m8_partitura_ii_v_i():
-    return _score_image("ii_v_i", [("D", 4, None), ("F", 4, None), ("A", 4, None), ("C", 5, None),
-                                   ("G", 4, None), ("B", 4, None), ("D", 5, None), ("F", 5, None),
-                                   ("C", 5, None), ("E", 5, None), ("G", 5, None)],
+    return _score_image("m8_partitura_ii_v_i", [("D", 3, None), ("F", 3, None), ("A", 3, None), ("C", 4, None),
+                                   ("G", 3, None), ("B", 3, None), ("D", 4, None), ("F", 4, None),
+                                   ("C", 4, None), ("E", 4, None), ("G", 4, None)],
                         "Partitura: II-V-I maior (Dm7 - G7 - CM7)")
 
 
 def d_m8_partitura_ii_v_i_menor():
-    return _score_image("ii_v_i_menor",
-                        [("D", 4, None), ("F", 4, None), ("A", 4, "b"), ("C", 5, None),
-                         ("G", 4, None), ("B", 4, None), ("D", 5, None), ("F", 5, None),
-                         ("C", 5, None), ("E", 5, "b"), ("G", 5, None)],
+    return _score_image("m8_partitura_ii_v_i_menor",
+                        [("D", 3, None), ("F", 3, None), ("A", 3, "b"), ("C", 4, None),
+                         ("G", 3, None), ("B", 3, None), ("D", 4, None), ("F", 4, None),
+                         ("C", 4, None), ("E", 4, "b"), ("G", 4, None)],
                         "Partitura: II-V-I menor (Dm7b5 - G7 - Cm7)")
 
 
 def d_m8_partitura_v7_do_v():
-    return _score_image("v7_do_v", [("D", 4, None), ("F", 4, "#"), ("A", 4, None), ("C", 5, None)],
+    return _score_image("m8_partitura_v7_do_v", [("D", 3, None), ("F", 3, "#"), ("A", 3, None), ("C", 4, None)],
                         "Partitura: arpejo de D7 (V7/V de Do)")
 
 
 def d_m8_partitura_iv_menor():
-    return _score_image("iv_menor",
+    return _score_image("m8_partitura_iv_menor",
                         [("F", 3, None), ("A", 3, None), ("C", 4, None), ("E", 4, None),
                          ("F", 3, None), ("A", 3, "b"), ("C", 4, None), ("E", 4, "b"),
                          ("C", 3, None), ("E", 3, None), ("G", 3, None)],
@@ -3457,7 +3459,9 @@ def d_m10_estilos():
     return img
 
 
-def _m10_score(notes, caption):
+def _m10_score(name, notes, caption):
+    SCORE_NOTES[name] = [_midi(letter, octave, accidental)
+                         for (letter, octave, accidental) in notes]
     h = 420
     img, d = canvas(h, BG)
     frame(d, h)
@@ -3467,7 +3471,7 @@ def _m10_score(notes, caption):
 
 
 def d_m10_partitura_turnaround():
-    return _m10_score([("C", 4, None), ("E", 4, None), ("G", 4, None), ("B", 4, None),
+    return _m10_score("m10_partitura_turnaround", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("B", 4, None),
                        ("C", 4, "#"), ("E", 4, None), ("G", 4, None), ("A", 4, None),
                        ("D", 4, None), ("F", 4, None), ("A", 4, None), ("C", 5, None),
                        ("G", 3, None), ("B", 3, None), ("D", 4, None), ("F", 4, None)],
@@ -3475,24 +3479,24 @@ def d_m10_partitura_turnaround():
 
 
 def d_m10_partitura_reharmonizado():
-    return _m10_score([("C", 4, None), ("E", 4, None), ("G", 4, None), ("A", 4, None),
+    return _m10_score("m10_partitura_reharmonizado", [("C", 4, None), ("E", 4, None), ("G", 4, None), ("A", 4, None),
                        ("D", 5, None), ("F", 5, None), ("G", 5, None), ("C", 5, None)],
                       "Partitura: a mesma melodia reharmonizada (chega em C)")
 
 
 def d_m10_partitura_vozes():
-    return _m10_score([("E", 4, None), ("E", 4, None), ("F", 4, None), ("F", 4, None),
+    return _m10_score("m10_partitura_vozes", [("E", 4, None), ("E", 4, None), ("F", 4, None), ("F", 4, None),
                        ("G", 4, None), ("A", 4, None), ("B", 4, None), ("D", 5, None)],
                       "Partitura: vozes internas conduzindo por graus proximos")
 
 
 def d_m10_partitura_verticalizacao():
-    return _m10_score([("A", 4, None), ("G", 4, None), ("F", 4, None), ("E", 4, None)],
+    return _m10_score("m10_partitura_verticalizacao", [("A", 4, None), ("G", 4, None), ("F", 4, None), ("E", 4, None)],
                       "Partitura: melodia A-G-F-E verticalizada (Am7-G7-F7M-Em7)")
 
 
 def d_m10_partitura_modal():
-    return _m10_score([("D", 4, None), ("F", 4, None), ("A", 4, None), ("B", 4, None),
+    return _m10_score("m10_partitura_modal", [("D", 4, None), ("F", 4, None), ("A", 4, None), ("B", 4, None),
                        ("C", 5, None), ("A", 4, None), ("F", 4, None), ("D", 4, None)],
                       "Partitura: frase dorica sobre Dm7 (destaca a sexta maior, B)")
 

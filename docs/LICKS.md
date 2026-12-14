@@ -341,3 +341,187 @@ Etapas:
 estrutura do formato), não com um arquivo exportado pelo Guitar Pro real — o primeiro `.gpx` do
 cliente precisa de uma conferência; e o `pyguitarpro` não escreve acordes, então a fixture de `.gp5`
 não exercita esse campo (o caminho `.gpx` exercita).
+
+## 7. Mapa dos licks do sistema
+
+Gerado por `tools/licks_inventory.py` a partir de `Source/Course/ModuleCatalog.cpp` (fonte única do conteúdo). Rode `python3 tools/licks_inventory.py --md` para atualizar.
+
+### 7.1 Resumo
+
+- Licks no catálogo: **28** (módulos 11, 12 e 13).
+- Origem: **28 criados pelo sistema**, **0 de guitarrista de referência**, **0 de apostila**.
+- Tab × notas: **28 ok**, **0 com divergência**.
+- Notas fora da escala declarada pelo exercício: **0 lick(s)**.
+
+### 7.2 Como ler a classificação
+
+- **Apostila** — a frase vem de uma apostila curada (`source = pdf-…`). Hoje o campo `source` aponta a apostila que sustenta o tópico; a frase em si é original do curso, então nenhum lick está nesta categoria.
+- **Guitarrista de referência** — a frase é o que o guitarrista toca numa música verificada (`referenceSong`). É o caso dos `LK-REAL-01/02` (§4), ainda fora do catálogo.
+- **Criado pelo sistema** — frase original do curso; `guitarist`/`referenceSong` são **escuta representativa** (mesmo vocabulário, não a mesma frase).
+
+### 7.3 Tabela dos licks
+
+| Lick | Mód. | Tópico | Origem | Onde foi extraído | Situação de uso | Verificação |
+|---|---|---|---|---|---|---|
+| `LK-11.A` Grupos de três subindo na região | 11 | A — Desenhos de escalas por regiões | sistema | frase original do curso; escuta representativa: John Petrucci — Dream Theater — "Under a Glass Moon" (Images and Words, 1992); apostila de apoio: `pdf-fraseado-melodico` | EX-11.A.1 (tópico A, base H1, cadência C02) | ok |
+| `LK-11.B` Escala ascendente e descendente | 11 | B — Escalas ascendentes e descendentes | sistema | frase original do curso; escuta representativa: Guthrie Govan — "Waves" (Erotic Cakes, 2006); apostila de apoio: `pdf-fraseado-melodico` | EX-11.B.1 (tópico B, base H1, cadência C02) | ok |
+| `LK-11.C` Pentatônica menor 7 (a sétima menor) | 11 | C — Pentatônica menor 7 | sistema | frase original do curso; escuta representativa: Richie Kotzen — "Mother Head's Family Reunion" (1994); apostila de apoio: `pdf-desvendando-os-segredos-da-guitarra-fusion` | EX-11.C.1 (tópico C, base H1, cadência C02) | ok |
+| `LK-11.D` Pentatônica menor 6 (a sexta como cor) | 11 | D — Pentatônica menor 6 | sistema | frase original do curso; escuta representativa: Greg Howe — "Jump Start" (Introspection, 1993); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-11.D.1 (tópico D, base H1, cadência C02) | ok |
+| `LK-11.E` Pentatônica ligando duas posições | 11 | E — Cinco desenhos da pentatônica | sistema | frase original do curso; escuta representativa: Edu Ardanuy — (Dr. Sin) — "Dr. Sin" (Dr. Sin, 1993); apostila de apoio: `pdf-mozart-mello-livroestudosdeguitarra4em1` | EX-11.E.1 (tópico E, base H1, cadência C02) | ok |
+| `LK-11.F` Trilha aberta na 3ª corda | 11 | F — Trilhas abertas e fechadas | sistema | frase original do curso; escuta representativa: Joe Satriani — "Flying in a Blue Dream" (1989); apostila de apoio: `pdf-fraseado-melodico` | EX-11.F.1 (tópico F, base H2, cadência C02) | ok |
+| `LK-11.G` Escala dentro da forma (Sistema 5) | 11 | G — Sistema 5 (CAGED) | sistema | frase original do curso; escuta representativa: Kiko Loureiro — "No Gravity" (No Gravity, 2005); apostila de apoio: `pdf-caged-e-derivaoes-de-acordes-marcelo-mello-apostila-de-violao-e-guitarra-vol1` | EX-11.G.1 (tópico G, base H2, cadência C01) | ok |
+| `LK-11.H` Menor harmônica (segunda aumentada) | 11 | H — Escala menor harmônica | sistema | frase original do curso; escuta representativa: Yngwie Malmsteen — "Far Beyond the Sun" (Rising Force, 1984); apostila de apoio: `pdf-fraseado-melodico` | EX-11.H.1 (tópico H, base H1, cadência C17) | ok |
+| `LK-11.I` Menor melódica (6ª e 7ª elevadas) | 11 | I — Escala menor melódica | sistema | frase original do curso; escuta representativa: Steve Vai — "For the Love of God" (Passion and Warfare, 1990); apostila de apoio: `pdf-fraseado-melodico` | EX-11.I.1 (tópico I, base H1, cadência C06) | ok |
+| `LK-11.J` Frase de repouso e tensão sobre o vamp | 11 | J — Relação entre escalas e acordes | sistema | frase original do curso; escuta representativa: Santana — "Black Magic Woman / Gypsy Queen" (Abraxas, 1970); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-11.J.1 (tópico J, base H2, cadência C01) | ok |
+| `LK-12.A` Arpejo menor subindo até a tônica | 12 | A — Arpejos maiores e menores | sistema | frase original do curso; escuta representativa: Yngwie Malmsteen — "Black Star" (Rising Force, 1984); apostila de apoio: `pdf-fraseado-melodico` | EX-12.A.1 (tópico A, base H1, cadência C02) | ok |
+| `LK-12.B` Arpejo de C7M com a sétima maior | 12 | B — Arpejos de tétrades | sistema | frase original do curso; escuta representativa: Pat Metheny — "Bright Size Life" (Bright Size Life, 1976); apostila de apoio: `pdf-fraseado-melodico` | EX-12.B.1 (tópico B, base H2, cadência C01) | ok |
+| `LK-12.C` Arpejo em grupos de três | 12 | C — Maneiras de arpejar e desmontagem | sistema | frase original do curso; escuta representativa: Al Di Meola — "Mediterranean Sundance" (Elegant Gypsy, 1977); apostila de apoio: `pdf-mozart-mello-livroestudosdeguitarra4em1` | EX-12.C.1 (tópico C, base H1, cadência C02) | ok |
+| `LK-12.D` Motivo pentatônico sobre o vamp | 12 | D — Frases sobre pentatônicas | sistema | frase original do curso; escuta representativa: B.B. King — "The Thrill Is Gone" (Completely Well, 1969); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-12.D.1 (tópico D, base H1, cadência C02) | ok |
+| `LK-12.E` Arpejo com condução por graus | 12 | E — Frases sobre arpejos | sistema | frase original do curso; escuta representativa: Joe Pass — "Virtuoso" (Virtuoso, 1973); apostila de apoio: `pdf-mozart-mello-livroestudosdeguitarra4em1` | EX-12.E.1 (tópico E, base H1, cadência C02) | ok |
+| `LK-12.F` Tensão (Fá) e resolução (Mi) | 12 | F — Frases de tensão e resolução | sistema | frase original do curso; escuta representativa: Wes Montgomery — "Round Midnight" (Movin' Wes, 1964); apostila de apoio: `pdf-fraseado-melodico` | EX-12.F.1 (tópico F, base H8, cadência C22) | ok |
+| `LK-12.G` Frase-modelo das dez frases | 12 | G — O exercício das dez frases | sistema | frase original do curso; escuta representativa: Larry Carlton — "Room 335" (Larry Carlton, 1978); apostila de apoio: `pdf-fraseado-melodico` | EX-12.G.1 (tópico G, base H1, cadência C02) | ok |
+| `LK-12.H` Blues com terça maior e blue note | 12 | H — Frases blues e cromatismos no blues | sistema | frase original do curso; escuta representativa: Freddie King — "Hide Away" (Let's Hide Away and Dance Away, 1961); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-12.H.1 (tópico H, base H12, cadência C09) | ok |
+| `LK-12.I` Descida do agudo ao grave | 12 | I — Agudo para grave e vice-versa; tocar e cantar | sistema | frase original do curso; escuta representativa: George Benson — "Breezin'" (Breezin', 1976); apostila de apoio: `pdf-fraseado-melodico` | EX-12.I.1 (tópico I, base H1, cadência C02) | ok |
+| `LK-12.J` Blues menor com blue note | 12 | J — Vocabulário por estilos | sistema | frase original do curso; escuta representativa: Robben Ford — "Talk to Your Daughter" (Talk to Your Daughter, 1988); apostila de apoio: `pdf-desvendando-os-segredos-da-guitarra-fusion` | EX-12.J.1 (tópico J, base H13, cadência C10) | ok |
+| `LK-13.A` Intenção menor: a sexta menor como cor | 13 | A — Intenção menor e intenção híbrida | sistema | frase original do curso; escuta representativa: David Gilmour — "Shine On You Crazy Diamond" (Wish You Were Here, 1975); apostila de apoio: `pdf-fraseado-melodico` | EX-13.A.1 (tópico A, base H1, cadência C02) | ok |
+| `LK-13.B` Intenção blues: a blue note de passagem | 13 | B — Intenção blues | sistema | frase original do curso; escuta representativa: B.B. King — "The Thrill Is Gone" (Completely Well, 1969); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-13.B.1 (tópico B, base H12, cadência C09) | ok |
+| `LK-13.C` Mistura de terças sobre o dominante | 13 | C — Mistura de escalas maiores e menores | sistema | frase original do curso; escuta representativa: Robben Ford — "Talk to Your Daughter" (Talk to Your Daughter, 1988); apostila de apoio: `pdf-mozart-mello-livroestudosdeguitarra4em1` | EX-13.C.1 (tópico C, base H3, cadência C01) | ok |
+| `LK-13.D` Menor harmônica subindo até a tônica | 13 | D — Escalas harmônicas e melódicas | sistema | frase original do curso; escuta representativa: Yngwie Malmsteen — "Far Beyond the Sun" (Rising Force, 1984); apostila de apoio: `pdf-fraseado-melodico` | EX-13.D.1 (tópico D, base H9, cadência C23) | ok |
+| `LK-13.E` Frígio espanhol com a cadência frígia | 13 | E — Sonoridades espanholas | sistema | frase original do curso; escuta representativa: Paco de Lucía — "Entre dos aguas" (Fuente y caudal, 1973); apostila de apoio: `pdf-mozart-mello-livroestudosdeguitarra4em1` | EX-13.E.1 (tópico E, base H19, cadência C17) | ok |
+| `LK-13.F` Aproximações cromáticas resolvendo no acorde | 13 | F — Aproximações cromáticas e cromatismo | sistema | frase original do curso; escuta representativa: Pat Martino — "Sunny" (Live!, 1972); apostila de apoio: `pdf-desvendando-os-segredos-da-guitarra-fusion` | EX-13.F.1 (tópico F, base H1, cadência C02) | ok |
+| `LK-13.G` Escala diminuta sobre o dominante | 13 | G — Tensão diminuta e escalas simétricas | sistema | frase original do curso; escuta representativa: Scott Henderson — "Dog Party" (Dog Party, 1994); apostila de apoio: `pdf-desvendando-os-segredos-da-guitarra-fusion` | EX-13.G.1 (tópico G, base H3, cadência C02) | ok |
+| `LK-13.H` O mesmo motivo com as duas terças | 13 | H — Relação entre intenção, acorde e melodia | sistema | frase original do curso; escuta representativa: Larry Carlton — "Room 335" (Larry Carlton, 1978); apostila de apoio: `pdf-mozart-mello-improvisacion-pop` | EX-13.H.1 (tópico H, base H1, cadência C02) | ok |
+
+### 7.4 Dificuldade e enquadramento no módulo
+
+Critérios usados para dizer se o lick cabe no módulo em que está:
+
+1. **Conceito** — as notas têm de caber na escala que o próprio exercício do tópico declara (`declaredScale`). É o teste que pega conceito adiantado (nota de um tópico posterior) e conceito atrasado (frase que não usa o que o tópico ensina).
+2. **Demanda motora** — índice que soma saltos (×3), viagem da mão em casas (×2), número de notas (×1) e trocas de corda (×3): até 40 é **baixa**, 40–60 **média**, acima de 60 **alta**. Movimento difícil num módulo inicial trava a evolução do aluno.
+3. **BPM** — a velocidade é a do módulo (100/104/108); a frase é de semicolcheias, então a exigência é a mesma para todos e quem separa é o desenho.
+
+Resultado: **28 licks enquadrados** (conceito e escala coerentes), **0 a revisar**. Dificuldade: **12 baixa**, **16 média**.
+Nenhum lick é de dificuldade alta, e nenhum usa nota fora da escala do tópico — o enquadramento nos módulos 11–13 (nível 5) está coerente.
+
+| Lick | Notas | Extensão | Casas | Salto máx. | Cordas | Figuras | Duração | BPM | Escala declarada | Fora da escala |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `LK-11.A` | 18 | A4–A5 | 5–17 | 2 st | e | semicolcheia×18 | 4.5 tempos (2.7 s) | 100 | A, B, C, D, E, F, G | — |
+| `LK-11.B` | 15 | A4–A5 | 5–17 | 2 st | e | semicolcheia×15 | 3.75 tempos (2.25 s) | 100 | A, B, C, D, E, F, G | — |
+| `LK-11.C` | 11 | A4–A5 | 5–17 | 3 st | e | semicolcheia×11 | 2.75 tempos (1.65 s) | 100 | A, C, D, E, G | — |
+| `LK-11.D` | 9 | A4–F#5 | 5–14 | 3 st | e | semicolcheia×9 | 2.25 tempos (1.35 s) | 100 | A, C, D, E, F# | — |
+| `LK-11.E` | 11 | A4–A5 | 5–17 | 3 st | e | semicolcheia×11 | 2.75 tempos (1.65 s) | 100 | A, C, D, E, G | — |
+| `LK-11.F` | 9 | G3–A4 | 0–14 | 2 st | G | semicolcheia×9 | 2.25 tempos (1.35 s) | 100 | — | — |
+| `LK-11.G` | 11 | A4–A5 | 5–17 | 4 st | e | semicolcheia×11 | 2.75 tempos (1.65 s) | 100 | — | — |
+| `LK-11.H` | 15 | A4–A5 | 5–17 | 3 st | e | semicolcheia×15 | 3.75 tempos (2.25 s) | 100 | A, B, C, D, E, F, G# | — |
+| `LK-11.I` | 15 | A4–A5 | 5–17 | 2 st | e | semicolcheia×15 | 3.75 tempos (2.25 s) | 100 | A, B, C, D, E, F#, G# | — |
+| `LK-11.J` | 11 | A4–F5 | 5–13 | 7 st | e | semicolcheia×11 | 2.75 tempos (1.65 s) | 100 | — | — |
+| `LK-12.A` | 7 | A4–A5 | 5–17 | 5 st | e | semicolcheia×7 | 1.75 tempos (1.01 s) | 104 | — | — |
+| `LK-12.B` | 7 | C5–B5 | 8–19 | 4 st | e | semicolcheia×7 | 1.75 tempos (1.01 s) | 104 | — | — |
+| `LK-12.C` | 9 | A4–C6 | 5–20 | 5 st | e | semicolcheia×9 | 2.25 tempos (1.298 s) | 104 | — | — |
+| `LK-12.D` | 11 | A4–A5 | 5–17 | 3 st | e | semicolcheia×11 | 2.75 tempos (1.587 s) | 104 | — | — |
+| `LK-12.E` | 7 | A4–E5 | 5–12 | 4 st | e | semicolcheia×7 | 1.75 tempos (1.01 s) | 104 | — | — |
+| `LK-12.F` | 7 | A4–F5 | 5–13 | 5 st | e | semicolcheia×7 | 1.75 tempos (1.01 s) | 104 | — | — |
+| `LK-12.G` | 8 | G4–E5 | 3–12 | 3 st | e | semicolcheia×8 | 2.0 tempos (1.154 s) | 104 | — | — |
+| `LK-12.H` | 8 | A4–E5 | 5–12 | 3 st | e | semicolcheia×8 | 2.0 tempos (1.154 s) | 104 | A, C, C#, D, D#, E, G | — |
+| `LK-12.I` | 8 | A4–A5 | 5–17 | 2 st | e | semicolcheia×8 | 2.0 tempos (1.154 s) | 104 | A, B, C, D, E, F, G | — |
+| `LK-12.J` | 7 | A4–D#5 | 5–11 | 3 st | e | semicolcheia×7 | 1.75 tempos (1.01 s) | 104 | A, C, D, D#, E, G | — |
+| `LK-13.A` | 9 | A4–F5 | 5–13 | 3 st | e | semicolcheia×9 | 2.25 tempos (1.25 s) | 108 | A, B, C, D, E, F, G | — |
+| `LK-13.B` | 9 | A4–E5 | 5–12 | 3 st | e | semicolcheia×9 | 2.25 tempos (1.25 s) | 108 | A, C, D, D#, E, G | — |
+| `LK-13.C` | 6 | E4–D5 | 5–15 | 7 st | B | semicolcheia×6 | 1.5 tempos (0.833 s) | 108 | E, F#, G#, A, B, C#, D, G | — |
+| `LK-13.D` | 8 | A4–A5 | 5–17 | 3 st | e | semicolcheia×8 | 2.0 tempos (1.111 s) | 108 | — | — |
+| `LK-13.E` | 10 | D4–A#4 | 3–11 | 2 st | B | semicolcheia×10 | 2.5 tempos (1.389 s) | 108 | — | — |
+| `LK-13.F` | 11 | G#4–F5 | 4–13 | 4 st | e | semicolcheia×11 | 2.75 tempos (1.528 s) | 108 | A, B, C, D, E, F, G, G# | — |
+| `LK-13.G` | 8 | E4–D5 | 5–15 | 2 st | B | semicolcheia×8 | 2.0 tempos (1.111 s) | 108 | E, F, G, G#, A#, B, C#, D | — |
+| `LK-13.H` | 10 | A4–E5 | 5–12 | 4 st | e | semicolcheia×10 | 2.5 tempos (1.389 s) | 108 | A, B, C, C#, D, E, F, G | — |
+
+### 7.5 Exemplos com partitura e áudio dos módulos 1–13
+
+Todo exemplo musical dos tópicos é um par **partitura + áudio** (`part`) ou só áudio (`aud`). O que a verificação encontrou:
+
+- `part` (partitura + áudio): **113**; `aud` (só áudio): **471**.
+- Partitura × áudio: **113 ok**, **0 divergentes**, **0 sem desenho registrado**.
+- **Figura rítmica: não codificada em nenhum deles.** `part()` e `aud()` levam só nomes de nota; o desenho da pauta espaça as notas igualmente e o app toca cada nota por um valor fixo (`TonePlayer::noteSeconds = 0,55 s`). Sem figura, o tempo de cada nota **não pode ser verificado** — pela regra do cliente, esses exemplos servem para demonstrar altura/intervalo, mas ainda não como lick com ritmo.
+
+| Módulo | Partituras | Áudios | Ritmo codificado |
+|---|---|---|---|
+| 2 | 10 | 69 | não |
+| 3 | 11 | 16 | não |
+| 4 | 9 | 29 | não |
+| 5 | 11 | 40 | não |
+| 6 | 7 | 59 | não |
+| 7 | 10 | 53 | não |
+| 8 | 10 | 47 | não |
+| 9 | 4 | 61 | não |
+| 10 | 13 | 69 | não |
+| 11 | 10 | 10 | não |
+| 12 | 10 | 10 | não |
+| 13 | 8 | 8 | não |
+
+### 7.6 Áudio de referência
+
+Cada lick tem um WAV renderizado com a figura derivada do espaçamento da tab e o BPM do módulo (arquivos em `build/licks-audio/`, fora do git; manifesto em `docs/licks/lick-audio.json`):
+
+| Lick | Arquivo | BPM | Sem. (s) | Eventos |
+|---|---|---|---|---|
+| `LK-11.A` | `LK-11-A.wav` | 100 | 0.15 | 18 |
+| `LK-11.B` | `LK-11-B.wav` | 100 | 0.15 | 15 |
+| `LK-11.C` | `LK-11-C.wav` | 100 | 0.15 | 11 |
+| `LK-11.D` | `LK-11-D.wav` | 100 | 0.15 | 9 |
+| `LK-11.E` | `LK-11-E.wav` | 100 | 0.15 | 11 |
+| `LK-11.F` | `LK-11-F.wav` | 100 | 0.15 | 9 |
+| `LK-11.G` | `LK-11-G.wav` | 100 | 0.15 | 11 |
+| `LK-11.H` | `LK-11-H.wav` | 100 | 0.15 | 15 |
+| `LK-11.I` | `LK-11-I.wav` | 100 | 0.15 | 15 |
+| `LK-11.J` | `LK-11-J.wav` | 100 | 0.15 | 11 |
+| `LK-12.A` | `LK-12-A.wav` | 104 | 0.1442 | 7 |
+| `LK-12.B` | `LK-12-B.wav` | 104 | 0.1442 | 7 |
+| `LK-12.C` | `LK-12-C.wav` | 104 | 0.1442 | 9 |
+| `LK-12.D` | `LK-12-D.wav` | 104 | 0.1442 | 11 |
+| `LK-12.E` | `LK-12-E.wav` | 104 | 0.1442 | 7 |
+| `LK-12.F` | `LK-12-F.wav` | 104 | 0.1442 | 7 |
+| `LK-12.G` | `LK-12-G.wav` | 104 | 0.1442 | 8 |
+| `LK-12.H` | `LK-12-H.wav` | 104 | 0.1442 | 8 |
+| `LK-12.I` | `LK-12-I.wav` | 104 | 0.1442 | 8 |
+| `LK-12.J` | `LK-12-J.wav` | 104 | 0.1442 | 7 |
+| `LK-13.A` | `LK-13-A.wav` | 108 | 0.1389 | 9 |
+| `LK-13.B` | `LK-13-B.wav` | 108 | 0.1389 | 9 |
+| `LK-13.C` | `LK-13-C.wav` | 108 | 0.1389 | 6 |
+| `LK-13.D` | `LK-13-D.wav` | 108 | 0.1389 | 8 |
+| `LK-13.E` | `LK-13-E.wav` | 108 | 0.1389 | 10 |
+| `LK-13.F` | `LK-13-F.wav` | 108 | 0.1389 | 11 |
+| `LK-13.G` | `LK-13-G.wav` | 108 | 0.1389 | 8 |
+| `LK-13.H` | `LK-13-H.wav` | 108 | 0.1389 | 10 |
+
+### 7.7 Licks reais fora do catálogo (origem: gravação)
+
+| Lick | Guitarrista / música | Trecho medido | Estado |
+|---|---|---|---|
+| `LK-REAL-01` | Guthrie Govan — *Wonderful Slippery Thing* | 4,164 s – 7,000 s (primeira nota da tab em 4,355 s) | medido e conferido (§4/§5); fora do catálogo: o modelo `Lick` ainda não tem `tabLines` nem trecho |
+| `LK-REAL-02` | Guthrie Govan — *Wonderful Slippery Thing* | 25,300 s – 31,400 s (primeira nota da tab em 25,503 s) | medido e conferido (§4/§5); mesma pendência |
+
+Estes são os únicos licks com **origem em guitarrista de referência** (a frase é o que o guitarrista toca). Para entrarem no catálogo falta: `tabLines` (6 linhas) e o trecho (`referenceExcerptStart/End`, já medido) no modelo `Lick`, e o `tools/extract_lick.py` produz exatamente esse JSON.
+
+### 7.8 Conclusões e pendências
+
+**O que fecha:**
+
+- Os 28 licks do catálogo têm tab coerente com as notas que o app toca (`tab ↔ notes`) e nenhuma nota fora da escala que o próprio exercício declara.
+- A figura rítmica de todos eles é **semicolcheia**: a tab é monoespaçada com um traço entre números, o que dá 16 avos contínuos. O áudio de referência (§7.6) foi renderizado nessa figura, no BPM do módulo (100/104/108).
+- Cada lick tem tópico, exercício que o obriga (`EX-<módulo>.<tópico>.1`), base harmônica e cadência declaradas — a situação de uso está fechada (§7.3).
+
+**O que não fecha:**
+
+1. **Classificação de origem**: os 28 licks são **criados pelo sistema**. O campo `source` aponta a apostila que sustenta o tópico e `referenceSong` é escuta representativa; nenhum deles é uma frase extraída da apostila ou da música. Se o produto precisa das três categorias, faltam (a) licks extraídos das apostilas (OCR + revisão do músico) e (b) a promoção dos `LK-REAL-01/02`.
+2. **Tempo na execução do app**: `TonePlayer` toca cada nota por um valor fixo (`noteSeconds = 0,55 s`), então o lick não soa no BPM do módulo nem na figura da tab — um lick de 18 semicolcheias leva ~10 s em vez de 2,7 s a 100 BPM. O áudio de referência corrige isso no material (§7.6), mas o app precisa de `Lick::figures` e de tocar no BPM do módulo.
+3. **Desenho**: os licks não têm partitura desenhada (só a tab em texto). Se o produto quer partitura por lick, é acrescentar o diagrama em `tools/make_diagrams.py` a partir das notas + figuras — o mesmo caminho dos exemplos dos módulos 1–10.
+4. **Escuta de referência**: `referenceExcerptPending` está `true` em todos — falta o trecho exato (tempo) de cada música. O pipeline `tools/extract_lick.py` mede isso quando houver áudio + Guitar Pro do trecho.
+
+### 7.9 O que esta revisão corrigiu
+
+A varredura encontrou três defeitos de desenho/áudio, todos corrigidos:
+
+1. **49 partituras fora do manifesto.** `tools/make_diagrams.py` desenhava várias partituras com um nome curto (`_score_image("celula"…)`, `_score_image_m5(…)`, `_m10_score(…)`) enquanto o conteúdo pedia o nome completo (`m3_partitura_celula`, `m5_partitura_cadencia`, `m10_partitura_modal`). O resultado: a imagem exibida não era a que o script gerava, e `ScoreNotes.h` não registrava as notas — o teste de partitura × áudio não cobria esses exemplos. Corrigido: os helpers passam a receber o nome e os 49 stems foram renomeados para o nome usado pelo conteúdo; `ScoreNotes.h` passou de 73 para **87 partituras registradas**, cobrindo os 113 `part()` do curso.
+2. **Seis partituras do Módulo 8 uma oitava acima do áudio** (`m8_partitura_v7`, `v7_do_v`, `alterado`, `subv7`, `ii_v_i`, `ii_v_i_menor`): o desenho mostrava G4–B4–D5–F5 enquanto o áudio tocava G3–B3–D4–F4. Corrigido no desenho, para o aluno ouvir o que vê.
+3. **Áudio do `m8_partitura_ii_v_i_menor` no tópico H uma oitava abaixo** da imagem e do mesmo exemplo no tópico E (`C3–Eb3–G3` em vez de `C4–Eb4–G4`). Corrigido no conteúdo.
+
+Depois das correções: **113/113 partituras com desenho = áudio**, **28/28 licks com tab = notas e notas dentro da escala declarada**, build Linux sem avisos e **12150/12150 checagens da suíte verdes**.

@@ -1,0 +1,1876 @@
+[
+ {
+  "id": "LK-11.A",
+  "file": "LK-11-A.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 1.65,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.8,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 1.95,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 2.1,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 2.25,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 2.4,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 2.55,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.B",
+  "file": "LK-11-B.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.65,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.8,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 1.95,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 2.1,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.C",
+  "file": "LK-11-C.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.D",
+  "file": "LK-11-D.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.E",
+  "file": "LK-11-E.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.F",
+  "file": "LK-11-F.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "G3",
+    "midi": 55,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A3",
+    "midi": 57,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B3",
+    "midi": 59,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C4",
+    "midi": 60,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G4",
+    "midi": 67,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.G",
+  "file": "LK-11-G.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.H",
+  "file": "LK-11-H.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.65,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.8,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 1.95,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 2.1,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.I",
+  "file": "LK-11-I.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.65,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.8,
+    "duration_s": 0.15
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 1.95,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 2.1,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-11.J",
+  "file": "LK-11-J.wav",
+  "bpm": 100,
+  "sixteenth_s": 0.15,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.15,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.3,
+    "duration_s": 0.15
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.45,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.6,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.75,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.9,
+    "duration_s": 0.15
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.05,
+    "duration_s": 0.15
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.2,
+    "duration_s": 0.15
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.35,
+    "duration_s": 0.15
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.5,
+    "duration_s": 0.15
+   }
+  ]
+ },
+ {
+  "id": "LK-12.A",
+  "file": "LK-12-A.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.B",
+  "file": "LK-12-B.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "B5",
+    "midi": 83,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.C",
+  "file": "LK-12-C.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 1.009,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C6",
+    "midi": 84,
+    "onset_s": 1.154,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.D",
+  "file": "LK-12-D.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.009,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 1.154,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.298,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.442,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.E",
+  "file": "LK-12-E.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.F",
+  "file": "LK-12-F.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.G",
+  "file": "LK-12-G.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "G4",
+    "midi": 67,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.009,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.H",
+  "file": "LK-12-H.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C#5",
+    "midi": 73,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D#5",
+    "midi": 75,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C#5",
+    "midi": 73,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.009,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.I",
+  "file": "LK-12-I.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.009,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-12.J",
+  "file": "LK-12-J.wav",
+  "bpm": 104,
+  "sixteenth_s": 0.1442,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.144,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.288,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D#5",
+    "midi": 75,
+    "onset_s": 0.433,
+    "duration_s": 0.144
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.577,
+    "duration_s": 0.144
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.721,
+    "duration_s": 0.144
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.865,
+    "duration_s": 0.144
+   }
+  ]
+ },
+ {
+  "id": "LK-13.A",
+  "file": "LK-13-A.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.111,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.B",
+  "file": "LK-13-B.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D#5",
+    "midi": 75,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D#5",
+    "midi": 75,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.111,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.C",
+  "file": "LK-13-C.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G4",
+    "midi": 67,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.D",
+  "file": "LK-13-D.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A5",
+    "midi": 81,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.E",
+  "file": "LK-13-E.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A#4",
+    "midi": 70,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G4",
+    "midi": 67,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "onset_s": 1.111,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 1.25,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.F",
+  "file": "LK-13-F.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F5",
+    "midi": 77,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 1.111,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 1.25,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.389,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.G",
+  "file": "LK-13-G.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "E4",
+    "midi": 64,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G4",
+    "midi": 67,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A#4",
+    "midi": 70,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C#5",
+    "midi": 73,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   }
+  ]
+ },
+ {
+  "id": "LK-13.H",
+  "file": "LK-13-H.wav",
+  "bpm": 108,
+  "sixteenth_s": 0.1389,
+  "events": [
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.0,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.139,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.278,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "onset_s": 0.417,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.556,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 0.695,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C#5",
+    "midi": 73,
+    "onset_s": 0.833,
+    "duration_s": 0.139
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "onset_s": 0.972,
+    "duration_s": 0.139
+   },
+   {
+    "note": "C#5",
+    "midi": 73,
+    "onset_s": 1.111,
+    "duration_s": 0.139
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "onset_s": 1.25,
+    "duration_s": 0.139
+   }
+  ]
+ }
+]

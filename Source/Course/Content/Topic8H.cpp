@@ -79,7 +79,7 @@ std::vector<ContentItem> topic8H()
         b ("II-V-I menor: Dm7b5 → G7 → Cm7."),
         b ("O ii vem da escala natural; o V, da harmônica."),
         b ("A mistura das escalas é a assinatura do campo menor."),
-        aud ({ "D3", "F3", "G#3", "C4", "G3", "B3", "D4", "F4", "C3", "Eb3", "G3" },
+        aud ({ "D3", "F3", "G#3", "C4", "G3", "B3", "D4", "F4", "C4", "Eb4", "G4" },
              "II-V-I menor completo: Dm7b5 → G7 → Cm7. Ouça as três escalas convivendo."),
 
         h ("Como usar o mapa menor"),
@@ -107,7 +107,7 @@ std::vector<ContentItem> topic8H()
         b ("Toque a versão natural (Gm7) e compare."),
         b ("Varie a cor da tônica: Cm7, Cm6, Cm7M."),
         part ("m8_partitura_ii_v_i_menor",
-              { "D3", "F3", "G#3", "C4", "G3", "B3", "D4", "F4", "C3", "Eb3", "G3" },
+              { "D3", "F3", "G#3", "C4", "G3", "B3", "D4", "F4", "C4", "Eb4", "G4" },
               "Partitura do II-V-I menor dilatado (Dm7b5 – G7 – Cm7). Ouça o que está escrito."),
 
         h ("A dilatação do menor em outras tonalidades"),
