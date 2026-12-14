@@ -163,3 +163,29 @@ O que **não** fecha e precisa do músico/cliente:
 3. **Harmonia do 3º compasso de LK-REAL-01** (`E3 D3 E3`): não há acorde declarado — pode ser o início do próximo acorde da progressão ou um *pickup*.
 4. **A#3 vs Bb3**: mantive A#3 (3ª de F#alt e 7ª maior de Bm); se o contexto do trecho for bemol, a grafia vira Bb3.
 5. **Promoção ao catálogo**: nenhum dos dois licks foi promovido. Para isso é preciso (a) o músico revisar (status → *revisado*) e (b) **evoluir o modelo** — `Lick::tab` é uma única linha e `Lick` não tem campo de minutagem (`docs/LICKS.md` §1). O trabalho é `tabLines` (uma linha por corda) + `referenceExcerptStart/End`, o que também permite marcar `referenceExcerptPending = false` para os licks que já têm trecho mapeado.
+
+### Ferramenta de alinhamento (áudio × tab)
+
+`tools/analyze_reference.py` mede a gravação e alinha a tab a ela: BPM por
+autocorrelação do envelope de onsets, fórmula de compasso pela acentuação,
+onset/duração por nota, figura rítmica (semicolcheia, tercina, colcheia…) e o
+tempo do compasso de cada ataque. A altura de cada nota é conferida com YIN
+contra o MIDI esperado da tab.
+
+```bash
+# valida a ferramenta com um clique sintético de 120 BPM em 4/4
+python3 tools/analyze_reference.py --self-test
+
+# analisa a gravação e alinha as duas frases registradas acima
+python3 tools/analyze_reference.py docs/inbox/wst.mp3 \
+    --phrase 0:04-0:06 --phrase 0:25-0:31
+```
+
+O áudio de referência **não entra no repositório** (`docs/inbox/*.mp3` está no
+`.gitignore`): é material de estudo local, na mesma posição de direitos já
+registrada em `docs/MUSIC.md` §1.1.
+
+**Pendência (2026-11-17):** o download automático da versão de estúdio foi
+bloqueado pelo YouTube para o IP do container (`Sign in to confirm you're not a
+bot` / HTTP 403 no fluxo de mídia). O cliente colocará o arquivo manualmente em
+`docs/inbox/wst.mp3`.

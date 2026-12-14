@@ -11,3 +11,12 @@ External/asio/
 .env
 .env.*
 *.pgpass
+
+# Áudio de referência (uso local de estudo; nunca vai para o repositório)
+docs/inbox/*.mp3
+docs/inbox/*.wav
+docs/inbox/*.m4a
+docs/inbox/*.flac
+docs/inbox/*.ogg
+docs/inbox/*.opus
+docs/inbox/*.webm
