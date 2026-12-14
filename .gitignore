@@ -20,3 +20,7 @@ docs/inbox/*.flac
 docs/inbox/*.ogg
 docs/inbox/*.opus
 docs/inbox/*.webm
+
+# Referência de áudio comercial: uso local de estudo, nunca no repositório
+mp3/
+*.mp3

@@ -201,6 +201,25 @@ bot` / HTTP 403 no fluxo de mídia). O cliente colocará o arquivo manualmente e
   **F#4 D4 E4** no disco; na frase 2 os cromatismos `A3`/`A#3` existem, mas são tão curtos que o
   rastreador só os pega em parte (daí a aderência de 69% e 78%). Antes de promover, o músico
   precisa decidir se o catálogo ensina a **tab do cliente** ou o **que a gravação toca**.
+### Verificação espectral das notas divergentes
+
+Cada nota disputada foi conferida por picos espectrais na janela do ataque (FFT 8192, 130–1000 Hz), o que
+independe do rastreador de altura:
+
+| Nota | Onde | Tab | Gravação | Veredito |
+|---|---|---|---|---|
+| frase 1, #5 | 5,02 s | D4 | **F#4** (369 Hz, + F#5) | gravação ≠ tab |
+| frase 1, #6 | 5,30 s | A3 | **E4** (328 Hz; sem pico em 220 Hz) | gravação ≠ tab |
+| frase 1, #7 | 5,31 s | B3 | **E4** (mesma nota sustentada; sem pico em 247 Hz) | gravação ≠ tab |
+| frase 2, #41 | 29,85 s | A4 | **A4** (436 Hz, + A5 e A3) | tab confirmada |
+| frase 2, #42 | 29,92 s | G#4 | **G#4** (415 Hz) | tab confirmada |
+| frase 2, #45 | 30,40 s | F4 | **D4** (293 Hz; baixo em C3; sem pico em 349 Hz) | gravação ≠ tab |
+| frase 2, #46 | 30,66 s | E4 | **E4** (331 Hz) | tab confirmada |
+
+Ou seja: a descida do `F#alt` é `A4 – G#4 – G4 – F#4 – E4 – D4`, e o trecho `D4 A3 B3` da frase 1 é, no
+disco, `F#4 D4 E4`. Antes de promover ao catálogo, o músico decide: **ensinar a tab do cliente** (e
+marcar a divergência) ou **corrigir a tab pelo disco**.
+
 - **As barras da tab não são compassos reais:** a frase 1 começa no tempo 3 do compasso 2 e termina
   no tempo 3 do compasso 3 (2 compassos, não 3); a frase 2 ocupa ~2,4 compassos (não 4).
 
