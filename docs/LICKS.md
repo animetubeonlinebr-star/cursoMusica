@@ -78,3 +78,88 @@ Notas na ordem tocada (nome + oitava): <ex.: B3 D4 F#4 A4>
 ## 4. Registros
 
 <!-- Licks reais recebidos do cliente entram aqui, na ordem em que chegarem. -->
+
+### LK-REAL-01 — Frase de abertura sobre `Bm7 | D9` (Guthrie Govan)
+
+> Id provisório: o definitivo (`LK-<módulo>.<tópico>`) é atribuído quando o
+> músico decidir qual lick fictício este substitui.
+
+- **Guitarrista / música:** Guthrie Govan — "Wonderful Slippery Thing" (*Erotic Cakes*, 2006)
+- **Trecho:** 0:04 a 0:06 (início do tema; compassos a confirmar)
+- **Sonoridade / intenção:** menor com sétima sobre `Bm7` (F#, A, B, D = 5ª, 7ª, 1ª, 3ª), passando por G (11ª) e A# (7ª maior, cromatismo de aproximação); a segunda frase pousa em `D9` (D, F#, A, C, E) com C# (7ª maior) e B (13ª) como cores de passagem. Terceiro compasso: `E D E` na 5ª corda (dominante do centro, preparando o que vem).
+- **Base do exercício:** a definir (candidatos: centro estático `Bm7` ou vamp `Bm7 – D9`)
+- **BPM de referência:** a medir no áudio (ver "Conferência" abaixo)
+- **Pattern do curso:** a definir
+- **Apostila de origem:** — (transcrição enviada pelo cliente, 2026-11-17)
+- **Status:** bruto
+
+Tab (uma linha por corda, como recebido):
+
+```
+e|----------------------|----------------------|-------------|
+B|----------------------|----------------------|-------------|
+G|---------7----7-------|-6--------6-----------|-------------|
+D|------------8----7--9-|----9p7-----------7---|-------------|
+A|--9--10---------------|-------------9--------|--7---5---7--|
+E|----------------------|----------------------|-------------|
+      Bm7                    D9
+```
+
+Notas na ordem tocada (nome + oitava): F#3 G3 D4 A#3(=Bb3) D4 A3 B3 · C#4 B3 A3 C#4 F#3 A3 · E3 D3 E3
+
+MIDI (o app toca e cobra esta sequência): `54 55 62 58 62 57 59 61 59 57 61 54 57 52 50 52`
+
+### LK-REAL-02 — Sequência de pares sobre `Bm7 | D9 | Gmaj7 | F#alt` (Guthrie Govan)
+
+> Id provisório, como o anterior.
+
+- **Guitarrista / música:** Guthrie Govan — "Wonderful Slippery Thing" (*Erotic Cakes*, 2006)
+- **Trecho:** 0:25 a 0:31 (desenvolvimento do tema, depois da exposição inicial)
+- **Sonoridade / intenção:** padrão de **pares** (nota grave → nota aguda) que se desloca entre a 4ª e a 3ª corda, sempre com o mesmo desenho rítmico, sobre a progressão `Bm7 – D9 – Gmaj7 – F#alt`. Sobre `Bm7` os pares são A#3/B3 e D4/E4 (7ª maior e 11ª como cores); sobre `D9`, A#3/B3 e D4/E4 (5ª aumentada e 13ª); sobre `Gmaj7`, entra o F#4 (7ª maior) e o A#3 funciona como 3ª menor de blues; sobre `F#alt` a frase **desce cromaticamente** A4 – G#4 – G4 – F#4 – F4 – E4 (9ª, b9, 1ª, 7ª maior, b7 enarmônica), resolvendo no E.
+- **Base do exercício:** a definir (candidatos: `Bm7 – D9 – Gmaj7 – F#alt`, quatro compassos)
+- **BPM de referência:** a medir no áudio (ver "Conferência" abaixo)
+- **Pattern do curso:** a definir (o desenho de pares lembra `PTN-M-3`/`PTN-M-SCALE`; o músico decide)
+- **Apostila de origem:** — (transcrição enviada pelo cliente, 2026-11-17)
+- **Status:** bruto
+
+Tab (duas pautas de quatro compassos, como recebido):
+
+```
+Bm7                              D9
+e|-------------------------------|-------------------------------------|
+B|-------------------------------|-------------------------------------|
+G|--------7--9--------7--9-------|-7--9--------7--9--------7--9--------|
+D|--8--9--------7--9--------7--9-|-------8--9--------8--9--------8--9--|
+A|-------------------------------|-------------------------------------|
+E|-------------------------------|-------------------------------------|
+
+Gmaj7                                    F#alt
+e|--------------------------------------|--------------------------------------|
+B|--------------------------------------|-------------------10--9--8--7--------|
+G|--7--9--------7--11--------7--9-------|-7--9--------7--9---------------10--9-|
+D|--------8--9---------8--9--------7--8-|-------7--8---------------------------|
+A|--------------------------------------|--------------------------------------|
+E|--------------------------------------|--------------------------------------|
+```
+
+Notas na ordem tocada (nome + oitava):
+`A#3 B3 D4 E4 | A3 B3 D4 E4 | A3 B3 D4 E4` · `D4 E4 A#3 B3 | D4 E4 A#3 B3 | D4 E4 A#3 B3 | D4 E4 A#3 B3` ·
+`D4 E4 A#3 B3 | D4 F#4 A#3 B3 | D4 E4 A3 A#3` · `D4 E4 A3 A#3 | D4 E4 A4 G#4 | G4 F#4 F4 E4`
+
+MIDI: `58 59 62 64 | 57 59 62 64 | 57 59 62 64 | 62 64 58 59 | 62 64 58 59 | 62 64 58 59 | 62 64 58 59 | 62 64 58 59 | 62 64 58 59 | 62 66 58 59 | 62 64 57 58 | 62 64 57 58 | 62 64 69 68 | 67 66 65 64`
+
+### Conferência dos dois registros (o que já fecha e o que falta)
+
+O que fecha:
+
+- **Todas as notas caem no braço em posições reais** (5ª/4ª/3ª/2ª cordas, casas 5–11) e formam um desenho coerente de Bm7/B dórico na região 5–10 — nada de casa impossível ou corda trocada.
+- **Os acordes declarados batem com as notas**: em `Bm7` predominam F#, A, B, D (5ª, 7ª, 1ª, 3ª); em `D9`, D, F#, A mais B (13ª) e C# (7ª maior de passagem); em `Gmaj7`, D, B, F# (5ª, 3ª, 7ª) com E (6ª) e A# (3ª menor de blues); em `F#alt`, A# (3ª), G#/G (9ª/b9), F# (1ª) e a descida cromática até E.
+- **A ordem dos eventos é inequívoca** na tab (as colunas não empatam), então a sequência MIDI acima é determinística.
+
+O que **não** fecha e precisa do músico/cliente:
+
+1. **BPM e compassos não batem entre si**: LK-REAL-01 tem 16 notas em 2 s (8 notas/s) e LK-REAL-02 tem 46 notas em 6 s (7,7 notas/s). Se todas forem semicolcheias, os dois trechos ficam na mesma faixa (**~120 e ~115 BPM**, coerentes); só que a esse tempo as 16 notas de LK-REAL-01 ocupam **um compasso** de 4/4, e não os três que a tab desenha — ou seja, as barras de compasso da tab são agrupamento visual, não a rítmica real. Em LK-REAL-02 as 46 notas dão ~3,8 compassos, o que casa com os quatro escritos. **Falta a rítmica exata** (figuras, ligaduras e pausas) e a **medição no áudio** antes de fixar o `BPM`.
+2. **Compasso de entrada**: confirmar em que tempo do compasso cada trecho começa (0:04 e 0:25 podem cair no contratempo, o que muda a contagem do aluno).
+3. **Harmonia do 3º compasso de LK-REAL-01** (`E3 D3 E3`): não há acorde declarado — pode ser o início do próximo acorde da progressão ou um *pickup*.
+4. **A#3 vs Bb3**: mantive A#3 (3ª de F#alt e 7ª maior de Bm); se o contexto do trecho for bemol, a grafia vira Bb3.
+5. **Promoção ao catálogo**: nenhum dos dois licks foi promovido. Para isso é preciso (a) o músico revisar (status → *revisado*) e (b) **evoluir o modelo** — `Lick::tab` é uma única linha e `Lick` não tem campo de minutagem (`docs/LICKS.md` §1). O trabalho é `tabLines` (uma linha por corda) + `referenceExcerptStart/End`, o que também permite marcar `referenceExcerptPending = false` para os licks que já têm trecho mapeado.
