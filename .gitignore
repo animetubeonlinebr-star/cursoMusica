@@ -24,3 +24,14 @@ docs/inbox/*.webm
 # Referência de áudio comercial: uso local de estudo, nunca no repositório
 mp3/
 *.mp3
+
+# Partituras do cliente (Guitar Pro): uso local, nunca no repositório
+docs/inbox/*.gp
+docs/inbox/*.gp3
+docs/inbox/*.gp4
+docs/inbox/*.gp5
+docs/inbox/*.gpx
+
+# Python
+__pycache__/
+*.pyc

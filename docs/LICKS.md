@@ -310,3 +310,34 @@ Ferramenta: `tools/align_lick.py` (beat tracking + YIN na faixa 140–900 Hz).
 | 44 | F#4 | 30124 | semicolcheia | 12.4.contratempo | -6 |
 | 45 | F4 | 30408 | semicolcheia | 13.1.tempo | -34 |
 | 46 | E4 | 30664 | semicolcheia | 13.1.e | 65 |
+
+## 6. Pipeline unificado: áudio + Guitar Pro (`tools/extract_lick.py`)
+
+Fecha o caminho do cliente: uma gravação e a partitura do Guitar Pro na mesma pasta,
+um intervalo em minutos:segundos, e sai o lick no schema do catálogo.
+
+```bash
+python3 tools/extract_lick.py --gp docs/inbox/lick.gp5 \
+    --audio docs/inbox/lick.mp3 --phrase 0:25-0:31 --out docs/licks/lk-real-03.json
+python3 tools/extract_lick.py --self-test      # valida o pipeline com fixtures sintéticas
+```
+
+Etapas:
+
+1. **Leitura do Guitar Pro.** `.gp3/.gp4/.gp5` via `pyguitarpro` (corda, casa, MIDI, figura,
+   ligadura, pausa, acorde, BPM e compassos; usa `beat.start` em ticks quando existe, senão
+   acumula durações). `.gpx/.gp` via `zipfile` + `xml.etree.ElementTree` sobre `Content/score.gpif`
+   (`Rhythms`, `MasterBars`, `Tracks/Staves/Bars`, propriedades `String`/`Fret`/`Midi`, `Chord`).
+2. **Sincronização.** `analyze_reference.py` mede BPM e envelope de onsets do áudio; o
+   alinhamento varre offset (0–30 s) e razão de tempo (BPM do áudio ÷ BPM do GP ±2%) e pontua cada
+   hipótese com **envelope de onsets + presença da classe de altura no chroma** — só o envelope
+   confunde grade de bateria com nota, o termo de altura desempata. Refino final de 1 ms.
+3. **Extração e conferência.** O intervalo do áudio vira intervalo de compassos no GP; cada nota é
+   conferida por pico espectral na janela do ataque (aceita uníssono, oitava e semitom vizinho) e o
+   JSON sai com `tabLines`, `notes`, `chords`, `bpm`, `time_signature`, `referenceExcerptStart/End`,
+   `source` (offset, razão, compassos) e `validation.pitch_match_rate`.
+
+**Limites conhecidos:** o caminho `.gpx/.gp` foi validado com uma fixture GPIF sintética (a
+estrutura do formato), não com um arquivo exportado pelo Guitar Pro real — o primeiro `.gpx` do
+cliente precisa de uma conferência; e o `pyguitarpro` não escreve acordes, então a fixture de `.gp5`
+não exercita esse campo (o caminho `.gpx` exercita).

@@ -1,0 +1,5 @@
+# Dependências das ferramentas de análise (tools/*.py)
+numpy>=1.26
+scipy>=1.11
+librosa>=0.10
+pyguitarpro>=0.9
