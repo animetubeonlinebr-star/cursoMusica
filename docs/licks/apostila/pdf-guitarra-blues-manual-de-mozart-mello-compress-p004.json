@@ -1,0 +1,208 @@
+{
+ "page": 3,
+ "systems": 4,
+ "tab_systems": 4,
+ "results": [
+  {
+   "system": 1,
+   "digits": 10,
+   "measures": 10,
+   "events": [
+    {
+     "measure": 1,
+     "x": 142,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.394
+    },
+    {
+     "measure": 2,
+     "x": 490,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 8,
+       "midi": 72
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 72,
+     "string": 1,
+     "fret": 8,
+     "confidence": 0.359
+    },
+    {
+     "measure": 3,
+     "x": 621,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.38
+    },
+    {
+     "measure": 4,
+     "x": 707,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.404
+    },
+    {
+     "measure": 5,
+     "x": 1246,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 4,
+       "midi": 68
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 68,
+     "string": 1,
+     "fret": 4,
+     "confidence": 0.31
+    },
+    {
+     "measure": 6,
+     "x": 1418,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.397
+    },
+    {
+     "measure": 7,
+     "x": 1988,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.235
+    },
+    {
+     "measure": 8,
+     "x": 2562,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.381
+    },
+    {
+     "measure": 9,
+     "x": 2741,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.398
+    },
+    {
+     "measure": 10,
+     "x": 3002,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.416
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.367,
+    "findings": [
+     "10 dígito(s) abaixo da confiança mínima (0.55)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 2,
+   "digits": 2,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 3,
+   "digits": 0,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 4,
+   "digits": 1,
+   "skipped": "poucos dígitos"
+  }
+ ],
+ "file": "pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf"
+}

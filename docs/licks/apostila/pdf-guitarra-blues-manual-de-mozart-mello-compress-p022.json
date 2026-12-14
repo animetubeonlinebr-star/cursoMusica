@@ -1,0 +1,18 @@
+{
+ "page": 21,
+ "systems": 2,
+ "tab_systems": 2,
+ "results": [
+  {
+   "system": 1,
+   "digits": 1,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 2,
+   "digits": 1,
+   "skipped": "poucos dígitos"
+  }
+ ],
+ "file": "pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf"
+}

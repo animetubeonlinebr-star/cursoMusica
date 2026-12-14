@@ -1,0 +1,461 @@
+[
+ {
+  "file": "pdf-apostila-livro-fusion-mozart-mello_compress.pdf",
+  "pages": 270,
+  "sampled": [
+   0,
+   22,
+   44,
+   66,
+   88,
+   110,
+   132,
+   154,
+   176,
+   198,
+   220,
+   242
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 31
+ },
+ {
+  "file": "pdf-apostila-livro-guitarra-fusion-mozart-mello_compress.pdf",
+  "pages": 268,
+  "sampled": [
+   0,
+   22,
+   44,
+   66,
+   88,
+   110,
+   132,
+   154,
+   176,
+   198,
+   220,
+   242
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 0
+ },
+ {
+  "file": "pdf-caged-e-derivaoes-de-acordes-marcelo-mello-apostila-de-violao-e-guitarra-vol1_compress.pdf",
+  "pages": 5,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "kinds": {
+   "vetorial": 5
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 7
+ },
+ {
+  "file": "pdf-desvendando-os-segredos-da-guitarra-fusion_compress.pdf",
+  "pages": 96,
+  "sampled": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64,
+   72,
+   80,
+   88
+  ],
+  "kinds": {
+   "vetorial": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 14
+ },
+ {
+  "file": "pdf-estudos-de-guitarra-vol-10001_compress.pdf",
+  "pages": 51,
+  "sampled": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32,
+   36,
+   40,
+   44
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 11
+ },
+ {
+  "file": "pdf-exercicios-psicomotores-de-mozart-mello_compress.pdf",
+  "pages": 1,
+  "sampled": [
+   0
+  ],
+  "kinds": {
+   "vetorial": 1
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 7
+ },
+ {
+  "file": "pdf-fraseado-melodico_compress.pdf",
+  "pages": 141,
+  "sampled": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99,
+   110,
+   121
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 28
+ },
+ {
+  "file": "pdf-frases-e-harmonia-para-guitarra-fusion_compress.pdf",
+  "pages": 19,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "kinds": {
+   "vetorial": 8,
+   "hibrido": 4
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 41
+ },
+ {
+  "file": "pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf",
+  "pages": 22,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "kinds": {
+   "vetorial": 11,
+   "hibrido": 1
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 42
+ },
+ {
+  "file": "pdf-guitarra-igampt_compress.pdf",
+  "pages": 136,
+  "sampled": [
+   0,
+   11,
+   22,
+   33,
+   44,
+   55,
+   66,
+   77,
+   88,
+   99,
+   110,
+   121
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 27
+ },
+ {
+  "file": "pdf-improvisaao-em-guitarra-brasileira_compress.pdf",
+  "pages": 9,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "kinds": {
+   "vetorial": 9
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 15
+ },
+ {
+  "file": "pdf-manual-de-regulagem-e-manutenao-em-guitarra-contrabaixos-e-violoes-mozart-carvalho_compress.pdf",
+  "pages": 129,
+  "sampled": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 0
+ },
+ {
+  "file": "pdf-master-class-mozart-mello-pdf_compress.pdf",
+  "pages": 16,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 3
+ },
+ {
+  "file": "pdf-mozart-mello-improvisacion-pop_compress.pdf",
+  "pages": 5,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "kinds": {
+   "imagem": 5
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 0
+ },
+ {
+  "file": "pdf-mozart-mello-livroestudosdeguitarra4em1_compress.pdf",
+  "pages": 180,
+  "sampled": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120,
+   135,
+   150,
+   165
+  ],
+  "kinds": {
+   "vetorial": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 28
+ },
+ {
+  "file": "pdf-mozart-mello-pdf_compress.pdf",
+  "pages": 20,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 21
+ },
+ {
+  "file": "pdf-mozart-mello002_compress.pdf",
+  "pages": 1,
+  "sampled": [
+   0
+  ],
+  "kinds": {
+   "imagem": 1
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 0
+ },
+ {
+  "file": "pdf-p-classtruncatedtext-module-lineclamped-85ulhh-style-max-lines5bohumil-med-teoria-da-musica-5-edicao-p_compress.pdf",
+  "pages": 424,
+  "sampled": [
+   0,
+   35,
+   70,
+   105,
+   140,
+   175,
+   210,
+   245,
+   280,
+   315,
+   350,
+   385
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 4
+ },
+ {
+  "file": "pdf-rock-1-mozart-mello_compress.pdf",
+  "pages": 1,
+  "sampled": [
+   0
+  ],
+  "kinds": {
+   "imagem": 1
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 2
+ },
+ {
+  "file": "pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf",
+  "pages": 22,
+  "sampled": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 55
+ },
+ {
+  "file": "pdf-teoria-elementar-da-musica-ricordi-osvaldo-lacerda_compress.pdf",
+  "pages": 152,
+  "sampled": [
+   0,
+   12,
+   24,
+   36,
+   48,
+   60,
+   72,
+   84,
+   96,
+   108,
+   120,
+   132
+  ],
+  "kinds": {
+   "vetorial": 1,
+   "imagem": 11
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 1
+ },
+ {
+  "file": "pdf-toaz-info-igt-modulo-01-pr_compress.pdf",
+  "pages": 78,
+  "sampled": [
+   0,
+   6,
+   12,
+   18,
+   24,
+   30,
+   36,
+   42,
+   48,
+   54,
+   60,
+   66
+  ],
+  "kinds": {
+   "imagem": 12
+  },
+  "notation_fonts": [],
+  "tab_systems_sampled": 2
+ }
+]

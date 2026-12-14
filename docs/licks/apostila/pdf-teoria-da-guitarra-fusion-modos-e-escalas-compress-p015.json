@@ -1,0 +1,738 @@
+{
+ "page": 14,
+ "systems": 9,
+ "tab_systems": 6,
+ "results": [
+  {
+   "system": 1,
+   "digits": 15,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 407,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 495,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 673,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 895,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.233
+    },
+    {
+     "measure": 2,
+     "x": 1295,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 2,
+     "x": 1445,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 2,
+     "x": 1629,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 1974,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 2116,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.238
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.216,
+    "findings": [
+     "9 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 2 fecha em 3 tempos (esperado 4)",
+     "compasso 3 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 2,
+   "digits": 7,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 638,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 806,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 2,
+     "x": 1056,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 2160,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.213
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.211,
+    "findings": [
+     "apenas 4 nota(s) (mínimo 6)",
+     "4 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 3,
+   "digits": 11,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 315,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "minima",
+     "midi": 66,
+     "string": 1,
+     "fret": 2,
+     "confidence": 0.288
+    },
+    {
+     "measure": 1,
+     "x": 585,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "minima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.233
+    },
+    {
+     "measure": 1,
+     "x": 927,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "minima",
+     "midi": 66,
+     "string": 1,
+     "fret": 2,
+     "confidence": 0.288
+    },
+    {
+     "measure": 2,
+     "x": 1098,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.24
+    },
+    {
+     "measure": 2,
+     "x": 1299,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.233
+    },
+    {
+     "measure": 3,
+     "x": 1663,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.24
+    },
+    {
+     "measure": 3,
+     "x": 1831,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.233
+    },
+    {
+     "measure": 3,
+     "x": 2031,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.232
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.248,
+    "findings": [
+     "8 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 6 tempos (esperado 4)",
+     "compasso 2 fecha em 2 tempos (esperado 4)",
+     "compasso 3 fecha em 3 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 4,
+   "digits": 12,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 320,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.216
+    },
+    {
+     "measure": 1,
+     "x": 407,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.217
+    },
+    {
+     "measure": 1,
+     "x": 582,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 804,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.223
+    },
+    {
+     "measure": 2,
+     "x": 1108,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "minima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 2,
+     "x": 1542,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "minima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.216
+    },
+    {
+     "measure": 3,
+     "x": 1704,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.209
+    },
+    {
+     "measure": 3,
+     "x": 1908,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 2142,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.216
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.214,
+    "findings": [
+     "9 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 3 fecha em 3 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 5,
+   "digits": 9,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 559,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 1,
+     "x": 706,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 2,
+     "x": 1169,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 1607,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.217
+    },
+    {
+     "measure": 3,
+     "x": 1805,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    },
+    {
+     "measure": 3,
+     "x": 2051,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.211
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.212,
+    "findings": [
+     "6 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 2 tempos (esperado 4)",
+     "compasso 3 fecha em 3 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 6,
+   "digits": 4,
+   "measures": 1,
+   "events": [
+    {
+     "measure": 1,
+     "x": 321,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.246
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.246,
+    "findings": [
+     "apenas 1 nota(s) (mínimo 6)",
+     "1 dígito(s) abaixo da confiança mínima (0.55)"
+    ],
+    "needs_review": true
+   }
+  }
+ ],
+ "file": "pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf"
+}

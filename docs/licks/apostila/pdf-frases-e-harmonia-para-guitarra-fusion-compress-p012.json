@@ -1,0 +1,229 @@
+{
+ "page": 11,
+ "systems": 4,
+ "tab_systems": 1,
+ "results": [
+  {
+   "system": 1,
+   "digits": 12,
+   "measures": 3,
+   "events": [
+    {
+     "measure": 1,
+     "x": 234,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 8,
+       "midi": 53
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 53,
+     "string": 5,
+     "fret": 8,
+     "confidence": 0.635
+    },
+    {
+     "measure": 1,
+     "x": 356,
+     "notes": [
+      {
+       "string": 5,
+       "fret": 8,
+       "midi": 53
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 53,
+     "string": 5,
+     "fret": 8,
+     "confidence": 0.305
+    },
+    {
+     "measure": 2,
+     "x": 1062,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "midi": 52
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 52,
+     "string": 4,
+     "fret": 2,
+     "confidence": 0.99
+    },
+    {
+     "measure": 2,
+     "x": 1168,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 5,
+       "midi": 55
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 55,
+     "string": 4,
+     "fret": 5,
+     "confidence": 0.736
+    },
+    {
+     "measure": 3,
+     "x": 1374,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 2,
+       "midi": 57
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 57,
+     "string": 3,
+     "fret": 2,
+     "confidence": 0.99
+    },
+    {
+     "measure": 3,
+     "x": 1496,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 8,
+       "midi": 63
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 63,
+     "string": 3,
+     "fret": 8,
+     "confidence": 0.331
+    },
+    {
+     "measure": 3,
+     "x": 1621,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 4,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 59,
+     "string": 3,
+     "fret": 4,
+     "confidence": 0.99
+    },
+    {
+     "measure": 3,
+     "x": 1743,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 5,
+       "midi": 60
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 60,
+     "string": 3,
+     "fret": 5,
+     "confidence": 0.724
+    },
+    {
+     "measure": 3,
+     "x": 1868,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 2,
+       "midi": 61
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 61,
+     "string": 2,
+     "fret": 2,
+     "confidence": 0.99
+    },
+    {
+     "measure": 3,
+     "x": 1990,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 67,
+     "string": 2,
+     "fret": 8,
+     "confidence": 0.321
+    },
+    {
+     "measure": 3,
+     "x": 2115,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 8,
+       "midi": 63
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 63,
+     "string": 3,
+     "fret": 8,
+     "confidence": 0.326
+    },
+    {
+     "measure": 3,
+     "x": 2236,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 4,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 59,
+     "string": 3,
+     "fret": 4,
+     "confidence": 0.715
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.671,
+    "findings": [
+     "4 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 2 tempos (esperado 4)",
+     "compasso 2 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  }
+ ],
+ "file": "pdf-frases-e-harmonia-para-guitarra-fusion_compress.pdf"
+}

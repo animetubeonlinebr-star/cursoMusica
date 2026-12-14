@@ -1,0 +1,266 @@
+{
+ "page": 4,
+ "systems": 3,
+ "tab_systems": 3,
+ "results": [
+  {
+   "system": 1,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 2,
+   "digits": 5,
+   "measures": 1,
+   "events": [
+    {
+     "measure": 1,
+     "x": 1307,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 7,
+       "midi": 57
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 57,
+     "string": 4,
+     "fret": 7,
+     "confidence": 0.24
+    },
+    {
+     "measure": 1,
+     "x": 1544,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 8,
+       "midi": 63
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 63,
+     "string": 3,
+     "fret": 8,
+     "confidence": 0.267
+    },
+    {
+     "measure": 1,
+     "x": 1570,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 1,
+       "midi": 56
+      },
+      {
+       "string": 3,
+       "fret": 7,
+       "midi": 62
+      }
+     ],
+     "chord": true,
+     "figure": "colcheia",
+     "midi": 56,
+     "string": 3,
+     "fret": 1,
+     "confidence": 0.35
+    },
+    {
+     "measure": 1,
+     "x": 1721,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "colcheia",
+     "midi": 66,
+     "string": 1,
+     "fret": 2,
+     "confidence": 0.211
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.267,
+    "findings": [
+     "apenas 4 nota(s) (mínimo 6)",
+     "4 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 3,
+   "digits": 12,
+   "measures": 6,
+   "events": [
+    {
+     "measure": 1,
+     "x": 946,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 3,
+       "midi": 43
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 43,
+     "string": 6,
+     "fret": 3,
+     "confidence": 0.441
+    },
+    {
+     "measure": 1,
+     "x": 995,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 5,
+       "midi": 69
+      },
+      {
+       "string": 6,
+       "fret": 8,
+       "midi": 48
+      }
+     ],
+     "chord": true,
+     "figure": "seminima",
+     "midi": 69,
+     "string": 1,
+     "fret": 5,
+     "confidence": 0.594
+    },
+    {
+     "measure": 2,
+     "x": 1123,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 7,
+       "midi": 47
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 47,
+     "string": 6,
+     "fret": 7,
+     "confidence": 0.397
+    },
+    {
+     "measure": 3,
+     "x": 1295,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 5,
+       "midi": 45
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 45,
+     "string": 6,
+     "fret": 5,
+     "confidence": 0.381
+    },
+    {
+     "measure": 4,
+     "x": 1450,
+     "notes": [
+      {
+       "string": 6,
+       "fret": 3,
+       "midi": 43
+      },
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": true,
+     "figure": "semibreve",
+     "midi": 43,
+     "string": 6,
+     "fret": 3,
+     "confidence": 0.578
+    },
+    {
+     "measure": 5,
+     "x": 1917,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 9,
+       "midi": 73
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 73,
+     "string": 1,
+     "fret": 9,
+     "confidence": 0.564
+    },
+    {
+     "measure": 6,
+     "x": 2310,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "midi": 65
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 65,
+     "string": 1,
+     "fret": 1,
+     "confidence": 0.542
+    },
+    {
+     "measure": 6,
+     "x": 2369,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 2,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 66,
+     "string": 1,
+     "fret": 2,
+     "confidence": 0.891
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.548,
+    "findings": [
+     "4 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 2 tempos (esperado 4)",
+     "compasso 6 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  }
+ ],
+ "file": "pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf"
+}

@@ -1,0 +1,217 @@
+{
+ "page": 5,
+ "systems": 3,
+ "tab_systems": 3,
+ "results": [
+  {
+   "system": 1,
+   "digits": 6,
+   "measures": 4,
+   "events": [
+    {
+     "measure": 1,
+     "x": 992,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 4,
+       "midi": 68
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 68,
+     "string": 1,
+     "fret": 4,
+     "confidence": 0.677
+    },
+    {
+     "measure": 2,
+     "x": 1458,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 6,
+       "midi": 70
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 70,
+     "string": 1,
+     "fret": 6,
+     "confidence": 0.89
+    },
+    {
+     "measure": 3,
+     "x": 1908,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 9,
+       "midi": 73
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 73,
+     "string": 1,
+     "fret": 9,
+     "confidence": 0.547
+    },
+    {
+     "measure": 4,
+     "x": 2303,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "midi": 65
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 65,
+     "string": 1,
+     "fret": 1,
+     "confidence": 0.589
+    },
+    {
+     "measure": 4,
+     "x": 2362,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 1,
+       "midi": 65
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 65,
+     "string": 1,
+     "fret": 1,
+     "confidence": 0.591
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.659,
+    "findings": [
+     "apenas 5 nota(s) (mínimo 6)",
+     "1 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 4 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 2,
+   "digits": 6,
+   "measures": 4,
+   "events": [
+    {
+     "measure": 1,
+     "x": 1002,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 4,
+       "midi": 68
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 68,
+     "string": 1,
+     "fret": 4,
+     "confidence": 0.639
+    },
+    {
+     "measure": 2,
+     "x": 1465,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 7,
+       "midi": 71
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 71,
+     "string": 1,
+     "fret": 7,
+     "confidence": 0.701
+    },
+    {
+     "measure": 3,
+     "x": 1926,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 9,
+       "midi": 73
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 73,
+     "string": 1,
+     "fret": 9,
+     "confidence": 0.552
+    },
+    {
+     "measure": 4,
+     "x": 2318,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.477
+    },
+    {
+     "measure": 4,
+     "x": 2377,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "seminima",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.477
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.569,
+    "findings": [
+     "apenas 5 nota(s) (mínimo 6)",
+     "2 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 4 fecha em 2 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 3,
+   "digits": 1,
+   "skipped": "poucos dígitos"
+  }
+ ],
+ "file": "pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf"
+}

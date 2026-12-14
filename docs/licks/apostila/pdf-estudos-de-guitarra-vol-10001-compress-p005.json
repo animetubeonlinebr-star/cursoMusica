@@ -1,0 +1,181 @@
+{
+ "page": 4,
+ "systems": 6,
+ "tab_systems": 1,
+ "results": [
+  {
+   "system": 1,
+   "digits": 10,
+   "measures": 9,
+   "events": [
+    {
+     "measure": 1,
+     "x": 293,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.362
+    },
+    {
+     "measure": 2,
+     "x": 645,
+     "notes": [
+      {
+       "string": 4,
+       "fret": 2,
+       "midi": 52
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 52,
+     "string": 4,
+     "fret": 2,
+     "confidence": 0.697
+    },
+    {
+     "measure": 3,
+     "x": 813,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "midi": 55
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 55,
+     "string": 3,
+     "fret": 0,
+     "confidence": 0.549
+    },
+    {
+     "measure": 4,
+     "x": 1066,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 5,
+       "midi": 60
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 60,
+     "string": 3,
+     "fret": 5,
+     "confidence": 0.99
+    },
+    {
+     "measure": 5,
+     "x": 1100,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.586
+    },
+    {
+     "measure": 6,
+     "x": 1500,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 7,
+       "midi": 62
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 62,
+     "string": 3,
+     "fret": 7,
+     "confidence": 0.705
+    },
+    {
+     "measure": 7,
+     "x": 1623,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 0,
+       "midi": 59
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 59,
+     "string": 2,
+     "fret": 0,
+     "confidence": 0.614
+    },
+    {
+     "measure": 8,
+     "x": 1927,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 3,
+       "midi": 58
+      },
+      {
+       "string": 3,
+       "fret": 0,
+       "midi": 55
+      }
+     ],
+     "chord": true,
+     "figure": "semibreve",
+     "midi": 58,
+     "string": 3,
+     "fret": 3,
+     "confidence": 0.573
+    },
+    {
+     "measure": 9,
+     "x": 2141,
+     "notes": [
+      {
+       "string": 3,
+       "fret": 0,
+       "midi": 55
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 55,
+     "string": 3,
+     "fret": 0,
+     "confidence": 0.591
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.63,
+    "findings": [
+     "2 dígito(s) abaixo da confiança mínima (0.55)"
+    ],
+    "needs_review": true
+   }
+  }
+ ],
+ "file": "pdf-estudos-de-guitarra-vol-10001_compress.pdf"
+}

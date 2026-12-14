@@ -525,3 +525,74 @@ A varredura encontrou três defeitos de desenho/áudio, todos corrigidos:
 3. **Áudio do `m8_partitura_ii_v_i_menor` no tópico H uma oitava abaixo** da imagem e do mesmo exemplo no tópico E (`C3–Eb3–G3` em vez de `C4–Eb4–G4`). Corrigido no conteúdo.
 
 Depois das correções: **113/113 partituras com desenho = áudio**, **28/28 licks com tab = notas e notas dentro da escala declarada**, build Linux sem avisos e **12150/12150 checagens da suíte verdes**.
+
+<!-- apostila:begin -->
+## 8. Licks extraídos das apostilas
+
+Gerado por `tools/apostila_licks.py` (não editar à mão). Detalhe por página em `docs/licks/apostila-report.md`; JSONs em `docs/licks/apostila/`.
+
+### 8.1 Pipeline
+
+1. **Triagem** — cada página é classificada (vetorial com texto, vetorial sem texto, híbrida ou imagem) e conta os sistemas de tablatura por geometria (6 linhas regulares).
+2. **Extração** — Caminho A (texto vetorial com coordenadas) e Caminho B (render a 300 DPI, linhas por morfologia, dígitos por componentes conexos + classificador de template com voto do Tesseract). Corda pelo eixo Y, tempo pelo eixo X, compasso pelas divisórias verticais.
+3. **Reconciliação** — tab → MIDI (afinação padrão), figura rítmica pela grade do compasso (potência de 2 mais próxima de largura/espaçamento mediano).
+4. **Gate** — confiança por dígito, fechamento do compasso, coerência da grade e biomecânica (duas notas no mesmo instante com casas distantes). Compasso ambíguo fica `needs_review`.
+
+### 8.2 Triagem do acervo
+
+| Apostila | Páginas | Natureza | Sistemas de tablatura (amostra) |
+|---|---|---|---|
+| `pdf-apostila-livro-fusion-mozart-mello_compress.pdf` | 270 | imagem (12) | 31 |
+| `pdf-apostila-livro-guitarra-fusion-mozart-mello_compress.pdf` | 268 | imagem (12) | 0 |
+| `pdf-caged-e-derivaoes-de-acordes-marcelo-mello-apostila-de-violao-e-guitarra-vol1_compress.pdf` | 5 | vetorial (5) | 7 |
+| `pdf-desvendando-os-segredos-da-guitarra-fusion_compress.pdf` | 96 | vetorial (12) | 14 |
+| `pdf-estudos-de-guitarra-vol-10001_compress.pdf` | 51 | imagem (12) | 11 |
+| `pdf-exercicios-psicomotores-de-mozart-mello_compress.pdf` | 1 | vetorial (1) | 7 |
+| `pdf-fraseado-melodico_compress.pdf` | 141 | imagem (12) | 28 |
+| `pdf-frases-e-harmonia-para-guitarra-fusion_compress.pdf` | 19 | hibrido (4), vetorial (8) | 41 |
+| `pdf-guitarra-blues-manual-de-mozart-mello_compress.pdf` | 22 | hibrido (1), vetorial (11) | 42 |
+| `pdf-guitarra-igampt_compress.pdf` | 136 | imagem (12) | 27 |
+| `pdf-improvisaao-em-guitarra-brasileira_compress.pdf` | 9 | vetorial (9) | 15 |
+| `pdf-manual-de-regulagem-e-manutenao-em-guitarra-contrabaixos-e-violoes-mozart-carvalho_compress.pdf` | 129 | imagem (12) | 0 |
+| `pdf-master-class-mozart-mello-pdf_compress.pdf` | 16 | imagem (12) | 3 |
+| `pdf-mozart-mello-improvisacion-pop_compress.pdf` | 5 | imagem (5) | 0 |
+| `pdf-mozart-mello-livroestudosdeguitarra4em1_compress.pdf` | 180 | vetorial (12) | 28 |
+| `pdf-mozart-mello-pdf_compress.pdf` | 20 | imagem (12) | 21 |
+| `pdf-mozart-mello002_compress.pdf` | 1 | imagem (1) | 0 |
+| `pdf-p-classtruncatedtext-module-lineclamped-85ulhh-style-max-lines5bohumil-med-teoria-da-musica-5-edicao-p_compress.pdf` | 424 | imagem (12) | 4 |
+| `pdf-rock-1-mozart-mello_compress.pdf` | 1 | imagem (1) | 2 |
+| `pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf` | 22 | imagem (12) | 55 |
+| `pdf-teoria-elementar-da-musica-ricordi-osvaldo-lacerda_compress.pdf` | 152 | imagem (11), vetorial (1) | 1 |
+| `pdf-toaz-info-igt-modulo-01-pr_compress.pdf` | 78 | imagem (12) | 2 |
+
+### 8.3 Resultado da extração
+
+- Apostilas processadas: **7**; páginas com tablatura: **92**.
+- Sistemas extraídos: **241** (ignorados por poucos dígitos/eventos: 114).
+- Sistemas aprovados sem revisão: **1**; confiança média dos dígitos: **0.51**.
+- Distribuição: confiança ≥ 0,85 em **2** sistemas, ≥ 0,70 em **9**.
+
+### 8.4 O que sai aproveitável
+
+| Apostila | Página | Sistema | Dígitos | Compassos | Confiança | Primeiras notas |
+|---|---|---|---|---|---|---|
+| `pdf-frases-e-harmonia-para-guitarra-fu` | 18 | 1 | 7 | 6 | 0.87 | C3 D3 A#3 C4 A#3 C4 |
+
+### 8.5 Veredito
+
+- **A geometria funciona**: os sistemas de tablatura são localizados em 92 páginas e 17 das 22 apostilas têm tablatura; o recorte de cada sistema sai limpo.
+- **A leitura ainda não**: de 241 sistemas, só 1 passou o gate sem revisão. O motivo medido é a confiança por dígito (média 0.51): template e Tesseract concordam no dígito isolado de tablatura digitada, mas divergem no dígito pequeno de digitalização ruim, e as **pausas não são detectadas** — sem pausa o compasso não fecha, e o sistema inteiro cai para `needs_review`.
+- **Manuscrito está fora de alcance**: `pdf-fraseado-melodico` (141 páginas) e boa parte de `pdf-estudos`/`pdf-teoria-da-guitarra` são tablatura escrita à mão; nenhum classificador clássico lê isso de forma confiável.
+- **Caminho recomendado**: usar o que o tool já entrega — triagem + recorte de cada sistema (`--crops`) — como entrada de um modelo de visão (VLM) e manter o gate como auditoria do que volta. Enquanto isso não existe, nenhum lick de apostila entra no catálogo automaticamente.
+- **Pauta (partitura)**: o extrator **não** faz OMR da pauta; a figura rítmica vem do espaçamento na tablatura.
+
+### 8.6 Como rodar
+
+```bash
+python3 tools/apostila_licks.py --self-test
+python3 tools/apostila_licks.py --triage            # classifica o acervo
+python3 tools/apostila_licks.py --extract apostilas/<arquivo>.pdf --pages 0-3
+python3 tools/apostila_licks.py --report-only       # remonta os relatórios
+```
+
+<!-- apostila:end -->

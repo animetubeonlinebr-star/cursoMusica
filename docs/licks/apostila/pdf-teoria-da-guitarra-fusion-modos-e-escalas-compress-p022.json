@@ -1,0 +1,193 @@
+{
+ "page": 21,
+ "systems": 1,
+ "tab_systems": 1,
+ "results": [
+  {
+   "system": 1,
+   "digits": 10,
+   "measures": 10,
+   "events": [
+    {
+     "measure": 1,
+     "x": 409,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 7,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 66,
+     "string": 2,
+     "fret": 7,
+     "confidence": 0.824
+    },
+    {
+     "measure": 2,
+     "x": 604,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 6,
+       "midi": 65
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 65,
+     "string": 2,
+     "fret": 6,
+     "confidence": 0.455
+    },
+    {
+     "measure": 3,
+     "x": 810,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 5,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 64,
+     "string": 2,
+     "fret": 5,
+     "confidence": 0.412
+    },
+    {
+     "measure": 4,
+     "x": 1021,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 4,
+       "midi": 63
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 63,
+     "string": 2,
+     "fret": 4,
+     "confidence": 0.589
+    },
+    {
+     "measure": 5,
+     "x": 1235,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 8,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 67,
+     "string": 2,
+     "fret": 8,
+     "confidence": 0.195
+    },
+    {
+     "measure": 6,
+     "x": 1435,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 5,
+       "midi": 69
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 69,
+     "string": 1,
+     "fret": 5,
+     "confidence": 0.474
+    },
+    {
+     "measure": 7,
+     "x": 1638,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 5,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 64,
+     "string": 2,
+     "fret": 5,
+     "confidence": 0.386
+    },
+    {
+     "measure": 8,
+     "x": 1838,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 3,
+       "midi": 62
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 62,
+     "string": 2,
+     "fret": 3,
+     "confidence": 0.382
+    },
+    {
+     "measure": 9,
+     "x": 2038,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 6,
+       "midi": 65
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 65,
+     "string": 2,
+     "fret": 6,
+     "confidence": 0.401
+    },
+    {
+     "measure": 10,
+     "x": 2239,
+     "notes": [
+      {
+       "string": 2,
+       "fret": 7,
+       "midi": 66
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 66,
+     "string": 2,
+     "fret": 7,
+     "confidence": 0.861
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.498,
+    "findings": [
+     "7 dígito(s) abaixo da confiança mínima (0.55)"
+    ],
+    "needs_review": true
+   }
+  }
+ ],
+ "file": "pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf"
+}

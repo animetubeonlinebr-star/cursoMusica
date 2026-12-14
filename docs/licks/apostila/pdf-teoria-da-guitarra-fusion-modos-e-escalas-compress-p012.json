@@ -1,0 +1,139 @@
+{
+ "page": 11,
+ "systems": 15,
+ "tab_systems": 8,
+ "results": [
+  {
+   "system": 1,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 2,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 3,
+   "digits": 4,
+   "measures": 1,
+   "events": [
+    {
+     "measure": 1,
+     "x": 1406,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 3,
+       "midi": 67
+      }
+     ],
+     "chord": false,
+     "figure": "semibreve",
+     "midi": 67,
+     "string": 1,
+     "fret": 3,
+     "confidence": 0.391
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.391,
+    "findings": [
+     "apenas 1 nota(s) (mínimo 6)",
+     "1 dígito(s) abaixo da confiança mínima (0.55)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 4,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 5,
+   "digits": 6,
+   "measures": 1,
+   "events": [
+    {
+     "measure": 1,
+     "x": 1435,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "fusa",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.388
+    },
+    {
+     "measure": 1,
+     "x": 1451,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "fusa",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.391
+    },
+    {
+     "measure": 1,
+     "x": 1464,
+     "notes": [
+      {
+       "string": 1,
+       "fret": 0,
+       "midi": 64
+      }
+     ],
+     "chord": false,
+     "figure": "fusa",
+     "midi": 64,
+     "string": 1,
+     "fret": 0,
+     "confidence": 0.343
+    }
+   ],
+   "gate": {
+    "passed": false,
+    "confidence": 0.374,
+    "findings": [
+     "apenas 3 nota(s) (mínimo 6)",
+     "3 dígito(s) abaixo da confiança mínima (0.55)",
+     "compasso 1 fecha em 0.375 tempos (esperado 4)"
+    ],
+    "needs_review": true
+   }
+  },
+  {
+   "system": 6,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 7,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  },
+  {
+   "system": 8,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  }
+ ],
+ "file": "pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf"
+}

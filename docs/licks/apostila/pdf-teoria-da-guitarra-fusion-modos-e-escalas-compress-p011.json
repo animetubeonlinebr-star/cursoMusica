@@ -1,0 +1,18 @@
+{
+ "page": 10,
+ "systems": 4,
+ "tab_systems": 2,
+ "results": [
+  {
+   "system": 1,
+   "digits": 6,
+   "skipped": "sem eventos"
+  },
+  {
+   "system": 2,
+   "digits": 3,
+   "skipped": "poucos dígitos"
+  }
+ ],
+ "file": "pdf-teoria-da-guitarra-fusion-modos-e-escalas_compress.pdf"
+}
