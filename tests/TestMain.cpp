@@ -4297,6 +4297,50 @@ void testModule11()
            "the last-resort bed is A minor");
 }
 
+// Provenance of every lick (client request, 2026-11-17): the UI shows where the
+// phrase comes from. The 28 course licks are original phrases (docs/LICKS.md §7),
+// so the type must say so; the apostila and the topic give the student the
+// context of study, and the page only exists when a lick was transcribed.
+void testLickProvenance()
+{
+    using namespace cursomusica;
+
+    for (int number : { 11, 12, 13 })
+    {
+        const auto* module = ModuleCatalog::findModule (number);
+        check (module != nullptr, "module " + juce::String (number) + " exists");
+        if (module == nullptr)
+            continue;
+
+        for (const auto& lick : module->licks)
+        {
+            const auto where = "lick " + lick.id;
+            check (lick.sourceType == LickSourceType::fictional,
+                   where + " is classified as an original phrase of the course");
+            check (lick.sourceTitle.isNotEmpty(), where + " names the backing apostila");
+            check (lick.sourceTitle != lick.source,
+                   where + " shows the apostila title, not the file stem");
+            check (lick.sourcePage == 0,
+                   where + " has no page while it is not a transcription");
+            check (lick.subject.isNotEmpty(), where + " names the topic it teaches");
+
+            const auto suffix = lick.id.fromFirstOccurrenceOf (".", false, false);
+            juce::String topicTitle;
+            for (const auto& lesson : module->lessons)
+                if (lesson.id == suffix)
+                    topicTitle = lesson.title;
+            check (lick.subject == topicTitle, where + " subject matches its topic title");
+        }
+    }
+
+    check (lickSourceTypeLabel (LickSourceType::fictional).containsIgnoreCase ("original"),
+           "the fictional label says the phrase is original");
+    check (lickSourceTypeLabel (LickSourceType::apostila) == "apostila",
+           "the apostila label names the apostila");
+    check (lickSourceTypeLabel (LickSourceType::guitarist).containsIgnoreCase ("guitarrista"),
+           "the guitarist label names the reference player");
+}
+
 // Module 12 — arpejos, vocabulário e cultura de frases (Etapa 12). Mirrors
 // testModule11: the module must teach, declare the harmonic programme and be
 // verifiable, not just list exercises.
@@ -5955,6 +5999,7 @@ int main()
     testModule11();
     testModule12();
     testModule13();
+    testLickProvenance();
     testMonitorMix();
     testTransportAlignment();
     testKeyTransposition();

@@ -10,6 +10,42 @@
    "events": [
     {
      "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "seminima",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "semicolcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 1,
      "x": 332,
      "notes": [
       {
@@ -18,8 +54,9 @@
        "midi": 44
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "colcheia",
+     "figure": "semicolcheia",
      "midi": 44,
      "string": 6,
      "fret": 4,
@@ -35,8 +72,9 @@
        "midi": 41
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "colcheia",
+     "figure": "semicolcheia",
      "midi": 41,
      "string": 6,
      "fret": 1,
@@ -57,12 +95,25 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
-     "figure": "colcheia",
+     "figure": "semicolcheia",
      "midi": 59,
      "string": 3,
      "fret": 4,
-     "confidence": 0.623
+     "confidence": 0.458
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -79,12 +130,25 @@
        "midi": 66
       }
      ],
+     "rest": false,
      "chord": true,
-     "figure": "colcheia",
+     "figure": "semicolcheia",
      "midi": 64,
      "string": 2,
      "fret": 5,
      "confidence": 0.479
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -96,12 +160,25 @@
        "midi": 69
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "colcheia",
+     "figure": "semicolcheia",
      "midi": 69,
      "string": 1,
      "fret": 5,
-     "confidence": 0.198
+     "confidence": 0.337
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 2,
@@ -113,6 +190,7 @@
        "midi": 67
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 67,
@@ -130,6 +208,7 @@
        "midi": 50
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 50,
@@ -152,6 +231,7 @@
        "midi": 55
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 50,
@@ -174,6 +254,7 @@
        "midi": 56
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 55,
@@ -196,6 +277,7 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 63,
@@ -213,6 +295,7 @@
        "midi": 57
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 57,
@@ -230,6 +313,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 64,
@@ -252,6 +336,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 68,
@@ -269,6 +354,7 @@
        "midi": 50
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 50,
@@ -286,12 +372,13 @@
        "midi": 58
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 58,
      "string": 3,
      "fret": 3,
-     "confidence": 0.261
+     "confidence": 0.448
     },
     {
      "measure": 2,
@@ -303,6 +390,7 @@
        "midi": 63
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 63,
@@ -320,6 +408,7 @@
        "midi": 60
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 60,
@@ -337,46 +426,13 @@
        "midi": 46
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 46,
      "string": 5,
      "fret": 1,
      "confidence": 0.456
-    },
-    {
-     "measure": 2,
-     "x": 1172,
-     "notes": [
-      {
-       "string": 2,
-       "fret": 4,
-       "midi": 63
-      }
-     ],
-     "chord": false,
-     "figure": "semicolcheia",
-     "midi": 63,
-     "string": 2,
-     "fret": 4,
-     "confidence": 0.387
-    },
-    {
-     "measure": 2,
-     "x": 1215,
-     "notes": [
-      {
-       "string": 1,
-       "fret": 3,
-       "midi": 67
-      }
-     ],
-     "chord": false,
-     "figure": "semicolcheia",
-     "midi": 67,
-     "string": 1,
-     "fret": 3,
-     "confidence": 0.379
     },
     {
      "measure": 2,
@@ -388,12 +444,25 @@
        "midi": 68
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 68,
      "string": 1,
      "fret": 4,
      "confidence": 0.381
+    },
+    {
+     "measure": 3,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 3,
@@ -405,6 +474,7 @@
        "midi": 40
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 40,
@@ -422,6 +492,7 @@
        "midi": 55
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 55,
@@ -439,6 +510,7 @@
        "midi": 63
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 63,
@@ -461,6 +533,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 49,
@@ -478,6 +551,7 @@
        "midi": 58
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 58,
@@ -495,6 +569,7 @@
        "midi": 62
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 62,
@@ -512,6 +587,7 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 59,
@@ -529,6 +605,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 64,
@@ -546,6 +623,7 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 59,
@@ -568,6 +646,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 56,
@@ -590,6 +669,7 @@
        "midi": 50
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "semicolcheia",
      "midi": 50,
@@ -607,12 +687,13 @@
        "midi": 49
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 49,
      "string": 5,
      "fret": 4,
-     "confidence": 0.936
+     "confidence": 0.634
     },
     {
      "measure": 3,
@@ -624,46 +705,13 @@
        "midi": 58
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 58,
      "string": 3,
      "fret": 3,
-     "confidence": 0.261
-    },
-    {
-     "measure": 3,
-     "x": 2028,
-     "notes": [
-      {
-       "string": 2,
-       "fret": 0,
-       "midi": 59
-      }
-     ],
-     "chord": false,
-     "figure": "semicolcheia",
-     "midi": 59,
-     "string": 2,
-     "fret": 0,
-     "confidence": 0.344
-    },
-    {
-     "measure": 3,
-     "x": 2056,
-     "notes": [
-      {
-       "string": 3,
-       "fret": 1,
-       "midi": 56
-      }
-     ],
-     "chord": false,
-     "figure": "semicolcheia",
-     "midi": 56,
-     "string": 3,
-     "fret": 1,
-     "confidence": 0.474
+     "confidence": 0.454
     },
     {
      "measure": 3,
@@ -675,6 +723,7 @@
        "midi": 62
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "semicolcheia",
      "midi": 62,
@@ -683,14 +732,38 @@
      "confidence": 0.43
     }
    ],
+   "rhythms": [
+    {
+     "grid": 16,
+     "slot_value": 0.25,
+     "residual": 0.446,
+     "collisions": 0,
+     "rest_slots": 11
+    },
+    {
+     "grid": 16,
+     "slot_value": 0.25,
+     "residual": 0.498,
+     "collisions": 11,
+     "rest_slots": 2
+    },
+    {
+     "grid": 16,
+     "slot_value": 0.25,
+     "residual": 0.484,
+     "collisions": 2,
+     "rest_slots": 2
+    }
+   ],
    "gate": {
     "passed": false,
-    "confidence": 0.453,
+    "confidence": 0.462,
     "findings": [
-     "32 dígito(s) abaixo da confiança mínima (0.55)",
-     "compasso 1 fecha em 2.5 tempos (esperado 4)"
+     "29 dígito(s) abaixo da confiança mínima (0.55)",
+     "11 nota(s) empurrada(s) na grade de 16"
     ],
-    "needs_review": true
+    "needs_review": true,
+    "rests": 7
    }
   },
   {
@@ -698,6 +771,30 @@
    "digits": 23,
    "measures": 2,
    "events": [
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "semicolcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
     {
      "measure": 1,
      "x": 459,
@@ -713,8 +810,9 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 68,
      "string": 1,
      "fret": 4,
@@ -730,12 +828,25 @@
        "midi": 52
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 52,
      "string": 5,
      "fret": 7,
      "confidence": 0.435
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "fusa",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -747,12 +858,25 @@
        "midi": 55
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 55,
      "string": 3,
      "fret": 0,
      "confidence": 0.606
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "fusa",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -764,12 +888,25 @@
        "midi": 55
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 55,
      "string": 3,
      "fret": 0,
-     "confidence": 0.204
+     "confidence": 0.348
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "fusa",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -781,8 +918,9 @@
        "midi": 63
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 63,
      "string": 2,
      "fret": 4,
@@ -798,8 +936,9 @@
        "midi": 60
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 60,
      "string": 2,
      "fret": 1,
@@ -815,8 +954,9 @@
        "midi": 46
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 46,
      "string": 5,
      "fret": 1,
@@ -832,8 +972,9 @@
        "midi": 58
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 58,
      "string": 3,
      "fret": 3,
@@ -849,12 +990,25 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 59,
      "string": 3,
      "fret": 4,
-     "confidence": 0.808
+     "confidence": 0.503
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "semicolcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -866,12 +1020,13 @@
        "midi": 62
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 62,
      "string": 2,
      "fret": 3,
-     "confidence": 0.258
+     "confidence": 0.443
     },
     {
      "measure": 1,
@@ -888,12 +1043,25 @@
        "midi": 46
       }
      ],
+     "rest": false,
      "chord": true,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 51,
      "string": 5,
      "fret": 6,
      "confidence": 0.43
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "fusa",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -905,8 +1073,9 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 59,
      "string": 3,
      "fret": 4,
@@ -922,12 +1091,25 @@
        "midi": 55
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 55,
      "string": 3,
      "fret": 0,
      "confidence": 0.481
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "semicolcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -939,8 +1121,9 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 59,
      "string": 2,
      "fret": 0,
@@ -956,12 +1139,25 @@
        "midi": 62
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 62,
      "string": 2,
      "fret": 3,
      "confidence": 0.386
+    },
+    {
+     "measure": 1,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "semicolcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 1,
@@ -973,12 +1169,25 @@
        "midi": 63
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semicolcheia",
+     "figure": "fusa",
      "midi": 63,
      "string": 2,
      "fret": 4,
-     "confidence": 0.879
+     "confidence": 0.573
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 2,
@@ -990,6 +1199,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "colcheia",
      "midi": 64,
@@ -1007,6 +1217,7 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "colcheia",
      "midi": 59,
@@ -1029,6 +1240,7 @@
        "midi": 51
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "colcheia",
      "midi": 50,
@@ -1046,22 +1258,63 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "colcheia",
      "midi": 59,
      "string": 3,
      "fret": 4,
      "confidence": 0.497
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "seminima",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "colcheia",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    }
+   ],
+   "rhythms": [
+    {
+     "grid": 32,
+     "slot_value": 0.125,
+     "residual": 0.48,
+     "collisions": 2,
+     "rest_slots": 16
+    },
+    {
+     "grid": 8,
+     "slot_value": 0.5,
+     "residual": 0.159,
+     "collisions": 0,
+     "rest_slots": 4
     }
    ],
    "gate": {
     "passed": false,
-    "confidence": 0.489,
+    "confidence": 0.475,
     "findings": [
-     "16 dígito(s) abaixo da confiança mínima (0.55)",
-     "compasso 2 fecha em 2 tempos (esperado 4)"
+     "17 dígito(s) abaixo da confiança mínima (0.55)"
     ],
-    "needs_review": true
+    "needs_review": true,
+    "rests": 12
    }
   }
  ],

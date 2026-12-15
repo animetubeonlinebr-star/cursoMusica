@@ -168,6 +168,26 @@ struct PracticeTrack
     juce::StringArray guitarists; // reference players, cited as links
 };
 
+// Where a lick comes from. The UI must say it plainly, so the student never
+// mistakes an original phrase of the course for a transcription (docs/LICKS.md).
+enum class LickSourceType
+{
+    fictional,  // original phrase written for the course
+    apostila,   // transcribed from a curated apostila (page recorded)
+    guitarist   // transcribed from a reference player's recorded phrase
+};
+
+inline juce::String lickSourceTypeLabel (LickSourceType type)
+{
+    switch (type)
+    {
+        case LickSourceType::apostila:  return juce::String::fromUTF8 ("apostila");
+        case LickSourceType::guitarist: return juce::String::fromUTF8 ("guitarrista de referência");
+        case LickSourceType::fictional:
+        default:                        return juce::String::fromUTF8 ("frase original do curso");
+    }
+}
+
 // A short melodic phrase taught by a topic (client: "cada tópico deve ter um
 // lick"). The student studies it and the topic's exercise obliges its use. The
 // lick may come from a curated apostila or from a reference guitarist; when it
@@ -181,6 +201,15 @@ struct Lick
     juce::String tab;        // compact tab/fret reading of the phrase
     juce::String source;     // curated apostila (REQ-006), when it comes from one
     std::vector<int> notes;  // MIDI notes of the phrase
+
+    // Provenance (client request, 2026-11-17): where the phrase comes from, so
+    // the UI can show it. `sourceType` is the honest classification, `sourceTitle`
+    // names the apostila/recording, `sourcePage` is the page in the apostila
+    // (0 when not applicable) and `subject` is the topic the lick teaches.
+    LickSourceType sourceType = LickSourceType::fictional;
+    juce::String sourceTitle;
+    int sourcePage = 0;
+    juce::String subject;
 
     // Listening reference (client request, 2026-11-18): a real, verified song in
     // which the cited player uses the same vocabulary. The lick itself is an

@@ -1,5 +1,7 @@
 #include "Course/ModuleCatalog.h"
 
+#include <map>
+
 #include "Course/Content/Topics.h"
 #include "Course/Intervals.h"
 #include "Course/NoteMath.h"
@@ -9,6 +11,59 @@ namespace cursomusica
 
 namespace
 {
+    // Human title of a curated apostila, by file stem (REQ-006). The lick card
+    // shows it so the student knows which material backs the phrase.
+    juce::String apostilaTitle (const juce::String& slug)
+    {
+        static const std::map<juce::String, juce::String> titles
+        {
+            { "pdf-fraseado-melodico",
+              juce::String::fromUTF8 ("Fraseado Melódico (Mozart Mello)") },
+            { "pdf-mozart-mello-livroestudosdeguitarra4em1",
+              juce::String::fromUTF8 ("Livro de Estudos de Guitarra 4 em 1 (Mozart Mello)") },
+            { "pdf-mozart-mello-improvisacion-pop",
+              juce::String::fromUTF8 ("Improvisación Pop (Mozart Mello)") },
+            { "pdf-desvendando-os-segredos-da-guitarra-fusion",
+              juce::String::fromUTF8 ("Desvendando os Segredos da Guitarra Fusion") },
+            { "pdf-caged-e-derivaoes-de-acordes-marcelo-mello-apostila-de-violao-e-guitarra-vol1",
+              juce::String::fromUTF8 ("CAGED e Derivações de Acordes (Marcelo Mello)") },
+            { "pdf-teoria-elementar-da-musica-ricordi-osvaldo-lacerda",
+              juce::String::fromUTF8 ("Teoria Elementar da Música (Osvaldo Lacerda)") },
+            { "pdf-p-classtruncatedtext-module-lineclamped-85ulhh-style-max-lines5bohumil-med-teoria-da-musica-5-edicao-p",
+              juce::String::fromUTF8 ("Teoria da Música, 5ª ed. (Bohumil Med)") },
+            { "pdf-manual-de-regulagem-e-manutenao-em-guitarra-contrabaixos-e-violoes-mozart-carvalho",
+              juce::String::fromUTF8 ("Manual de Regulagem e Manutenção (Mozart Carvalho)") },
+        };
+
+        const auto found = titles.find (slug);
+        return found != titles.end() ? found->second : slug;
+    }
+
+    // Provenance of every lick (client request, 2026-11-17): the honest type
+    // (docs/LICKS.md §7 records that the 28 course licks are original phrases,
+    // none transcribed), the apostila that backs the topic, and the topic the
+    // phrase teaches. `sourcePage` stays 0 until a lick is actually transcribed
+    // from a page, which is what tools/apostila_licks.py will feed.
+    void annotateLicks (CourseModule& m)
+    {
+        for (auto& lick : m.licks)
+        {
+            lick.sourceType = LickSourceType::fictional;
+            lick.sourceTitle = apostilaTitle (lick.source);
+            lick.sourcePage = 0;
+
+            const auto suffix = lick.id.fromFirstOccurrenceOf (".", false, false);
+            for (const auto& lesson : m.lessons)
+            {
+                if (lesson.id == suffix)
+                {
+                    lick.subject = lesson.title;
+                    break;
+                }
+            }
+        }
+    }
+
     LessonBlock block (juce::String id, juce::String title, std::initializer_list<const char*> paragraphs)
     {
         LessonBlock b;
@@ -5590,6 +5645,8 @@ namespace
             "pdf-desvendando-os-segredos-da-guitarra-fusion",
         };
 
+        annotateLicks (m);
+
         return m;
     }
     CourseModule makeModule12()
@@ -6032,6 +6089,8 @@ namespace
             "pdf-desvendando-os-segredos-da-guitarra-fusion",
         };
 
+        annotateLicks (m);
+
         return m;
     }
 
@@ -6448,6 +6507,8 @@ namespace
             "pdf-mozart-mello-livroestudosdeguitarra4em1",
             "pdf-desvendando-os-segredos-da-guitarra-fusion",
         };
+
+        annotateLicks (m);
 
         return m;
     }

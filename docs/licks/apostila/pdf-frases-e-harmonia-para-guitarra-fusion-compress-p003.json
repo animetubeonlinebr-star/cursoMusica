@@ -23,6 +23,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 72,
@@ -40,6 +41,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 53,
@@ -57,6 +59,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 53,
@@ -74,6 +77,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 45,
@@ -96,6 +100,7 @@
        "midi": 51
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -123,6 +128,7 @@
        "midi": 73
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -145,6 +151,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 53,
@@ -167,6 +174,7 @@
        "midi": 57
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 70,
@@ -189,6 +197,7 @@
        "midi": 51
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 64,
@@ -211,6 +220,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -238,6 +248,7 @@
        "midi": 54
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -265,6 +276,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 64,
@@ -292,6 +304,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -309,6 +322,7 @@
        "midi": 72
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 72,
@@ -331,6 +345,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 53,
@@ -353,6 +368,7 @@
        "midi": 54
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 64,
@@ -375,6 +391,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 64,
@@ -402,6 +419,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 50,
@@ -424,6 +442,7 @@
        "midi": 64
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 45,
@@ -451,6 +470,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 56,
@@ -478,6 +498,7 @@
        "midi": 68
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 68,
@@ -500,12 +521,13 @@
        "midi": 69
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 53,
      "string": 5,
      "fret": 8,
-     "confidence": 0.812
+     "confidence": 0.676
     },
     {
      "measure": 1,
@@ -522,6 +544,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 71,
@@ -539,6 +562,7 @@
        "midi": 54
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 54,
@@ -556,6 +580,7 @@
        "midi": 50
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 50,
@@ -573,6 +598,7 @@
        "midi": 57
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 57,
@@ -590,12 +616,13 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 59,
      "string": 4,
      "fret": 9,
-     "confidence": 0.229
+     "confidence": 0.392
     },
     {
      "measure": 1,
@@ -607,6 +634,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 53,
@@ -624,6 +652,7 @@
        "midi": 45
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 45,
@@ -646,6 +675,7 @@
        "midi": 53
       }
      ],
+     "rest": false,
      "chord": true,
      "figure": "fusa",
      "midi": 50,
@@ -663,29 +693,13 @@
        "midi": 56
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 56,
      "string": 4,
      "fret": 6,
      "confidence": 0.497
-    },
-    {
-     "measure": 1,
-     "x": 1590,
-     "notes": [
-      {
-       "string": 5,
-       "fret": 0,
-       "midi": 45
-      }
-     ],
-     "chord": false,
-     "figure": "fusa",
-     "midi": 45,
-     "string": 5,
-     "fret": 0,
-     "confidence": 0.646
     },
     {
      "measure": 1,
@@ -697,12 +711,37 @@
        "midi": 59
       }
      ],
+     "rest": false,
      "chord": false,
      "figure": "fusa",
      "midi": 59,
      "string": 4,
      "fret": 9,
      "confidence": 0.62
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "minima",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
+    },
+    {
+     "measure": 2,
+     "x": 0,
+     "notes": [],
+     "rest": true,
+     "chord": false,
+     "figure": "seminima",
+     "midi": null,
+     "string": null,
+     "fret": null,
+     "confidence": 1.0
     },
     {
      "measure": 2,
@@ -714,22 +753,40 @@
        "midi": 49
       }
      ],
+     "rest": false,
      "chord": false,
-     "figure": "semibreve",
+     "figure": "seminima",
      "midi": 49,
      "string": 6,
      "fret": 9,
-     "confidence": 0.245
+     "confidence": 0.418
+    }
+   ],
+   "rhythms": [
+    {
+     "grid": 32,
+     "slot_value": 0.125,
+     "residual": 0.492,
+     "collisions": 22,
+     "rest_slots": 0
+    },
+    {
+     "grid": 4,
+     "slot_value": 1.0,
+     "residual": 0.209,
+     "collisions": 0,
+     "rest_slots": 3
     }
    ],
    "gate": {
     "passed": false,
-    "confidence": 0.561,
+    "confidence": 0.565,
     "findings": [
      "16 dígito(s) abaixo da confiança mínima (0.55)",
-     "compasso 1 fecha em 4.125 tempos (esperado 4)"
+     "22 nota(s) empurrada(s) na grade de 32"
     ],
-    "needs_review": true
+    "needs_review": true,
+    "rests": 2
    }
   }
  ],

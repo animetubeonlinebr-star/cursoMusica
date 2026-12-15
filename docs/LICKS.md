@@ -535,8 +535,9 @@ Gerado por `tools/apostila_licks.py` (não editar à mão). Detalhe por página 
 
 1. **Triagem** — cada página é classificada (vetorial com texto, vetorial sem texto, híbrida ou imagem) e conta os sistemas de tablatura por geometria (6 linhas regulares).
 2. **Extração** — Caminho A (texto vetorial com coordenadas) e Caminho B (render a 300 DPI, linhas por morfologia, dígitos por componentes conexos + classificador de template com voto do Tesseract). Corda pelo eixo Y, tempo pelo eixo X, compasso pelas divisórias verticais.
-3. **Reconciliação** — tab → MIDI (afinação padrão), figura rítmica pela grade do compasso (potência de 2 mais próxima de largura/espaçamento mediano).
-4. **Gate** — confiança por dígito, fechamento do compasso, coerência da grade e biomecânica (duas notas no mesmo instante com casas distantes). Compasso ambíguo fica `needs_review`.
+2b. **Leitura por VLM** (`--vlm-extract`) — para página manuscrita ou de confiança baixa, os recortes de `--crops` vão para o Gemini com *structured output* (JSON Schema) e voltam no mesmo formato intermediário; o gate é o mesmo.
+3. **Reconciliação** — tab → MIDI (afinação padrão), acordes agrupados por coluna e grade do compasso pela potência de 2 mais próxima de `largura / espaçamento mediano`. As lacunas horizontais viram **pausas** pelo complemento matemático do compasso (a lacuna de 1,5 tempo vira semínima + colcheia de pausa), então o compasso fecha por construção.
+4. **Gate** — confiança por dígito, fechamento do compasso, resíduo e colisões da grade, biomecânica (duas notas no mesmo instante com casas distantes) e mínimo de notas. Compasso ambíguo fica `needs_review`.
 
 ### 8.2 Triagem do acervo
 
@@ -569,21 +570,20 @@ Gerado por `tools/apostila_licks.py` (não editar à mão). Detalhe por página 
 
 - Apostilas processadas: **7**; páginas com tablatura: **92**.
 - Sistemas extraídos: **241** (ignorados por poucos dígitos/eventos: 114).
-- Sistemas aprovados sem revisão: **1**; confiança média dos dígitos: **0.51**.
-- Distribuição: confiança ≥ 0,85 em **2** sistemas, ≥ 0,70 em **9**.
+- Sistemas aprovados sem revisão: **0**; confiança média dos dígitos: **0.50**.
+- Distribuição: confiança ≥ 0,85 em **0** sistemas, ≥ 0,70 em **3**.
 
 ### 8.4 O que sai aproveitável
 
-| Apostila | Página | Sistema | Dígitos | Compassos | Confiança | Primeiras notas |
-|---|---|---|---|---|---|---|
-| `pdf-frases-e-harmonia-para-guitarra-fu` | 18 | 1 | 7 | 6 | 0.87 | C3 D3 A#3 C4 A#3 C4 |
+Nenhum sistema passou o gate sem revisão nesta rodada.
 
 ### 8.5 Veredito
 
 - **A geometria funciona**: os sistemas de tablatura são localizados em 92 páginas e 17 das 22 apostilas têm tablatura; o recorte de cada sistema sai limpo.
-- **A leitura ainda não**: de 241 sistemas, só 1 passou o gate sem revisão. O motivo medido é a confiança por dígito (média 0.51): template e Tesseract concordam no dígito isolado de tablatura digitada, mas divergem no dígito pequeno de digitalização ruim, e as **pausas não são detectadas** — sem pausa o compasso não fecha, e o sistema inteiro cai para `needs_review`.
+- **A leitura ainda não**: de 241 sistemas, só 0 passou o gate sem revisão. O motivo medido é a confiança por dígito (média 0.50): template e Tesseract concordam no dígito isolado de tablatura digitada, mas divergem no dígito pequeno de digitalização ruim, e as **pausas não são detectadas** — sem pausa o compasso não fecha, e o sistema inteiro cai para `needs_review`.
 - **Manuscrito está fora de alcance**: `pdf-fraseado-melodico` (141 páginas) e boa parte de `pdf-estudos`/`pdf-teoria-da-guitarra` são tablatura escrita à mão; nenhum classificador clássico lê isso de forma confiável.
-- **Caminho recomendado**: usar o que o tool já entrega — triagem + recorte de cada sistema (`--crops`) — como entrada de um modelo de visão (VLM) e manter o gate como auditoria do que volta. Enquanto isso não existe, nenhum lick de apostila entra no catálogo automaticamente.
+- **Pausas resolvidas**: o complemento do compasso tirou os achados de fechamento — os sistemas de tablatura digitada agora só são barrados por confiança de dígito, não por aritmética de compasso.
+- **Caminho para manuscrito**: `--vlm-extract` lê os recortes com o Gemini (JSON Schema) e devolve no mesmo formato; o gate audita o retorno e só aprova o que fecha. Precisa de `GEMINI_API_KEY`. Enquanto o VLM não rodar no acervo, nenhum lick de apostila entra no catálogo automaticamente.
 - **Pauta (partitura)**: o extrator **não** faz OMR da pauta; a figura rítmica vem do espaçamento na tablatura.
 
 ### 8.6 Como rodar
@@ -592,6 +592,9 @@ Gerado por `tools/apostila_licks.py` (não editar à mão). Detalhe por página 
 python3 tools/apostila_licks.py --self-test
 python3 tools/apostila_licks.py --triage            # classifica o acervo
 python3 tools/apostila_licks.py --extract apostilas/<arquivo>.pdf --pages 0-3
+python3 tools/apostila_licks.py --extract <pdf> --crops build/apostila-crops
+export GEMINI_API_KEY=...                           # leitura por VLM (manuscrito)
+python3 tools/apostila_licks.py --vlm-extract build/apostila-crops --vlm-limit 20
 python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 ```
 

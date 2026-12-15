@@ -249,6 +249,27 @@ private:
         return currentExercise != nullptr ? lickForId (currentExercise->lickId) : nullptr;
     }
 
+    // Provenance line (client request, 2026-11-17): where the phrase comes from,
+    // the apostila that backs the topic and the topic it teaches. It must read as
+    // plain fact — an original phrase of the course never looks like a
+    // transcription (docs/LICKS.md §7).
+    static juce::String provenanceLine (const Lick& lick)
+    {
+        juce::String line = juce::String::fromUTF8 ("Origem: ")
+                                + lickSourceTypeLabel (lick.sourceType);
+
+        if (lick.sourcePage > 0)
+            line << juce::String::fromUTF8 (", p. ") << lick.sourcePage;
+
+        if (lick.sourceTitle.isNotEmpty())
+            line << juce::String::fromUTF8 ("  ·  apostila: ") << lick.sourceTitle;
+
+        if (lick.subject.isNotEmpty())
+            line << juce::String::fromUTF8 ("  ·  assunto: ") << lick.subject;
+
+        return line;
+    }
+
     // Shown above the reference song. While the excerpt is not mapped, the label
     // must warn that the song illustrates the vocabulary, not the lick itself.
     static juce::String referenceLabel (const Lick& lick)
@@ -268,6 +289,7 @@ private:
         int height = 22;                                   // card title
         height += textHeight (th::type::makeFont (th::type::body, true), lick->title, width - 20);
         height += 22;                                   // guitarist line
+        height += textHeight (th::type::makeFont (th::type::caption), provenanceLine (*lick), width - 20);
         height += 26;                                   // tab line
         if (lick->referenceSong.isNotEmpty())
         {
@@ -319,6 +341,14 @@ private:
         g.drawText (juce::String::fromUTF8 ("Referência: ") + lick->guitarist
                         + juce::String::fromUTF8 ("  ·  padrão ") + lick->patternId,
                     card.removeFromTop (22), juce::Justification::centredLeft, false);
+
+        g.setColour (th::colour::textSecondary);
+        g.setFont (th::type::makeFont (th::type::caption));
+        const auto provenance = provenanceLine (*lick);
+        g.drawFittedText (provenance,
+                          card.removeFromTop (textHeight (th::type::makeFont (th::type::caption),
+                                                          provenance, card.getWidth())),
+                          juce::Justification::topLeft, 2);
 
         g.setColour (th::colour::accentAlt);
         g.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 13.0f,
