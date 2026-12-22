@@ -596,3 +596,9 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 ```
 
 <!-- apostila:end -->
+
+## 9. Licks extraídos de gravações
+
+| Lick | Fonte | Trecho | Documento |
+|---|---|---|---|
+| Erotomania (Dream Theater) | `mp3/Erotomania.mp3` + `mp3/erotomania.gp3` | 3:34 → 3:43 | [`erotomania-334-343.md`](erotomania-334-343.md) |
