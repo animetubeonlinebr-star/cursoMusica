@@ -7,26 +7,27 @@ Trecho pedido: **3:34 → 3:43** de [`mp3/Erotomania.mp3`](../../mp3/Erotomania.
 |---|---|
 | Áudio | `mp3/Erotomania.mp3` (6:44, 320 kb/s, 48 kHz) |
 | Trecho | **3:34.00 → 3:43.00** (9,0 s) |
-| Tablatura de referência | `mp3/erotomania.gp3` (Guitar Pro 3, 171 compassos, 152 BPM nominal) |
-| Compassos do trecho | **c88 a c93** (6 compassos de 4/4, ~1,62 s cada) |
+| Tablatura de referência | `mp3/erotomania.gp3` (Guitar Pro 3, 152 BPM nominal) |
+| Compassos do trecho | **c88 a c93** (6 compassos de 4/4) |
 | Afinação | E2 A2 D3 G3 B3 E4 (padrão) |
+| MIDI da tablatura | [`erotomania-334-343-lick.mid`](erotomania-334-343-lick.mid) |
 | Proveniência | `LickSourceType::guitarist` (transcrição de gravação) |
 | Status | frase de 3:41–3:43 confirmada nota a nota; compassos anteriores com alinhamento aproximado |
 
 ## 1. Tablatura — só a guitarra do lick, com a harmonia em cima
 
-Convenções:
+O que mudou nesta versão:
 
-- aparece **apenas a guitarra solista**; a guitarra-base saiu da tablatura e virou a
-  **cifra em cima de cada compasso** (com o voicing dela em parênteses, para você poder
-  tocar a harmonia e o lick juntos);
-- cada coluna = **1/32 do compasso** (as tercinas de 16 avos estão marcadas com `3`);
-- toda casa termina com pelo menos um traço, então `16` e `19` nunca se colam —
-  `16-19-16` lê-se sem ambiguidade.
+- **só a guitarra solista** — a guitarra-base saiu da tablatura e virou a cifra em cima de cada compasso (com o voicing dela ao lado, para você tocar a harmonia junto);
+- **régua de tempos** (`1 2 3 4`) acima das cordas, e cada coluna = **1/32 do compasso**;
+- **toda casa termina em traço**, então nunca aparece `1619` no lugar de `16 19`;
+- linha `g:` embaixo traz o **grau na escala de B maior** de cada nota, alinhado à coluna dela (`·` = sem nota);
+- barra `3` abaixo da pauta marca as **tercinas de 16 avos**.
 
-**compasso 88 — começa em 3:34.40 — harmonia: F#5** *(base: A9 · D11 · G11)*
+**compasso 88 · começa em 3:34.40 · harmonia F#5** *(base: A9 · D11 · G11)*
 ```text
   F#5
+  1                       2                       3                       4
 e|------------------------------------------------------------------------------------------------|
 B|------------------------------------7-----------7--9-----7--------------------------------------|
 G|------------------------------------6-----------8-----------------6-----------------------------|
@@ -34,47 +35,52 @@ D|------------------------6-----8-----------8-----------------8-----------8--6--
 A|------------------------------------------------------------------------------------4-----5-----|
 E|------------------------------------------------------------------------------------------------|
                                                  3  3     3              3  3     3
+g:························6·····7·····5·····7·····5··6·····5··7·····2·····7··6·····5··2·····b3·····
 ```
 
-**compasso 89 — começa em 3:36.02 — harmonia: B5** *(base: A2 · D4 · G4)*
+**compasso 89 · começa em 3:36.02 · harmonia B5** *(base: A2 · D4 · G4)*
 ```text
   B5
+  1                       2                       3                       4
 e|------------------------------------------------------------------------------------------------|
 B|------------------------------------------------------------------------------------------------|
 G|4-----------4-----------------------------------8-----------9-----------11----------9-----------|
 D|4-----------4-----------------------------------------------------------------------------------|
 A|------------------------------------------------------------------------------------------------|
 E|------------------------------------------------------------------------------------------------|
-
+g:1···········1···································3···········4···········5···········4············
 ```
 
-**compasso 90 — começa em 3:37.64 — harmonia: C#5** *(base: A4 · D6 · G6)*
+**compasso 90 · começa em 3:37.64 · harmonia C#5** *(base: A4 · D6 · G6)*
 ```text
   C#5
+  1                       2                       3                       4
 e|---------------------------------------------------------------------------------------------11-|
 B|------------------------------------12----------------------------------------------11-12-14----|
 G|------------------------------------------------------------------------11----13----------------|
 D|------------9-----------11----------------------------------------------------------------------|
 A|------------------------------------------------------------------------------------------------|
 E|------------------------------------------------------------------------------------------------|
-
+g:············1···········2···········1···································5·····6·····7··1··2··3···
 ```
 
-**compasso 91 — começa em 3:39.26 — harmonia: E5** *(base: A7 · D9 · G9)*
+**compasso 91 · começa em 3:39.26 · harmonia E5** *(base: A7 · D9 · G9)*
 ```text
   E5
+  1                       2                       3                       4
 e|12----------------------------------------------------------------------------------------------|
 B|------------------------14----------14----------------------12-14-12-11-------------12----------|
 G|------------------------------------------------------------------------13----11----------------|
 D|------------------------------------------------------------------------------------------------|
 A|------------------------------------------------------------------------------------------------|
 E|------------------------------------------------------------------------------------------------|
-
+g:4·······················2···········2·······················1··2··1··7··6·····5·····1············
 ```
 
-**compasso 92 — começa em 3:40.89 — harmonia: B5** *(base: A2 · D4 · G4)*
+**compasso 92 · começa em 3:40.89 · harmonia B5** *(base: A2 · D4 · G4)*
 ```text
   B5
+  1                       2                       3                       4
 e|---------------------16-19-16-------------------------------------------------------------------|
 B|------------16-19----------------19-16----------19-16-------------------------------------------|
 G|---------------------------------------18----16----------18-16----------18-16-------------------|
@@ -82,39 +88,49 @@ D|---------------------------------------------------------------18----16-------
 A|---------------------------------------------------------------------------------------18----16-|
 E|------------------------------------------------------------------------------------------------|
              3  3     3  3  3     3  3  3     3  3  3     3  3  3     3  3  3     3  3  3     3
+g:············3··5·····6··1··6·····5··3··2·····1··5··3·····2··1··6·····5··2··1·····6··5··3·····2···
 ```
 
-**compasso 93 — começa em 3:42.51 — harmonia: D5** *(base: A5 · D7 · G7)*
+**compasso 93 · começa em 3:42.51 · harmonia D5** *(base: A5 · D7 · G7)*
 ```text
   D5
+  1                       2                       3                       4
 e|------------------------------------------------------------------------------------------------|
 B|------------------------------------------------------------------------------------------------|
 G|------------------------------------------------------------------------------------------------|
 D|------------------------------------------------------------------------------------------------|
 A|17----------------------------------------------------------------------------------------------|
 E|------------------------------------------------------------------------------------------------|
-
+g:b3·······························································································
 ```
 
-## 2. Harmonia do trecho
+## 2. Harmonia e análise
 
-| compasso | começa em | cifra | voicing da base (corda · casa) |
-|---|---|---|---|
-| 88 | 3:34.40 | **F#5** | A9 · D11 · G11 |
-| 89 | 3:36.02 | **B5** | A2 · D4 · G4 |
-| 90 | 3:37.64 | **C#5** | A4 · D6 · G6 |
-| 91 | 3:39.26 | **E5** | A7 · D9 · G9 |
-| 92 | 3:40.89 | **B5** | A2 · D4 · G4 |
-| 93 | 3:42.51 | **D5** | A5 · D7 · G7 |
+| compasso | começa em | cifra | voicing da base | notas da guitarra | graus sobre a cifra |
+|---|---|---|---|---|---|
+| 88 | 3:34.40 | **F#5** | A9 · D11 · G11 | G#3 A#3 C#4 F#4 A#3 D#4 F#4 G#4 F#4 A#3 C#4 A#3 G#3 F#3 C#3 D3 | 2 3 5 1 3 6 1 2 1 3 5 3 2 1 5 b6 |
+| 89 | 3:36.02 | **B5** | A2 · D4 · G4 | F#3 B3 F#3 B3 D#4 E4 F#4 E4 | 5 1 5 1 3 4 5 4 |
+| 90 | 3:37.64 | **C#5** | A4 · D6 · G6 | B3 C#4 B4 F#4 G#4 A#4 B4 C#5 D#5 | b7 1 b7 4 5 6 b7 1 2 |
+| 91 | 3:39.26 | **E5** | A7 · D9 · G9 | E5 C#5 C#5 B4 C#5 B4 A#4 G#4 F#4 B4 | 1 6 6 5 6 5 b5 3 2 5 |
+| 92 | 3:40.89 | **B5** | A2 · D4 · G4 | D#5 F#5 G#5 B5 G#5 F#5 D#5 C#5 B4 F#5 D#5 C#5 B4 G#4 F#4 C#5 B4 G#4 F#4 D#4 C#4 | 3 5 6 1 6 5 3 2 1 5 3 2 1 6 5 2 1 6 5 3 2 |
+| 93 | 3:42.51 | **D5** | A5 · D7 · G7 | D4 | 1 |
 
-O trecho está em **B maior / G# menor** (B C# D# E F# G# A#). A sequência de cifras é
-`F# – B – C# – E – B – D`: V–I–ii–IV–I–bIII. A frase do compasso 92 (F#5 G#5 B5 G#5
-F#5 D#5 C#5 B4) é o arpejo **B6** (3ª, 5ª, 6ª e 8ª) — cai inteirinha sobre o B5, e
-também funciona sobre o F# (a 5ª do próprio acorde).
+O trecho está em **B maior / G# menor** (B C# D# E F# G# A#). Sequência de cifras:
+`F# – B – C# – E – B – D` (V–I–ii–IV–I–bIII).
 
-## 3. Como o trecho foi localizado no arquivo
+- O primeiro compasso (F#) é uma linha por graus conjuntos da escala (`6 7 2 5 7 3 5 6 5 7 2 7 6 5`), terminando na descida `2 b3` que já puxa o B do compasso seguinte.
+- Os compassos de **B** e **C#** são arpejos: no de C# a mão fica na região 9–14 e a frase sobe até a 2ª (`D#5`).
+- O **compasso 92 (B)** é o clímax: arpejo **B6** em tercinas (`3 5 6 1 6 5 3 2 1`), depois `5 3 2 1 6 5` (descida) e fecha `2 1 6 5 3 2` caindo para o `D` do último compasso.
 
-O `.gp3` usa **152 BPM fixos**, mas a gravação tem mudanças de andamento — a
+## 3. Áudio da tablatura
+
+[`erotomania-334-343-lick.mid`](erotomania-334-343-lick.mid) — 6 compassos, 152 BPM,
+só a guitarra do lick. Abra no Guitar Pro, no Reaper (com um VST de guitarra) ou em
+qualquer player MIDI, toque junto com 3:34–3:43 do mp3 e compare frase por frase.
+
+## 4. Conferência do alinhamento (áudio × `.gp3`)
+
+O `.gp3` usa **152 BPM fixos** e a gravação tem mudanças de andamento, então a
 correspondência não é `segundo = compasso × duração`. O alinhamento foi ancorado na
 frase final, inconfundível, e estendido para trás com o compasso medido no áudio
 (~1,62 s):
@@ -124,8 +140,7 @@ frase final, inconfundível, e estendido para trás com o compasso medido no áu
 gp3  compasso 92  : D#5 F#5 G#5 B5 G#5 F#5 D#5 C#5 B4 | F#5 D#5 C#5 B4 G#4 F#4 | C#5 B4 G#4 F#4 D#4 C#4
 ```
 
-A mesma frase, com a mesma digitação (2ª corda 16/19, 1ª corda 16/19). Conferência
-compasso a compasso por semelhança de croma com o áudio:
+Semelhança de croma entre cada compasso do áudio e o compasso correspondente do arquivo:
 
 | compasso | começa em | hipótese escolhida | vizinha |
 |---|---|---|---|
@@ -135,12 +150,10 @@ compasso a compasso por semelhança de croma com o áudio:
 | 91 | 3:39.26 | 0,75 | 0,21 |
 | 92 | 3:40.89 | 0,68 | **0,82** |
 
-O compasso 92 — o único verificado nota a nota — é também o de maior pontuação.
-
-## 4. O que a extração direta do áudio ouviu (conferência independente)
+## 5. Extração direta do áudio (conferência independente)
 
 Sem usar o `.gp3`: separação de fontes (`demucs htdemucs_6s`), passa-alta em 380 Hz e
-saliência harmônica por ataque. A linha mais aguda saiu como:
+saliência harmônica por ataque resultam na linha mais aguda:
 
 | tempo | nota | corda / casa | confiança |
 |---|---|---|---|
@@ -188,12 +201,12 @@ saliência harmônica por ataque. A linha mais aguda saiu como:
 | 3:42.81 | `D5` | 3ª / 15 | 1.95 |
 
 Confiança = saliência da nota vencedora ÷ média das candidatas na janela do ataque
-(acima de ~2,2 é sólida). O filtro de 380 Hz deixa de fora o registro grave, por isso o
-compasso 88 (notas em torno de B3/F#3, 185–247 Hz) aparece de forma esparsa aqui.
+(acima de ~2,2 é sólida). O filtro de 380 Hz deixa o registro grave de fora — por isso
+o compasso 88 (notas em torno de B3/F#3, 185–247 Hz) aparece esparso aqui.
 
 ![notas transcritas sobre o espectrograma](img/erotomania-334-343-overlay.png)
 
-## 5. Limites
+## 6. Limites
 
 - A tablatura vem do `.gp3` da pasta; o trabalho aqui foi **localizar o trecho e conferir
   contra o áudio**. Nos compassos 88–90 o alinhamento pode estar deslocado em um
@@ -202,13 +215,14 @@ compasso 88 (notas em torno de B3/F#3, 185–247 Hz) aparece de forma esparsa aq
   guitarras, acordes nem harmônicos.
 - `tools/extract_lick.py` **não alinha este par automaticamente**: ele busca offset de
   0–30 s e razão de tempo ±2% em torno do BPM do Guitar Pro, e aqui a defasagem entre
-  `.gp3` e gravação passa de um minuto. Resultado: trecho de 2 s com 0% de altura
-  conferida. Melhoria anotada: busca de offset longa + ancoragem por frase.
+  `.gp3` e gravação passa de um minuto (resultado: trecho de 2 s com 0% de altura
+  conferida). Melhoria anotada: busca de offset longa + ancoragem por frase.
 
-## 6. Como conferir
+## 7. Como conferir
 
-1. Abra `mp3/Erotomania.mp3` em **3:34**.
-2. Toque a cifra de cada compasso (voicing da coluna da direita) e o lick por cima.
-3. O trecho termina na tercina descendente do compasso 92 (F#5 G#5 B5 G#5 F#5 D#5 C#5 B4).
-4. Se a divisão dos compassos iniciais não casar, o deslocamento é de um compasso — me
+1. Abra `mp3/Erotomania.mp3` em **3:34** e ouça até 3:43.
+2. Toque a cifra de cada compasso (coluna "voicing da base") e o lick por cima.
+3. Ouça o MIDI e compare com o áudio: as frases têm de cair nos mesmos tempos.
+4. O trecho termina na tercina descendente do compasso 92 (F#5 G#5 B5 G#5 F#5 D#5 C#5 B4).
+5. Se a divisão dos compassos iniciais não casar, o deslocamento é de um compasso — me
    diga e eu reancoro.
