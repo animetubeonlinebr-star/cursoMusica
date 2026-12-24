@@ -235,6 +235,32 @@
     "data": "docs/licks/lk-real-06.json"
    },
    "status": "alinhado por croma (0,767)"
+  },
+  {
+   "id": "LK-REAL-07",
+   "artist": "John Petrucci",
+   "song": "Glasgow Kiss",
+   "album": "Suspended Animation",
+   "year": 2005,
+   "excerpt": {
+    "start": "4:04",
+    "end": "4:14",
+    "seconds": [
+     243.48,
+     253.91
+    ]
+   },
+   "bpm": 207,
+   "meter": "12/8",
+   "bars": "c158-c164",
+   "sources": {
+    "audio": "mp3/Glasgow Kiss.mp3",
+    "score": "mp3/glasgow_kiss.gp3",
+    "midi": "docs/licks/glasgow-kiss-404-414-lick.mid",
+    "document": "docs/licks/glasgow-kiss-404-414.md",
+    "data": "docs/licks/lk-real-07.json"
+   },
+   "status": "transcrito da partitura; mp3 do repositorio e de outra versao (7:48 x 5:23)"
   }
  ]
 }

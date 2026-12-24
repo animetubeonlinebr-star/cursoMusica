@@ -463,6 +463,53 @@ MIDI: [`licks/another-day-311-316-lick.mid`](licks/another-day-311-316-lick.mid)
 - **Registrado por / data:** openhands (agente) · 2026-11-17
 - **Pendência de catálogo:** escolher módulo/tópico e exercício que absorvem o lick.
 
+### LK-REAL-07 — Corredor de legato sobre `E – E – A – A | E – F# – F# – D` (Glasgow Kiss)
+
+> **Lick de artista de referência.** Transcrito de `mp3/glasgow_kiss.gp3`
+> (a versão de estúdio). O mp3 do repositório é uma versão mais longa, então **não** houve
+> conferência nota a nota — ver §4 do documento.
+> Detalhe em [`licks/glasgow-kiss-404-414.md`](licks/glasgow-kiss-404-414.md);
+> dados em [`licks/lk-real-07.json`](licks/lk-real-07.json).
+
+- **Guitarrista / música:** John Petrucci — "Glasgow Kiss" (*Suspended Animation*, 2005)
+- **Trecho:** **4:04 a 4:14** → **c158 a c164** (12/8), de 4:03,48 a 4:15,65
+- **Baixo por tempo:** E–E–A–A · E–F#–F#–D (alternando a cada dois compassos)
+- **Sonoridade / intenção:** é o lick de **legato** de Petrucci — o corredor do c159 desce
+  todas as cordas em pull-offs, com hammer-ons na subida do c158, "pull-off para corda solta"
+  no c161 (`9p 0`) e dois bends de meio tom (c160 e c164) como respiração.
+- **Articulações (do `.gp3`):** **13 hammer-ons**, **23 pull-offs**, **4 slides**, **2 bends**
+- **BPM de referência:** **207 BPM** (semínima) em 12/8
+- **Pattern do curso:** a definir (`PTN-M-SCALE` no corredor de legato)
+- **Apostila de origem:** — (transcrição de partitura, 2026-11-17)
+- **Status:** **transcrito**; áudio do repositório é de outra versão (7:48 × 5:23)
+
+```text
+  E                                   E                                   A                                   A
+  1                                   2                                   3                                   4
+e|------------------------------------------------------------------------------------------------------------------------------------------------|
+B|------------------------------------------------------------------------------------------------------------------------------------------------|
+G|------------------------------------------------------------------------------------------------------------------------------11h---13h---14----|
+D|------------------------------------11----------14----------11----------12p---------11----------------------11h---12h---14----------------------|
+A|12s---------11h---------12----------------------------------------------------------------------14----------------------------------------------|
+E|------------------------------------------------------------------------------------------------------------------------------------------------|
+g:4...........3...........4...........6...........1...........6...........4...........3...........2...........3.....4.....5.....6.....7.....1.....
+
+  E                                   F#                                  F#                                  D
+  1                                   2                                   3                                   4
+e|------------------------------------------------------------------------------------------------------------------------------------------------|
+B|12h---14h15p---14p12----------------------------------------------------------------------------------------------------------------------------|
+G|------------------------14p---13p---11----------------------------------------------------------------------------------------------------------|
+D|------------------------------------------14p---12p---11h---12h---14p---12p11-------------------------------------------------------------------|
+A|---------------------------------------------------------------------------------14p12p11-------------------------------------------------------|
+E|---------------------------------------------------------------------------------------------14p12p---10----12h---14p---12p---10s---9s----7-----|
+g:5.....6..b7....6..5.....4.....3.....1.....b7....b6....5.....b6....b7....b6.5.....4..b3.2.....1..b7....b6....2.....3.....2.....1.....7.....6.....
+```
+
+MIDI: [`licks/glasgow-kiss-404-414-lick.mid`](licks/glasgow-kiss-404-414-lick.mid)
+
+- **Registrado por / data:** openhands (agente) · 2026-11-17
+- **Pendência de catálogo:** escolher módulo/tópico e exercício que absorvem o lick.
+
 ## 4.1 Licks de artista de referência
 
 Categoria **separada** dos licks do curso. Um lick de artista é a frase **real do disco**,
@@ -478,6 +525,7 @@ início e fim**, **fonte** (áudio e, quando existir, a partitura), **verificaç
 | `LK-REAL-02` | Guthrie Govan — "Wonderful Slippery Thing" | 0:25 – 0:31 | 96 BPM, 4/4 | bruto — 78% de aderência; divergências listadas abaixo | registro em §4 | [`lk-real-01-02.json`](licks/lk-real-01-02.json) |
 | `LK-REAL-03` | John Petrucci — "Erotomania" (*Awake*, 1994) | 3:34 – 3:43 | 152 BPM, 4/4 | verificado no trecho final (frase do compasso 92 nota a nota; croma 0,82) | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) | [`lk-real-03.json`](licks/lk-real-03.json) |
 | `LK-REAL-05` | John Petrucci — "Barstool Warrior" (*Distance over Time*, 2019) | 4:49 – 4:59 | 156 BPM, 6/4 | **verificado no áudio** (saliência 0,73 contra 0,29–0,38) | [`licks/barstool-warrior-449-459.md`](licks/barstool-warrior-449-459.md) | [`lk-real-05.json`](licks/lk-real-05.json) |
+| `LK-REAL-07` | John Petrucci — "Glasgow Kiss" (*Suspended Animation*, 2005) | 4:04 – 4:14 | 207 BPM, 12/8 | **transcrito da partitura**; mp3 do repositório é outra versão | [`licks/glasgow-kiss-404-414.md`](licks/glasgow-kiss-404-414.md) | [`lk-real-07.json`](licks/lk-real-07.json) |
 | `LK-REAL-06` | John Petrucci — "Another Day" (*Images and Words*, 1992) | 3:11 – 3:16 | 69,4 BPM, 4/4 | **alinhado por croma** (0,767) com andamento medido | [`licks/another-day-311-316.md`](licks/another-day-311-316.md) | [`lk-real-06.json`](licks/lk-real-06.json) |
 | `LK-REAL-04` | John Petrucci — "This Is the Life" (*The Astonishing*, 2016) | 4:50 – 4:54 | 77 BPM, 6/8 | **verificado no áudio** (saliência média 0,73 contra 0,19–0,29 dos controles) | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) | [`lk-real-04.json`](licks/lk-real-04.json) |
 
@@ -949,5 +997,6 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 |---|---|---|---|---|
 | `LK-REAL-05` | Barstool Warrior (Dream Theater) | `mp3/Barstool Warrior - Dream Theater.mp3` + `mp3/barstool_warrior.gp5` | 4:49 → 4:59 | [`licks/barstool-warrior-449-459.md`](licks/barstool-warrior-449-459.md) |
 | `LK-REAL-04` | This Is the Life (Dream Theater) | `mp3/This Is the Life.mp3` + `mp3/This Is The Life.gp5` | 4:50 → 4:54 | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) |
+| `LK-REAL-07` | Glasgow Kiss (John Petrucci) | `mp3/Glasgow Kiss.mp3` + `mp3/glasgow_kiss.gp3` | 4:04 → 4:14 | [`licks/glasgow-kiss-404-414.md`](licks/glasgow-kiss-404-414.md) |
 | `LK-REAL-06` | Another Day (Dream Theater) | `mp3/Another Day - Dream Theater.mp3` + `mp3/another-day-88265445.gp3` | 3:11 → 3:16 | [`licks/another-day-311-316.md`](licks/another-day-311-316.md) |
 | `LK-REAL-03` | Erotomania (Dream Theater) | `mp3/Erotomania.mp3` + `mp3/erotomania.gp3` | 3:34 → 3:43 | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) |
