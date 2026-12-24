@@ -16,6 +16,7 @@ fica soando até ~4:54,3 — o fim pedido.
 | Afinação | E2 A2 D3 G3 B3 E4 (padrão) |
 | MIDI da tablatura | [`this-is-the-life-450-454-lick.mid`](this-is-the-life-450-454-lick.mid) |
 | Registro no catálogo | **`LK-REAL-04`** (lick de artista de referência — `docs/LICKS.md` §4) |
+| Articulações | **nenhuma** no compasso 100; o `E5` de chegada tem **vibrato** (`~`) |
 | Status | **verificado no áudio** (saliencia relativa média **0.73**) |
 
 ## 1. Tablatura — só a guitarra do solo, com a harmonia em cima
@@ -48,13 +49,17 @@ g:b3.2..1..b7.5..4..5..2..1..b7.2..b7.6..5..4..2..6..3..1..7..b2.4..b2.1..
   E
   1           2           3           4           5           6
 e|------------------------------------------------------------------------|
-B|17----------------------------------------------------------------------|
+B|17~---------------------------------------------------------------------|
 G|------------------------------------------------------------------------|
 D|------------------------------------------------------------------------|
 A|------------------------------------------------------------------------|
 E|------------------------------------------------------------------------|
 g:1.......................................................................
 ```
+
+As articulações vêm dos **flags do próprio `.gp5`**: no compasso 100 **não há nenhuma** — as
+24 semicolcheas são todas palhetadas (sem bend, sem ligado) — e o único flag do trecho é o
+**vibrato** do `E5` de chegada (`17~`).
 
 O resto do compasso 101 (depois do E5) é outra frase — sextinas `E5 A4 E4 B4 D5 G4` e
 tercinas `D4 A4 B4` — e fica **fora** do trecho pedido.

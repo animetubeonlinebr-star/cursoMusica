@@ -71,7 +71,7 @@
  ],
  "tab_lines": {
   "c100": "  A                                               G           F#\n  1           2           3           4           5           6\ne|------------------12----------19-15-------------24-19----------19-------|\nB|13-12-10-------------12-------------19-17-------------20-19-20----20-19-|\nG|---------12-9-----------14-12-------------19-16-------------------------|\nD|---------------12-------------------------------------------------------|\nA|------------------------------------------------------------------------|\nE|------------------------------------------------------------------------|\ng:b3.2..1..b7.5..4..5..2..1..b7.2..b7.6..5..4..2..6..3..1..7..b2.4..b2.1..",
-  "c101": "  E\n  1           2           3           4           5           6\ne|------------------------------------------------------------------------|\nB|17----------------------------------------------------------------------|\nG|------------------------------------------------------------------------|\nD|------------------------------------------------------------------------|\nA|------------------------------------------------------------------------|\nE|------------------------------------------------------------------------|\ng:1......................................................................."
+  "c101": "  E\n  1           2           3           4           5           6\ne|------------------------------------------------------------------------|\nB|17~---------------------------------------------------------------------|\nG|------------------------------------------------------------------------|\nD|------------------------------------------------------------------------|\nA|------------------------------------------------------------------------|\nE|------------------------------------------------------------------------|\ng:1......................................................................."
  },
  "notes": [
   {
@@ -85,7 +85,9 @@
    "degree_chord": "b3",
    "time_s": 290.84,
    "time": "4:50.84",
-   "rel_salience": 0.92
+   "rel_salience": 0.92,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -98,7 +100,9 @@
    "degree_chord": "2",
    "time_s": 290.938,
    "time": "4:50.94",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -111,7 +115,9 @@
    "degree_chord": "1",
    "time_s": 291.035,
    "time": "4:51.03",
-   "rel_salience": 0.88
+   "rel_salience": 0.88,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -124,7 +130,9 @@
    "degree_chord": "b7",
    "time_s": 291.132,
    "time": "4:51.13",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -137,7 +145,9 @@
    "degree_chord": "5",
    "time_s": 291.23,
    "time": "4:51.23",
-   "rel_salience": 0.72
+   "rel_salience": 0.72,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -150,7 +160,9 @@
    "degree_chord": "4",
    "time_s": 291.327,
    "time": "4:51.33",
-   "rel_salience": 0.87
+   "rel_salience": 0.87,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -163,7 +175,9 @@
    "degree_chord": "5",
    "time_s": 291.425,
    "time": "4:51.42",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -176,7 +190,9 @@
    "degree_chord": "2",
    "time_s": 291.522,
    "time": "4:51.52",
-   "rel_salience": 0.72
+   "rel_salience": 0.72,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -189,7 +205,9 @@
    "degree_chord": "1",
    "time_s": 291.62,
    "time": "4:51.62",
-   "rel_salience": 0.97
+   "rel_salience": 0.97,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -202,7 +220,9 @@
    "degree_chord": "b7",
    "time_s": 291.717,
    "time": "4:51.72",
-   "rel_salience": 0.88
+   "rel_salience": 0.88,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -215,7 +235,9 @@
    "degree_chord": "2",
    "time_s": 291.815,
    "time": "4:51.81",
-   "rel_salience": 0.39
+   "rel_salience": 0.39,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -228,7 +250,9 @@
    "degree_chord": "b7",
    "time_s": 291.912,
    "time": "4:51.91",
-   "rel_salience": 0.8
+   "rel_salience": 0.8,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -241,7 +265,9 @@
    "degree_chord": "6",
    "time_s": 292.01,
    "time": "4:52.01",
-   "rel_salience": 0.1
+   "rel_salience": 0.1,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -254,7 +280,9 @@
    "degree_chord": "5",
    "time_s": 292.107,
    "time": "4:52.11",
-   "rel_salience": 0.51
+   "rel_salience": 0.51,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -267,7 +295,9 @@
    "degree_chord": "4",
    "time_s": 292.205,
    "time": "4:52.20",
-   "rel_salience": 0.09
+   "rel_salience": 0.09,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -280,7 +310,9 @@
    "degree_chord": "2",
    "time_s": 292.302,
    "time": "4:52.30",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -293,7 +325,9 @@
    "degree_chord": "6",
    "time_s": 292.4,
    "time": "4:52.40",
-   "rel_salience": 0.35
+   "rel_salience": 0.35,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -306,7 +340,9 @@
    "degree_chord": "3",
    "time_s": 292.498,
    "time": "4:52.50",
-   "rel_salience": 0.7
+   "rel_salience": 0.7,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -319,7 +355,9 @@
    "degree_chord": "1",
    "time_s": 292.595,
    "time": "4:52.59",
-   "rel_salience": 0.8
+   "rel_salience": 0.8,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -332,7 +370,9 @@
    "degree_chord": "7",
    "time_s": 292.692,
    "time": "4:52.69",
-   "rel_salience": 0.73
+   "rel_salience": 0.73,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -345,7 +385,9 @@
    "degree_chord": "b2",
    "time_s": 292.79,
    "time": "4:52.79",
-   "rel_salience": 0.9
+   "rel_salience": 0.9,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -358,7 +400,9 @@
    "degree_chord": "4",
    "time_s": 292.887,
    "time": "4:52.89",
-   "rel_salience": 0.68
+   "rel_salience": 0.68,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -371,7 +415,9 @@
    "degree_chord": "b2",
    "time_s": 292.985,
    "time": "4:52.98",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 100,
@@ -384,7 +430,9 @@
    "degree_chord": "1",
    "time_s": 293.082,
    "time": "4:53.08",
-   "rel_salience": 1.0
+   "rel_salience": 1.0,
+   "articulation": "",
+   "articulation_detail": ""
   },
   {
    "measure": 101,
@@ -397,7 +445,9 @@
    "degree_chord": "1",
    "time_s": 290.84,
    "time": "4:50.84",
-   "rel_salience": 0.33
+   "rel_salience": 0.33,
+   "articulation": "~",
+   "articulation_detail": ""
   }
  ],
  "midi_sequence": [
@@ -448,5 +498,23 @@
   "registered_at": "2026-11-17",
   "status": "verificado no áudio",
   "catalog_pending": "escolher módulo/tópico e exercício que absorvem o lick"
+ },
+ "articulations": {
+  "fonte": "flags do proprio .gp5 (NoteEffect: bend/hammer/vibrato/slides)",
+  "legenda": {
+   "b": "bend",
+   "h": "hammer-on",
+   "p": "pull-off",
+   "~": "vibrato",
+   "s": "slide"
+  },
+  "total": {
+   "bends": 0,
+   "hammer_ons": 0,
+   "pull_offs": 0,
+   "vibrato": 1,
+   "slides": 0
+  },
+  "nota": "o compasso 100 nao tem nenhuma articulacao no .gp5 (24 semicolcheas palhetadas); o unico flag do trecho esta no E5 de chegada (compasso 101), que tem vibrato. As slides do compasso 101 (A4, B4, G4) ficam fora do trecho."
  }
 }

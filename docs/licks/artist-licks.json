@@ -209,6 +209,32 @@
     },
     "pendencia": null
    }
+  },
+  {
+   "id": "LK-REAL-06",
+   "artist": "John Petrucci (Dream Theater)",
+   "song": "Another Day",
+   "album": "Images and Words",
+   "year": 1992,
+   "excerpt": {
+    "start": "3:11",
+    "end": "3:16",
+    "seconds": [
+     190.24,
+     197.16
+    ]
+   },
+   "bpm": 69.4,
+   "meter": "4/4",
+   "bars": "c58-c59",
+   "sources": {
+    "audio": "mp3/Another Day - Dream Theater.mp3",
+    "score": "mp3/another-day-88265445.gp3",
+    "midi": "docs/licks/another-day-311-316-lick.mid",
+    "document": "docs/licks/another-day-311-316.md",
+    "data": "docs/licks/lk-real-06.json"
+   },
+   "status": "alinhado por croma (0,767)"
   }
  ]
 }
