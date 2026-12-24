@@ -173,17 +173,17 @@
    "year": 2019,
    "excerpt": {
     "start": "4:49.00",
-    "end": "4:50.00",
+    "end": "4:59.00",
     "seconds": [
      289.0,
-     290.0
+     299.0
     ]
    },
    "sources": {
     "audio": "mp3/Barstool Warrior - Dream Theater.mp3",
     "score": "mp3/barstool_warrior.gp5",
-    "midi": "docs/licks/barstool-warrior-449-450-lick.mid",
-    "document": "docs/licks/barstool-warrior-449-450.md",
+    "midi": "docs/licks/barstool-warrior-449-459-lick.mid",
+    "document": "docs/licks/barstool-warrior-449-459.md",
     "data": "docs/licks/lk-real-05.json"
    },
    "musical": {
@@ -191,12 +191,16 @@
     "bpm": 156,
     "meter": "6/4",
     "progression": [
-     "Gm"
+     "Gm",
+     "Eb",
+     "F",
+     "F",
+     "G"
     ]
    },
    "verification": {
     "status": "verificado no áudio",
-    "metodo": "saliência harmônica do compasso 159 medida no áudio",
+    "metodo": "saliência harmônica do compasso 159 medida no áudio; demais compassos pelo andamento medido",
     "mean_relative_salience": 0.725,
     "controls": {
      "deslocado -1 compasso": 0.31,
