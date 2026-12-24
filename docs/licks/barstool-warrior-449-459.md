@@ -18,21 +18,17 @@ Trecho: **4:49 → 4:59** de
 
 ## 1. Tablatura — só a guitarra do solo, com a harmonia e as articulações
 
-As articulações vêm dos **flags do próprio `.gp5`** (não são interpretação): a tablatura já
-traz as letras.
+As articulações vêm dos **flags do próprio `.gp5`** (não são interpretação).
 
 | marca | significado |
 |---|---|
-| **`b`** | bend — a quantidade vem na linha `a:` logo abaixo (em **semitons**) e o `r` indica que a corda **volta** à nota original |
+| **`b`** | bend (a nota é bendida; a quantidade de cada um está na tabela do §3) |
 | **`h`** | hammer-on (a nota seguinte é martelada, sem palhetada) |
 | **`p`** | pull-off (a nota seguinte é puxada, sem palhetada) |
 | **`~`** | vibrato |
-| `a:` | `+2` = bend de **um tom** (2 semitons) · `+1` = **meio tom** · `+1r` = meio tom **com retorno** |
 
-```text
-LEGENDA:  b = bend   h = hammer-on   p = pull-off   ~ = vibrato
-          a: = quantidade do bend em semitons (+2 = 1 tom, +1 = meio tom, r = volta)
-```
+Todos os bends deste trecho são de **um tom**, menos o `C5` do compasso 159, que é de
+**meio tom com retorno** (ver a linha dele no §3).
 
 **compasso 159 · Gm · começa em 4:49.31**
 ```text
@@ -44,7 +40,6 @@ G|------------------------------------------------------------17b---15----|
 D|---------------------------------------------------------------------17-|
 A|------------------------------------------------------------------------|
 E|------------------------------------------------------------------------|
-a:....................................+2......................+1r.........
 g:b3..................................b7..........1.....b7.5..4.....b3.1..
 ```
 
@@ -58,7 +53,6 @@ G|15~---------------------17----15----17b---------------------17b------15-|
 D|------------------------------------------------------------------------|
 A|------------------------------------------------------------------------|
 E|------------------------------------------------------------------------|
-a:....................................+2......................+2r.........
 g:5.......................6.....5.....6...........7.....1.....6........5..
 ```
 
@@ -72,7 +66,6 @@ G|17~---------------------------------------15----17----------------------------
 D|---------------------------------15h17----------------------------------------------------------|
 A|------------------------------------------------------------------------------------------------|
 E|------------------------------------------------------------------------------------------------|
-a:...............................................................+2...............................
 g:5................................1..2.....4.....5........6.....1........2........3.....2..3..2..
 ```
 
@@ -86,7 +79,6 @@ G|------------------------------------------------------------------------|
 D|------------------------------------------------------------------------|
 A|------------------------------------------------------------------------|
 E|------------------------------------------------------------------------|
-a:....................................+2..........+2..........+2..........
 g:1.....2.....3.....4.....5.....4.....5...........5...........5...........
 ```
 
@@ -107,15 +99,15 @@ g:b3....1.................................................................
 
 | compasso | tempo | cifra | baixo | o que a guitarra faz |
 |---|---|---|---|---|
-| 159 | 4:49,31 | **Gm** | G1 | ataca `A#5` (terça menor) e desce `F5` **com bend de um tom** (`18b`), `G5 F5 D5`, `C5` **com bend de meio tom e retorno** (`17b`, `+1r`), `A#4 G4` |
-| 160 | 4:51,61 | **Eb** | D#1 | `A#4` **com vibrato** (`15~`), `C5 A#4 C5` **com bend de um tom** (`17b`), `D5 D#5`, `C5` **com bend de um tom e retorno** (`17b`, `+2r`), `A#4` |
-| 161 | 4:53,92 | **F** | F1 | `C5` **com vibrato** (`17~`), **hammer-on** `F4→G4` (`15h17`), `A#4 C5 D5`, `F5` **com bend de um tom** (`18b`), `G5 A5` e **hammer-on + pull-off** `G5→A5→G5` (`15h17p15`) |
-| 162 | 4:56,22 | **F** | F1 | clímax: `F5 G5 A5 A#5 C6` e três `C6` **cada um com bend de um tom** (`20b`), sustentados |
+| 159 | 4:49,31 | **Gm** | G1 | ataca `A#5` (terça menor) e desce `F5` **com bend** (`18b`), `G5 F5 D5`, `C5` **com bend de meio tom e retorno** (`17b`), `A#4 G4` |
+| 160 | 4:51,61 | **Eb** | D#1 | `A#4` **com vibrato** (`15~`), `C5 A#4 C5` **com bend** (`17b`), `D5 D#5`, `C5` **com bend e retorno** (`17b`), `A#4` |
+| 161 | 4:53,92 | **F** | F1 | `C5` **com vibrato** (`17~`), **hammer-on** `F4→G4` (`15h17`), `A#4 C5 D5`, `F5` **com bend** (`18b`), `G5 A5` e **hammer-on + pull-off** `G5→A5→G5` (`15h17p15`) |
+| 162 | 4:56,22 | **F** | F1 | clímax: `F5 G5 A5 A#5 C6` e três `C6` **cada um com bend** (`20b`), sustentados |
 | 163 | 4:58,53 | **G** | G1 | `A#5` (terça menor de G) cai para `G5` **com vibrato** (`20~`) — a chegada |
 
 O desenho é sempre o mesmo: **nota longa com bend/vibrato → descida em graus conjuntos →
-subida por arpejo**. O bend é a assinatura do trecho: são **8 bends**, todos de **um tom**
-(menos o `C5` do c159, de meio tom com retorno) e **3 ligados** (`h`/`p`).
+subida por arpejo**. São **8 bends** (sete de um tom, um de meio tom com retorno) e
+**3 ligados** (`h`/`p`) em cinco compassos.
 
 ## 3. Articulações do arquivo (todas as 14)
 
@@ -200,11 +192,11 @@ MIDI (o app toca e cobra esta sequência): `82 77 79 77 74 72 70 67 70 72 70 72 
 
 ## 6. Limites
 
-- Os bends são **escritos na tablatura como altura original + `b`**, com a quantidade na linha
-  `a:` — a curva exata (em quartos de tom, ponto a ponto) está no `lk-real-05.json`, campo
+- A tablatura traz a **altura escrita** + a letra da articulação. A quantidade de cada bend
+  (em quartos de tom, ponto a ponto da curva) está no `lk-real-05.json`, em
   `notes[].articulation_detail`, extraída de `NoteEffect.bend.points` do `.gp5`.
-- O MIDI leva as **alturas escritas** (sem o bend): ele serve para conferir ritmo e posições,
-  não a afinação final das notas bendidas.
+- O MIDI leva as **alturas escritas** (sem o desenho do bend): serve para conferir ritmo e
+  posições, não a afinação final das notas bendidas.
 - O **c161** está em grade de 1/32 (tem sextinas e tercinas); os outros em 1/16.
 - O trecho termina no meio do compasso 163 (a janela pedida vai até 4:59).
 
