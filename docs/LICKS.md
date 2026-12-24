@@ -404,6 +404,7 @@ início e fim**, **fonte** (áudio e, quando existir, a partitura), **verificaç
 | `LK-REAL-01` | Guthrie Govan — "Wonderful Slippery Thing" (*Erotic Cakes*, 2006) | 0:04 – 0:06 | 96 BPM, 4/4 | bruto — 68,8% de aderência; divergências listadas abaixo | registro em §4 | [`lick-audio.json`](licks/lick-audio.json) |
 | `LK-REAL-02` | Guthrie Govan — "Wonderful Slippery Thing" | 0:25 – 0:31 | 96 BPM, 4/4 | bruto — 78% de aderência; divergências listadas abaixo | registro em §4 | [`lk-real-01-02.json`](licks/lk-real-01-02.json) |
 | `LK-REAL-03` | John Petrucci — "Erotomania" (*Awake*, 1994) | 3:34 – 3:43 | 152 BPM, 4/4 | verificado no trecho final (frase do compasso 92 nota a nota; croma 0,82) | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) | [`lk-real-03.json`](licks/lk-real-03.json) |
+| `LK-REAL-05` | John Petrucci — "Barstool Warrior" (*Distance over Time*, 2019) | 4:49 – 4:50 | 156 BPM, 6/4 | **verificado no áudio** (saliência 0,73 contra 0,29–0,38) | [`licks/barstool-warrior-449-450.md`](licks/barstool-warrior-449-450.md) | [`lk-real-05.json`](licks/lk-real-05.json) |
 | `LK-REAL-04` | John Petrucci — "This Is the Life" (*The Astonishing*, 2016) | 4:50 – 4:54 | 77 BPM, 6/8 | **verificado no áudio** (saliência média 0,73 contra 0,19–0,29 dos controles) | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) | [`lk-real-04.json`](licks/lk-real-04.json) |
 
 O que ainda falta em cada um:
@@ -412,6 +413,43 @@ O que ainda falta em cada um:
   gravação toca (as divergências estão medidas em §4) e medir o BPM no áudio.
 - `LK-REAL-03` — conferir se os compassos 88–90 estão deslocados em um compasso.
 - `LK-REAL-04` — nada na transcrição; falta só escolher o módulo/tópico que o absorve.
+
+### LK-REAL-05 — `A#5` longo (bend) resolvendo em Gm7 (Barstool Warrior)
+
+> **Lick de artista de referência.** Trecho do disco, conferido contra
+> `mp3/Barstool Warrior - Dream Theater.mp3` e `mp3/barstool_warrior.gp5`.
+> Detalhe em [`licks/barstool-warrior-449-450.md`](licks/barstool-warrior-449-450.md);
+> dados em [`licks/lk-real-05.json`](licks/lk-real-05.json).
+
+- **Guitarrista / música:** John Petrucci (Dream Theater) — "Barstool Warrior" (*Distance over Time*, 2019)
+- **Trecho:** **4:49 a 4:50** → **compasso 159** (6/4), que vai de **4:49,31** a 4:51,61
+- **Sonoridade / intenção:** `Gm7` — o `A#5` (terça menor) é atacado e sustentado com
+  vibrato, desce para `F5` (sétima), toca `G5` (fundamental) e cai `D5 – C5 – A#4 – G4`
+  (5ª, 4ª, 3ª, 1ª), fechando na tônica.
+- **Base do exercício:** `Gm` (baixo G1; teclado A#4 + G4)
+- **BPM de referência:** **156 BPM** em 6/4 (compasso = 2,30 s, medido)
+- **Pattern do curso:** a definir (candidato: `PTN-M-SCALE` — frase de escala em Gm com
+  chegada na tônica)
+- **Apostila de origem:** — (transcrição de gravação, 2026-11-17)
+- **Status:** **verificado no áudio** — saliência relativa média 0,73 contra 0,29–0,38 dos
+  controles (deslocamento de ±1 compasso, notas +2 semitons)
+
+```text
+  Gm
+  1           2           3           4           5           6
+e|18----------------------------------------------15----------------------|
+B|------------------------------------18----------------18-15-------------|
+G|------------------------------------------------------------17----15----|
+D|---------------------------------------------------------------------17-|
+A|------------------------------------------------------------------------|
+E|------------------------------------------------------------------------|
+g:b3..................................b7..........1.....b7.5..4.....b3.1..
+```
+
+MIDI: [`licks/barstool-warrior-449-450-lick.mid`](licks/barstool-warrior-449-450-lick.mid)
+
+- **Registrado por / data:** openhands (agente) · 2026-11-17
+- **Pendência de catálogo:** escolher módulo/tópico e exercício que absorvem o lick.
 
 ## 5. Medição da gravação de estúdio (2026-11-17)
 
@@ -793,5 +831,6 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 
 | Id | Lick | Fonte | Trecho | Documento |
 |---|---|---|---|---|
+| `LK-REAL-05` | Barstool Warrior (Dream Theater) | `mp3/Barstool Warrior - Dream Theater.mp3` + `mp3/barstool_warrior.gp5` | 4:49 → 4:50 | [`licks/barstool-warrior-449-450.md`](licks/barstool-warrior-449-450.md) |
 | `LK-REAL-04` | This Is the Life (Dream Theater) | `mp3/This Is the Life.mp3` + `mp3/This Is The Life.gp5` | 4:50 → 4:54 | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) |
 | `LK-REAL-03` | Erotomania (Dream Theater) | `mp3/Erotomania.mp3` + `mp3/erotomania.gp3` | 3:34 → 3:43 | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) |

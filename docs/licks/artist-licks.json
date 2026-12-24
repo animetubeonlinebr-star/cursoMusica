@@ -163,6 +163,48 @@
     },
     "pendencia": null
    }
+  },
+  {
+   "id": "LK-REAL-05",
+   "artist": "John Petrucci",
+   "band": "Dream Theater",
+   "song": "Barstool Warrior",
+   "album": "Distance over Time",
+   "year": 2019,
+   "excerpt": {
+    "start": "4:49.00",
+    "end": "4:50.00",
+    "seconds": [
+     289.0,
+     290.0
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Barstool Warrior - Dream Theater.mp3",
+    "score": "mp3/barstool_warrior.gp5",
+    "midi": "docs/licks/barstool-warrior-449-450-lick.mid",
+    "document": "docs/licks/barstool-warrior-449-450.md",
+    "data": "docs/licks/lk-real-05.json"
+   },
+   "musical": {
+    "key": "Gm7 (baixo G, teclado Bb+G)",
+    "bpm": 156,
+    "meter": "6/4",
+    "progression": [
+     "Gm"
+    ]
+   },
+   "verification": {
+    "status": "verificado no áudio",
+    "metodo": "saliência harmônica do compasso 159 medida no áudio",
+    "mean_relative_salience": 0.725,
+    "controls": {
+     "deslocado -1 compasso": 0.31,
+     "deslocado +1 compasso": 0.38,
+     "notas +2 semitons": 0.29
+    },
+    "pendencia": null
+   }
   }
  ]
 }
