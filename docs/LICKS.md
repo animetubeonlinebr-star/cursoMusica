@@ -335,6 +335,78 @@ guitarra em [`licks/erotomania-334-343-lick.mid`](licks/erotomania-334-343-lick.
 - **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick e o exercício
   que o cobra (`LK-<módulo>.<tópico>`), como nos LK-REAL-01/02.
 
+### LK-REAL-04 — Arpejo de Am7 e subida da escala até o `D6` do refrão (This Is the Life)
+
+> **Lick de artista de referência.** Trecho do disco, transcrito de
+> `mp3/This Is the Life.mp3` e conferido contra `mp3/This Is The Life.gp5`.
+> Detalhe em [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md);
+> dados legíveis por máquina em [`licks/lk-real-04.json`](licks/lk-real-04.json).
+
+- **Guitarrista / música:** John Petrucci (Dream Theater) — "This Is the Life" (*The Astonishing*, 2016)
+- **Trecho:** **4:50 a 4:54** (compassos **103 a 105** do `.gp5`, 6/8)
+- **Sonoridade / intenção:** fim do solo principal, sobre o baixo descendente
+  `A – G – F#`: arpejo de **Am7** (A C E G) repetido, depois **subida da escala de Ré
+  maior** em fusas por posições (`A4 C#5 D5 E5 F#5 G5` em sextinas e `A5 C#6 F#5` em
+  tercinas), fechando no **D6** (1ª corda, casa 22) sobre o acorde de **D** que abre o
+  refrão final. Graus: `5 7 2 4 3 2 2 4 6 1 7 6 | 5 7 1 2 3 4 | 5 7 3`.
+- **Base do exercício:** `C#5` (um compasso) → `A5 – G5 – F#5` (um compasso, um acorde por
+  tempo) → `D5` (chegada)
+- **BPM de referência:** **77 BPM** em 6/8 (tempo do `.gp5`; o compasso de 6/8 dura 2,34 s)
+- **Pattern do curso:** a definir (candidatos: `PTN-A-TRIAD` para o arpejo, `PTN-M-SCALE`
+  para a subida)
+- **Apostila de origem:** — (transcrição de gravação, registrada em 2026-11-17)
+- **Status:** bruto — ancorado no marcador `Final Chorus` do `.gp5` (c105 = 4:53,8)
+
+Tab (só a guitarra do solo, cifra em cima, 6/8, grade de 1/64; `g:` = grau em Ré maior):
+
+```text
+  C#
+  1                       2                       3                       4                       5                       6
+e|------------------------------------------------------------------------------------------------------------------------------------------------|
+B|------------------------------------------------------------------------10----------------12-10-------------------------------------------------|
+G|9-----------------------------------------------9-----------------------------------------------12----------11----------9-----------------------|
+D|------------------------------------------------------------------------------------------------------------------------------------11----------|
+A|------------------------------------------------------------------------------------------------------------------------------------------------|
+E|------------------------------------------------------------------------------------------------------------------------------------------------|
+g:2...............................................2.......................5.................6..5..4...........3...........2...........7...........
+
+  A                                               G                                               F#
+  1                       2                       3                       4                       5                       6
+e|---------------------------------------------------------------------------------------------------------14----15-------17-------21-------------|
+B|------------------------------------------------------15----14-------------------14----15-------17-------------------------------------19-------|
+G|------------------12----11----------------12----16----------------16----14----------------------------------------------------------------------|
+D|------11----14----------------14----14----------------------------------------------------------------------------------------------------------|
+A|12----------------------------------------------------------------------------------------------------------------------------------------------|
+E|------------------------------------------------------------------------------------------------------------------------------------------------|
+                                                                        6        6     6        6        6     6        3        3     3
+g:5.....7.....2.....4.....3.....2.....2.....4.....6.....1.....7.....6.....5........7.....1........2........3.....4........5........7.....3........
+
+  D
+  1                       2                       3                       4                       5                       6
+e|22----------------------------------------------------------------------------------------------------------------------------------------------|
+B|------------------------------------------------------------------------------------------------------------------------------------------------|
+G|------------------------------------------------------------------------------------------------------------------------------------------------|
+D|------------------------------------------------------------------------------------------------------------------------------------------------|
+A|------------------------------------------------------------------------------------------------------------------------------------------------|
+E|------------------------------------------------------------------------------------------------------------------------------------------------|
+g:1...............................................................................................................................................
+```
+
+Notas na ordem tocada (nome + oitava): E4 E4 A4 B4 A4 G4 F#4 E4 C#4 A3 C#4 E4 G4 F#4 E4 E4 G4 B4 D5 C#5 B4 A4 C#5 D5 E5 F#5 G5 A5 C#6 F#5 D6
+
+MIDI (o app toca e cobra esta sequência): `64 64 69 71 69 67 66 64 61 57 61 64 67 66 64 64 67 71 74 73 71 69 73 74 76 78 79 81 85 78 86`
+
+Cordas/casas (primeiras 8): E4 (3/9) · E4 (3/9) · A4 (2/10) · B4 (2/12) · A4 (2/10) · G4 (3/12) · F#4 (3/11) · E4 (3/9) …
+
+**Verificação:** o `.gp5` marca `Main Guitar-Solo` (c89) e `Final Chorus` (c105); a 77 BPM o
+c105 começa em **4:53,8** (o fim pedido). No áudio, a densidade de ataques na banda
+600–3000 Hz sobe para ~10/s em **4:51–4:53** (as fusas do c104) e cai a um ataque em
+4:53,8 (o D6). MIDI em [`licks/this-is-the-life-450-454-lick.mid`](licks/this-is-the-life-450-454-lick.mid).
+
+- **Registrado por / data:** openhands (agente) · 2026-11-17
+- **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick (o arpejo em fusas
+  combina com "Arpejos, vocabulário e cultura de frases") e o exercício que o cobra.
+
 ## 5. Medição da gravação de estúdio (2026-11-17)
 
 Áudio: `mp3/Wonderful Slippery Thing.mp3` (MP3 320 kbps, 48 kHz, 200,803 s).
@@ -713,4 +785,5 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 
 | Id | Lick | Fonte | Trecho | Documento |
 |---|---|---|---|---|
+| `LK-REAL-04` | This Is the Life (Dream Theater) | `mp3/This Is the Life.mp3` + `mp3/This Is The Life.gp5` | 4:50 → 4:54 | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) |
 | `LK-REAL-03` | Erotomania (Dream Theater) | `mp3/Erotomania.mp3` + `mp3/erotomania.gp3` | 3:34 → 3:43 | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) |
