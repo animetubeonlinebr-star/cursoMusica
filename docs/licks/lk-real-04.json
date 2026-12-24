@@ -1,7 +1,7 @@
 {
  "id": "LK-REAL-04",
  "kind": "artist-reference",
- "title": "Arpejo de Am7 em fusas subindo a escala de Ré até o D6 do refrão (This Is the Life)",
+ "title": "Corrida de 24 semicolcheias em grupos de 6 sobre A–G–F#, resolvendo no E5 (This Is the Life)",
  "artist": {
   "name": "John Petrucci",
   "band": "Dream Theater",
@@ -19,24 +19,23 @@
   "audio": "mp3/This Is the Life.mp3",
   "score": "mp3/This Is The Life.gp5",
   "score_measures": [
-   103,
-   105
+   100,
+   101
   ],
   "midi": "docs/licks/this-is-the-life-450-454-lick.mid",
   "document": "docs/licks/this-is-the-life-450-454.md"
  },
  "musical": {
-  "key": "Ré maior (centro); escala usada A mixolídio/D maior",
+  "key": "A dório sobre o A (C natural), com o baixo A – G – F#; chegada em E",
   "progression": [
-   "C#",
    "A",
    "G",
    "F#",
-   "D"
+   "E"
   ],
   "bpm_nominal": 77,
   "meter": "6/8",
-  "grid": "1/64",
+  "grid": "1/32",
   "tuning": [
    "E2",
    "A2",
@@ -45,357 +44,409 @@
    "B3",
    "E4"
   ],
-  "sections": {
-   "main_guitar_solo": "c89",
-   "final_chorus": "c105"
-  }
+  "bar_s_measured": 2.34,
+  "bar_100_starts_s": 290.84
  },
  "harmony": [
   {
-   "measure": 103,
-   "chord": "C#5",
-   "bass": "C#3"
+   "measure": 100,
+   "chord": "A",
+   "bass": "A2 (colcheias 1-4)"
   },
   {
-   "measure": 104,
-   "chord": "A5 → G5 → F#5",
-   "bass": "A2 → G2 → F#2"
+   "measure": 100,
+   "chord": "G",
+   "bass": "G2 (colcheia 5)"
   },
   {
-   "measure": 105,
-   "chord": "D5",
-   "bass": "D3 + A2"
+   "measure": 100,
+   "chord": "F#",
+   "bass": "F#2 (colcheia 6)"
+  },
+  {
+   "measure": 101,
+   "chord": "E",
+   "bass": "E2"
   }
  ],
  "tab_lines": {
-  "c103": "  C#\n  1                       2                       3                       4                       5                       6\ne|------------------------------------------------------------------------------------------------------------------------------------------------|\nB|------------------------------------------------------------------------10----------------12-10-------------------------------------------------|\nG|9-----------------------------------------------9-----------------------------------------------12----------11----------9-----------------------|\nD|------------------------------------------------------------------------------------------------------------------------------------11----------|\nA|------------------------------------------------------------------------------------------------------------------------------------------------|\nE|------------------------------------------------------------------------------------------------------------------------------------------------|\ng:2...............................................2.......................5.................6..5..4...........3...........2...........7...........",
-  "c104": "  A                                               G                                               F#\n  1                       2                       3                       4                       5                       6\ne|---------------------------------------------------------------------------------------------------------14----15-------17-------21-------------|\nB|------------------------------------------------------15----14-------------------14----15-------17-------------------------------------19-------|\nG|------------------12----11----------------12----16----------------16----14----------------------------------------------------------------------|\nD|------11----14----------------14----14----------------------------------------------------------------------------------------------------------|\nA|12----------------------------------------------------------------------------------------------------------------------------------------------|\nE|------------------------------------------------------------------------------------------------------------------------------------------------|\n                                                                        6        6     6        6        6     6        3        3     3\ng:5.....7.....2.....4.....3.....2.....2.....4.....6.....1.....7.....6.....5........7.....1........2........3.....4........5........7.....3........",
-  "c105": "  D\n  1                       2                       3                       4                       5                       6\ne|22----------------------------------------------------------------------------------------------------------------------------------------------|\nB|------------------------------------------------------------------------------------------------------------------------------------------------|\nG|------------------------------------------------------------------------------------------------------------------------------------------------|\nD|------------------------------------------------------------------------------------------------------------------------------------------------|\nA|------------------------------------------------------------------------------------------------------------------------------------------------|\nE|------------------------------------------------------------------------------------------------------------------------------------------------|\ng:1..............................................................................................................................................."
+  "c100": "  A                                               G           F#\n  1           2           3           4           5           6\ne|------------------12----------19-15-------------24-19----------19-------|\nB|13-12-10-------------12-------------19-17-------------20-19-20----20-19-|\nG|---------12-9-----------14-12-------------19-16-------------------------|\nD|---------------12-------------------------------------------------------|\nA|------------------------------------------------------------------------|\nE|------------------------------------------------------------------------|\ng:b3.2..1..b7.5..4..5..2..1..b7.2..b7.6..5..4..2..6..3..1..7..b2.4..b2.1..",
+  "c101": "  E\n  1           2           3           4           5           6\ne|------------------------------------------------------------------------|\nB|17----------------------------------------------------------------------|\nG|------------------------------------------------------------------------|\nD|------------------------------------------------------------------------|\nA|------------------------------------------------------------------------|\nE|------------------------------------------------------------------------|\ng:1......................................................................."
  },
  "notes": [
   {
-   "measure": 103,
-   "note": "E4",
-   "midi": 64,
-   "string": 3,
-   "fret": 9,
-   "degree_key": "2",
-   "beat_start": 0
+   "measure": 100,
+   "note": "C5",
+   "midi": 72,
+   "string": 2,
+   "fret": 13,
+   "ticks_in_bar": 0,
+   "chord": "A",
+   "degree_chord": "b3",
+   "time_s": 290.84,
+   "time": "4:50.84",
+   "rel_salience": 0.92
   },
   {
-   "measure": 103,
-   "note": "E4",
-   "midi": 64,
-   "string": 3,
-   "fret": 9,
-   "degree_key": "2",
-   "beat_start": 960
+   "measure": 100,
+   "note": "B4",
+   "midi": 71,
+   "string": 2,
+   "fret": 12,
+   "ticks_in_bar": 120,
+   "chord": "A",
+   "degree_chord": "2",
+   "time_s": 290.938,
+   "time": "4:50.94",
+   "rel_salience": 1.0
   },
   {
-   "measure": 103,
+   "measure": 100,
    "note": "A4",
    "midi": 69,
    "string": 2,
    "fret": 10,
-   "degree_key": "5",
-   "beat_start": 1440
+   "ticks_in_bar": 240,
+   "chord": "A",
+   "degree_chord": "1",
+   "time_s": 291.035,
+   "time": "4:51.03",
+   "rel_salience": 0.88
   },
   {
-   "measure": 103,
-   "note": "B4",
-   "midi": 71,
-   "string": 2,
-   "fret": 12,
-   "degree_key": "6",
-   "beat_start": 1800
-  },
-  {
-   "measure": 103,
-   "note": "A4",
-   "midi": 69,
-   "string": 2,
-   "fret": 10,
-   "degree_key": "5",
-   "beat_start": 1860
-  },
-  {
-   "measure": 103,
+   "measure": 100,
    "note": "G4",
    "midi": 67,
    "string": 3,
    "fret": 12,
-   "degree_key": "4",
-   "beat_start": 1920
+   "ticks_in_bar": 360,
+   "chord": "A",
+   "degree_chord": "b7",
+   "time_s": 291.132,
+   "time": "4:51.13",
+   "rel_salience": 1.0
   },
   {
-   "measure": 103,
-   "note": "F#4",
-   "midi": 66,
-   "string": 3,
-   "fret": 11,
-   "degree_key": "3",
-   "beat_start": 2160
-  },
-  {
-   "measure": 103,
+   "measure": 100,
    "note": "E4",
    "midi": 64,
    "string": 3,
    "fret": 9,
-   "degree_key": "2",
-   "beat_start": 2400
+   "ticks_in_bar": 480,
+   "chord": "A",
+   "degree_chord": "5",
+   "time_s": 291.23,
+   "time": "4:51.23",
+   "rel_salience": 0.72
   },
   {
-   "measure": 103,
-   "note": "C#4",
-   "midi": 61,
+   "measure": 100,
+   "note": "D4",
+   "midi": 62,
    "string": 4,
-   "fret": 11,
-   "degree_key": "7",
-   "beat_start": 2640
-  },
-  {
-   "measure": 104,
-   "note": "A3",
-   "midi": 57,
-   "string": 5,
    "fret": 12,
-   "degree_key": "5",
-   "beat_start": 0
+   "ticks_in_bar": 600,
+   "chord": "A",
+   "degree_chord": "4",
+   "time_s": 291.327,
+   "time": "4:51.33",
+   "rel_salience": 0.87
   },
   {
-   "measure": 104,
-   "note": "C#4",
-   "midi": 61,
-   "string": 4,
-   "fret": 11,
-   "degree_key": "7",
-   "beat_start": 120
-  },
-  {
-   "measure": 104,
-   "note": "E4",
-   "midi": 64,
-   "string": 4,
-   "fret": 14,
-   "degree_key": "2",
-   "beat_start": 240
-  },
-  {
-   "measure": 104,
-   "note": "G4",
-   "midi": 67,
-   "string": 3,
-   "fret": 12,
-   "degree_key": "4",
-   "beat_start": 360
-  },
-  {
-   "measure": 104,
-   "note": "F#4",
-   "midi": 66,
-   "string": 3,
-   "fret": 11,
-   "degree_key": "3",
-   "beat_start": 480
-  },
-  {
-   "measure": 104,
-   "note": "E4",
-   "midi": 64,
-   "string": 4,
-   "fret": 14,
-   "degree_key": "2",
-   "beat_start": 600
-  },
-  {
-   "measure": 104,
-   "note": "E4",
-   "midi": 64,
-   "string": 4,
-   "fret": 14,
-   "degree_key": "2",
-   "beat_start": 720
-  },
-  {
-   "measure": 104,
-   "note": "G4",
-   "midi": 67,
-   "string": 3,
-   "fret": 12,
-   "degree_key": "4",
-   "beat_start": 840
-  },
-  {
-   "measure": 104,
-   "note": "B4",
-   "midi": 71,
-   "string": 3,
-   "fret": 16,
-   "degree_key": "6",
-   "beat_start": 960
-  },
-  {
-   "measure": 104,
-   "note": "D5",
-   "midi": 74,
-   "string": 2,
-   "fret": 15,
-   "degree_key": "1",
-   "beat_start": 1080
-  },
-  {
-   "measure": 104,
-   "note": "C#5",
-   "midi": 73,
-   "string": 2,
-   "fret": 14,
-   "degree_key": "7",
-   "beat_start": 1200
-  },
-  {
-   "measure": 104,
-   "note": "B4",
-   "midi": 71,
-   "string": 3,
-   "fret": 16,
-   "degree_key": "6",
-   "beat_start": 1320
-  },
-  {
-   "measure": 104,
-   "note": "A4",
-   "midi": 69,
-   "string": 3,
-   "fret": 14,
-   "degree_key": "5",
-   "beat_start": 1440
-  },
-  {
-   "measure": 104,
-   "note": "C#5",
-   "midi": 73,
-   "string": 2,
-   "fret": 14,
-   "degree_key": "7",
-   "beat_start": 1600
-  },
-  {
-   "measure": 104,
-   "note": "D5",
-   "midi": 74,
-   "string": 2,
-   "fret": 15,
-   "degree_key": "1",
-   "beat_start": 1760
-  },
-  {
-   "measure": 104,
+   "measure": 100,
    "note": "E5",
    "midi": 76,
-   "string": 2,
-   "fret": 17,
-   "degree_key": "2",
-   "beat_start": 1920
-  },
-  {
-   "measure": 104,
-   "note": "F#5",
-   "midi": 78,
    "string": 1,
-   "fret": 14,
-   "degree_key": "3",
-   "beat_start": 2080
+   "fret": 12,
+   "ticks_in_bar": 720,
+   "chord": "A",
+   "degree_chord": "5",
+   "time_s": 291.425,
+   "time": "4:51.42",
+   "rel_salience": 1.0
   },
   {
-   "measure": 104,
+   "measure": 100,
+   "note": "B4",
+   "midi": 71,
+   "string": 2,
+   "fret": 12,
+   "ticks_in_bar": 840,
+   "chord": "A",
+   "degree_chord": "2",
+   "time_s": 291.522,
+   "time": "4:51.52",
+   "rel_salience": 0.72
+  },
+  {
+   "measure": 100,
+   "note": "A4",
+   "midi": 69,
+   "string": 3,
+   "fret": 14,
+   "ticks_in_bar": 960,
+   "chord": "A",
+   "degree_chord": "1",
+   "time_s": 291.62,
+   "time": "4:51.62",
+   "rel_salience": 0.97
+  },
+  {
+   "measure": 100,
+   "note": "G4",
+   "midi": 67,
+   "string": 3,
+   "fret": 12,
+   "ticks_in_bar": 1080,
+   "chord": "A",
+   "degree_chord": "b7",
+   "time_s": 291.717,
+   "time": "4:51.72",
+   "rel_salience": 0.88
+  },
+  {
+   "measure": 100,
+   "note": "B5",
+   "midi": 83,
+   "string": 1,
+   "fret": 19,
+   "ticks_in_bar": 1200,
+   "chord": "A",
+   "degree_chord": "2",
+   "time_s": 291.815,
+   "time": "4:51.81",
+   "rel_salience": 0.39
+  },
+  {
+   "measure": 100,
    "note": "G5",
    "midi": 79,
    "string": 1,
    "fret": 15,
-   "degree_key": "4",
-   "beat_start": 2240
+   "ticks_in_bar": 1320,
+   "chord": "A",
+   "degree_chord": "b7",
+   "time_s": 291.912,
+   "time": "4:51.91",
+   "rel_salience": 0.8
   },
   {
-   "measure": 104,
-   "note": "A5",
-   "midi": 81,
-   "string": 1,
-   "fret": 17,
-   "degree_key": "5",
-   "beat_start": 2400
-  },
-  {
-   "measure": 104,
-   "note": "C#6",
-   "midi": 85,
-   "string": 1,
-   "fret": 21,
-   "degree_key": "7",
-   "beat_start": 2560
-  },
-  {
-   "measure": 104,
+   "measure": 100,
    "note": "F#5",
    "midi": 78,
    "string": 2,
    "fret": 19,
-   "degree_key": "3",
-   "beat_start": 2720
+   "ticks_in_bar": 1440,
+   "chord": "A",
+   "degree_chord": "6",
+   "time_s": 292.01,
+   "time": "4:52.01",
+   "rel_salience": 0.1
   },
   {
-   "measure": 105,
-   "note": "D6",
-   "midi": 86,
+   "measure": 100,
+   "note": "E5",
+   "midi": 76,
+   "string": 2,
+   "fret": 17,
+   "ticks_in_bar": 1560,
+   "chord": "A",
+   "degree_chord": "5",
+   "time_s": 292.107,
+   "time": "4:52.11",
+   "rel_salience": 0.51
+  },
+  {
+   "measure": 100,
+   "note": "D5",
+   "midi": 74,
+   "string": 3,
+   "fret": 19,
+   "ticks_in_bar": 1680,
+   "chord": "A",
+   "degree_chord": "4",
+   "time_s": 292.205,
+   "time": "4:52.20",
+   "rel_salience": 0.09
+  },
+  {
+   "measure": 100,
+   "note": "B4",
+   "midi": 71,
+   "string": 3,
+   "fret": 16,
+   "ticks_in_bar": 1800,
+   "chord": "A",
+   "degree_chord": "2",
+   "time_s": 292.302,
+   "time": "4:52.30",
+   "rel_salience": 1.0
+  },
+  {
+   "measure": 100,
+   "note": "E6",
+   "midi": 88,
    "string": 1,
-   "fret": 22,
-   "degree_key": "1",
-   "beat_start": 0
+   "fret": 24,
+   "ticks_in_bar": 1920,
+   "chord": "G",
+   "degree_chord": "6",
+   "time_s": 292.4,
+   "time": "4:52.40",
+   "rel_salience": 0.35
+  },
+  {
+   "measure": 100,
+   "note": "B5",
+   "midi": 83,
+   "string": 1,
+   "fret": 19,
+   "ticks_in_bar": 2040,
+   "chord": "G",
+   "degree_chord": "3",
+   "time_s": 292.498,
+   "time": "4:52.50",
+   "rel_salience": 0.7
+  },
+  {
+   "measure": 100,
+   "note": "G5",
+   "midi": 79,
+   "string": 2,
+   "fret": 20,
+   "ticks_in_bar": 2160,
+   "chord": "G",
+   "degree_chord": "1",
+   "time_s": 292.595,
+   "time": "4:52.59",
+   "rel_salience": 0.8
+  },
+  {
+   "measure": 100,
+   "note": "F#5",
+   "midi": 78,
+   "string": 2,
+   "fret": 19,
+   "ticks_in_bar": 2280,
+   "chord": "G",
+   "degree_chord": "7",
+   "time_s": 292.692,
+   "time": "4:52.69",
+   "rel_salience": 0.73
+  },
+  {
+   "measure": 100,
+   "note": "G5",
+   "midi": 79,
+   "string": 2,
+   "fret": 20,
+   "ticks_in_bar": 2400,
+   "chord": "F#",
+   "degree_chord": "b2",
+   "time_s": 292.79,
+   "time": "4:52.79",
+   "rel_salience": 0.9
+  },
+  {
+   "measure": 100,
+   "note": "B5",
+   "midi": 83,
+   "string": 1,
+   "fret": 19,
+   "ticks_in_bar": 2520,
+   "chord": "F#",
+   "degree_chord": "4",
+   "time_s": 292.887,
+   "time": "4:52.89",
+   "rel_salience": 0.68
+  },
+  {
+   "measure": 100,
+   "note": "G5",
+   "midi": 79,
+   "string": 2,
+   "fret": 20,
+   "ticks_in_bar": 2640,
+   "chord": "F#",
+   "degree_chord": "b2",
+   "time_s": 292.985,
+   "time": "4:52.98",
+   "rel_salience": 1.0
+  },
+  {
+   "measure": 100,
+   "note": "F#5",
+   "midi": 78,
+   "string": 2,
+   "fret": 19,
+   "ticks_in_bar": 2760,
+   "chord": "F#",
+   "degree_chord": "1",
+   "time_s": 293.082,
+   "time": "4:53.08",
+   "rel_salience": 1.0
+  },
+  {
+   "measure": 101,
+   "note": "E5",
+   "midi": 76,
+   "string": 2,
+   "fret": 17,
+   "ticks_in_bar": 0,
+   "chord": "E",
+   "degree_chord": "1",
+   "time_s": 290.84,
+   "time": "4:50.84",
+   "rel_salience": 0.33
   }
  ],
  "midi_sequence": [
-  64,
-  64,
-  69,
+  72,
   71,
   69,
   67,
-  66,
   64,
-  61,
-  57,
-  61,
-  64,
-  67,
-  66,
-  64,
-  64,
-  67,
-  71,
-  74,
-  73,
-  71,
-  69,
-  73,
-  74,
+  62,
   76,
+  71,
+  69,
+  67,
+  83,
+  79,
+  78,
+  76,
+  74,
+  71,
+  88,
+  83,
+  79,
   78,
   79,
-  81,
-  85,
+  83,
+  79,
   78,
-  86
+  76
  ],
  "validation": {
-  "alignment_anchor": "o gp5 marca 'Main Guitar-Solo' em c89 e 'Final Chorus' em c105; a 77 BPM (tempo do arquivo) c105 cai em 4:53.8 — exatamente o fim pedido (4:54)",
-  "audio_evidence": "densidade de ataques na banda 600-3000 Hz sobe para ~20/s em 4:51-4:53 (a sequencia de fusas do c104) e cai no acorde longo de 4:54",
-  "global_check": "gp5 totaliza 507 tempos = 395 s a 77 BPM contra 417,5 s do mp3: ha mudanca de andamento em algum ponto da musica; o alinhamento local esta ancorado no marcador do refrao",
-  "pending": "mapa de andamento do gp5 (o arquivo nao traz automacao de tempo) para conferir o trecho anterior"
+  "method": "saliencia harmonica (FFT 4096, hop 128) de cada nota esperada no seu tempo; busca de deslocamento e duracao de compasso no audio",
+  "bar_s_measured": 2.34,
+  "bpm_measured": 76.9,
+  "bar_100_starts_at": "4:50.84",
+  "arrival_note": "E5 em 4:50.84 (semínima pontuada, soa até ~4:54,3)",
+  "mean_relative_salience": 0.734,
+  "controls": {
+   "±0 (correto)": 0.733,
+   "-1 compasso": 0.25,
+   "+1 compasso": 0.266,
+   "+2 semitons": 0.186,
+   "metade do tempo": 0.293
+  },
+  "conclusion": "o trecho pedido (4:50-4:54) é o compasso 100 inteiro mais a primeira nota (E5) do compasso 101; o alinhamento só é alto nesta posição"
  },
  "provenance": {
   "registered_by": "openhands (agente)",
   "registered_at": "2026-11-17",
-  "status": "bruto",
-  "catalog_pending": "escolher modulo/topico e exercicio que absorvem o lick (LK-<modulo>.<topico>)"
+  "status": "verificado no áudio",
+  "catalog_pending": "escolher módulo/tópico e exercício que absorvem o lick"
  }
 }

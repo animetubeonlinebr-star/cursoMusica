@@ -335,7 +335,7 @@ guitarra em [`licks/erotomania-334-343-lick.mid`](licks/erotomania-334-343-lick.
 - **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick e o exercício
   que o cobra (`LK-<módulo>.<tópico>`), como nos LK-REAL-01/02.
 
-### LK-REAL-04 — Arpejo de Am7 e subida da escala até o `D6` do refrão (This Is the Life)
+### LK-REAL-04 — Quatro grupos de seis semicolcheias sobre `A – G – F#` (This Is the Life)
 
 > **Lick de artista de referência.** Trecho do disco, transcrito de
 > `mp3/This Is the Life.mp3` e conferido contra `mp3/This Is The Life.gp5`.
@@ -343,69 +343,52 @@ guitarra em [`licks/erotomania-334-343-lick.mid`](licks/erotomania-334-343-lick.
 > dados legíveis por máquina em [`licks/lk-real-04.json`](licks/lk-real-04.json).
 
 - **Guitarrista / música:** John Petrucci (Dream Theater) — "This Is the Life" (*The Astonishing*, 2016)
-- **Trecho:** **4:50 a 4:54** (compassos **103 a 105** do `.gp5`, 6/8)
-- **Sonoridade / intenção:** fim do solo principal, sobre o baixo descendente
-  `A – G – F#`: arpejo de **Am7** (A C E G) repetido, depois **subida da escala de Ré
-  maior** em fusas por posições (`A4 C#5 D5 E5 F#5 G5` em sextinas e `A5 C#6 F#5` em
-  tercinas), fechando no **D6** (1ª corda, casa 22) sobre o acorde de **D** que abre o
-  refrão final. Graus: `5 7 2 4 3 2 2 4 6 1 7 6 | 5 7 1 2 3 4 | 5 7 3`.
-- **Base do exercício:** `C#5` (um compasso) → `A5 – G5 – F#5` (um compasso, um acorde por
-  tempo) → `D5` (chegada)
-- **BPM de referência:** **77 BPM** em 6/8 (tempo do `.gp5`; o compasso de 6/8 dura 2,34 s)
-- **Pattern do curso:** a definir (candidatos: `PTN-A-TRIAD` para o arpejo, `PTN-M-SCALE`
-  para a subida)
-- **Apostila de origem:** — (transcrição de gravação, registrada em 2026-11-17)
-- **Status:** bruto — ancorado no marcador `Final Chorus` do `.gp5` (c105 = 4:53,8)
+- **Trecho:** **4:50 a 4:54** = **compasso 100 inteiro** do `.gp5` + **1ª nota (E5) do
+  compasso 101**. Compasso 100 começa em **4:50,84**; o E5 entra em **4:53,18** e soa até ~4:54,3.
+- **Sonoridade / intenção:** 24 semicolcheias em **quatro grupos de seis** sobre o baixo
+  descendente `A – G – F#`, em **A dórico** (o `C5` do primeiro grupo é a terça menor):
+  `C5 B4 A4 G4 E4 D4` (descida) · `E5 B4 A4 G4` · `B5 G5 F#5 E5 D5 B4` · `E6 B5 G5 F#5 G5 B5 G5 F#5`,
+  resolvendo no **E5** sobre o acorde de E que abre o compasso 101.
+- **Base do exercício:** `A` (4 colcheias) → `G` (1) → `F#` (1) → `E` (chegada)
+- **BPM de referência:** **77 BPM** em 6/8 (compasso = 2,34 s, medido no áudio e igual ao `.gp5`)
+- **Pattern do curso:** a definir (candidatos: `PTN-M-SCALE` para os grupos de seis,
+  `PTN-A-TRIAD` para os arpejos do 2º e do 4º grupo)
+- **Apostila de origem:** — (transcrição de gravação, registrada e revisada em 2026-11-17)
+- **Status:** **verificado no áudio** — saliencia relativa média 0.73,
+  contra 0,19–0,29 das hipóteses de controle (deslocamento de ±1 compasso, notas +2 semitons,
+  metade do tempo)
 
-Tab (só a guitarra do solo, cifra em cima, 6/8, grade de 1/64; `g:` = grau em Ré maior):
+Tab (só a guitarra do solo, cifra em cima, 6/8, grade de 1/32; `g:` = grau sobre o acorde):
 
 ```text
-  C#
-  1                       2                       3                       4                       5                       6
-e|------------------------------------------------------------------------------------------------------------------------------------------------|
-B|------------------------------------------------------------------------10----------------12-10-------------------------------------------------|
-G|9-----------------------------------------------9-----------------------------------------------12----------11----------9-----------------------|
-D|------------------------------------------------------------------------------------------------------------------------------------11----------|
-A|------------------------------------------------------------------------------------------------------------------------------------------------|
-E|------------------------------------------------------------------------------------------------------------------------------------------------|
-g:2...............................................2.......................5.................6..5..4...........3...........2...........7...........
+  A                                               G           F#
+  1           2           3           4           5           6
+e|------------------12----------19-15-------------24-19----------19-------|
+B|13-12-10-------------12-------------19-17-------------20-19-20----20-19-|
+G|---------12-9-----------14-12-------------19-16-------------------------|
+D|---------------12-------------------------------------------------------|
+A|------------------------------------------------------------------------|
+E|------------------------------------------------------------------------|
+g:b3.2..1..b7.5..4..5..2..1..b7.2..b7.6..5..4..2..6..3..1..7..b2.4..b2.1..
 
-  A                                               G                                               F#
-  1                       2                       3                       4                       5                       6
-e|---------------------------------------------------------------------------------------------------------14----15-------17-------21-------------|
-B|------------------------------------------------------15----14-------------------14----15-------17-------------------------------------19-------|
-G|------------------12----11----------------12----16----------------16----14----------------------------------------------------------------------|
-D|------11----14----------------14----14----------------------------------------------------------------------------------------------------------|
-A|12----------------------------------------------------------------------------------------------------------------------------------------------|
-E|------------------------------------------------------------------------------------------------------------------------------------------------|
-                                                                        6        6     6        6        6     6        3        3     3
-g:5.....7.....2.....4.....3.....2.....2.....4.....6.....1.....7.....6.....5........7.....1........2........3.....4........5........7.....3........
-
-  D
-  1                       2                       3                       4                       5                       6
-e|22----------------------------------------------------------------------------------------------------------------------------------------------|
-B|------------------------------------------------------------------------------------------------------------------------------------------------|
-G|------------------------------------------------------------------------------------------------------------------------------------------------|
-D|------------------------------------------------------------------------------------------------------------------------------------------------|
-A|------------------------------------------------------------------------------------------------------------------------------------------------|
-E|------------------------------------------------------------------------------------------------------------------------------------------------|
-g:1...............................................................................................................................................
+  E
+  1           2           3           4           5           6
+e|------------------------------------------------------------------------|
+B|17----------------------------------------------------------------------|
+G|------------------------------------------------------------------------|
+D|------------------------------------------------------------------------|
+A|------------------------------------------------------------------------|
+E|------------------------------------------------------------------------|
+g:1.......................................................................
 ```
 
-Notas na ordem tocada (nome + oitava): E4 E4 A4 B4 A4 G4 F#4 E4 C#4 A3 C#4 E4 G4 F#4 E4 E4 G4 B4 D5 C#5 B4 A4 C#5 D5 E5 F#5 G5 A5 C#6 F#5 D6
+Notas na ordem tocada (nome + oitava): C5 B4 A4 G4 E4 D4 E5 B4 A4 G4 B5 G5 F#5 E5 D5 B4 E6 B5 G5 F#5 G5 B5 G5 F#5 E5
 
-MIDI (o app toca e cobra esta sequência): `64 64 69 71 69 67 66 64 61 57 61 64 67 66 64 64 67 71 74 73 71 69 73 74 76 78 79 81 85 78 86`
-
-Cordas/casas (primeiras 8): E4 (3/9) · E4 (3/9) · A4 (2/10) · B4 (2/12) · A4 (2/10) · G4 (3/12) · F#4 (3/11) · E4 (3/9) …
-
-**Verificação:** o `.gp5` marca `Main Guitar-Solo` (c89) e `Final Chorus` (c105); a 77 BPM o
-c105 começa em **4:53,8** (o fim pedido). No áudio, a densidade de ataques na banda
-600–3000 Hz sobe para ~10/s em **4:51–4:53** (as fusas do c104) e cai a um ataque em
-4:53,8 (o D6). MIDI em [`licks/this-is-the-life-450-454-lick.mid`](licks/this-is-the-life-450-454-lick.mid).
+MIDI (o app toca e cobra esta sequência): `72 71 69 67 64 62 76 71 69 67 83 79 78 76 74 71 88 83 79 78 79 83 79 78 76`
 
 - **Registrado por / data:** openhands (agente) · 2026-11-17
-- **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick (o arpejo em fusas
-  combina com "Arpejos, vocabulário e cultura de frases") e o exercício que o cobra.
+- **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick e o exercício que o
+  cobra (`LK-<módulo>.<tópico>`).
 
 ## 5. Medição da gravação de estúdio (2026-11-17)
 
