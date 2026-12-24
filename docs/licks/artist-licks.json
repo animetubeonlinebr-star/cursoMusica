@@ -1,0 +1,168 @@
+{
+ "schema": "artist-licks/1",
+ "descricao": "Licks de artista de referência: frases reais de gravação, transcritas e conferidas contra o áudio. Categoria separada dos licks originais do curso (LK-<módulo>.<tópico>).",
+ "atualizado_em": "2026-11-17",
+ "licks": [
+  {
+   "id": "LK-REAL-01",
+   "artist": "Guthrie Govan",
+   "song": "Wonderful Slippery Thing",
+   "album": "Erotic Cakes",
+   "year": 2006,
+   "excerpt": {
+    "start": "0:04",
+    "end": "0:06",
+    "seconds": [
+     4.1,
+     7.0
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Wonderful Slippery Thing.mp3",
+    "score": null,
+    "midi": null,
+    "document": "docs/LICKS.md",
+    "data": "docs/licks/lk-real-01-02.json"
+   },
+   "musical": {
+    "key": "Bm7 | D9",
+    "bpm": 96,
+    "meter": "4/4"
+   },
+   "verification": {
+    "status": "bruto",
+    "metodo": "tab enviada pelo cliente; conferida nota a nota contra o áudio",
+    "match_rate": 0.688,
+    "pendencia": "divergências apontadas em docs/LICKS.md §4 (F#4/E4, D4)"
+   }
+  },
+  {
+   "id": "LK-REAL-02",
+   "artist": "Guthrie Govan",
+   "song": "Wonderful Slippery Thing",
+   "album": "Erotic Cakes",
+   "year": 2006,
+   "excerpt": {
+    "start": "0:25",
+    "end": "0:31",
+    "seconds": [
+     25.3,
+     31.4
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Wonderful Slippery Thing.mp3",
+    "score": null,
+    "midi": null,
+    "document": "docs/LICKS.md",
+    "data": "docs/licks/lk-real-01-02.json"
+   },
+   "musical": {
+    "key": "Bm7 | D9 | Gmaj7 | F#alt",
+    "bpm": 96,
+    "meter": "4/4"
+   },
+   "verification": {
+    "status": "bruto",
+    "metodo": "tab enviada pelo cliente; conferida nota a nota contra o áudio",
+    "match_rate": 0.78,
+    "pendencia": "divergências apontadas em docs/LICKS.md §4 (D4 no lugar de F4)"
+   }
+  },
+  {
+   "id": "LK-REAL-03",
+   "artist": "John Petrucci",
+   "band": "Dream Theater",
+   "song": "Erotomania",
+   "album": "Awake",
+   "year": 1994,
+   "excerpt": {
+    "start": "3:34.00",
+    "end": "3:43.00",
+    "seconds": [
+     214.0,
+     223.0
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Erotomania.mp3",
+    "score": "mp3/erotomania.gp3",
+    "midi": "docs/licks/erotomania-334-343-lick.mid",
+    "document": "docs/licks/erotomania-334-343.md",
+    "data": "docs/licks/lk-real-03.json"
+   },
+   "musical": {
+    "key": "B maior / G# menor",
+    "bpm": 152,
+    "meter": "4/4",
+    "progression": [
+     "F#",
+     "B",
+     "C#",
+     "E",
+     "B",
+     "D"
+    ]
+   },
+   "verification": {
+    "status": "verificado no trecho final",
+    "metodo": "âncora na frase de 3:41-3:43 (compasso 92 igual nota a nota) + croma por compasso",
+    "chroma_similarity": {
+     "88": 0.66,
+     "89": 0.69,
+     "90": 0.64,
+     "91": 0.75,
+     "92": 0.82
+    },
+    "pendencia": "compassos 88-90 podem estar deslocados em um compasso"
+   }
+  },
+  {
+   "id": "LK-REAL-04",
+   "artist": "John Petrucci",
+   "band": "Dream Theater",
+   "song": "This Is the Life",
+   "album": "The Astonishing",
+   "year": 2016,
+   "excerpt": {
+    "start": "4:50.00",
+    "end": "4:54.00",
+    "seconds": [
+     290.0,
+     294.0
+    ]
+   },
+   "sources": {
+    "audio": "mp3/This Is the Life.mp3",
+    "score": "mp3/This Is The Life.gp5",
+    "midi": "docs/licks/this-is-the-life-450-454-lick.mid",
+    "document": "docs/licks/this-is-the-life-450-454.md",
+    "data": "docs/licks/lk-real-04.json"
+   },
+   "musical": {
+    "key": "A dório sobre o A (C natural), com o baixo A – G – F#; chegada em E",
+    "bpm": 77,
+    "meter": "6/8",
+    "progression": [
+     "A",
+     "G",
+     "F#",
+     "E"
+    ]
+   },
+   "verification": {
+    "status": "verificado no áudio",
+    "metodo": "saliencia harmônica nota a nota (compasso medido: 2,34 s = 77 BPM)",
+    "mean_relative_salience": 0.734,
+    "controls": {
+     "±0 (correto)": 0.733,
+     "-1 compasso": 0.25,
+     "+1 compasso": 0.266,
+     "+2 semitons": 0.186,
+     "metade do tempo": 0.293
+    },
+    "pendencia": null
+   }
+  }
+ ]
+}

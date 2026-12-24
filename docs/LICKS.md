@@ -390,6 +390,29 @@ MIDI (o app toca e cobra esta sequência): `72 71 69 67 64 62 76 71 69 67 83 79 
 - **Pendência de catálogo:** escolher o módulo/tópico que absorve o lick e o exercício que o
   cobra (`LK-<módulo>.<tópico>`).
 
+## 4.1 Licks de artista de referência
+
+Categoria **separada** dos licks do curso. Um lick de artista é a frase **real do disco**,
+transcrita e conferida contra o áudio — não uma frase original do CursoMusica com uma
+"escuta recomendada". Todo registro desta categoria precisa de: **trecho com tempo de
+início e fim**, **fonte** (áudio e, quando existir, a partitura), **verificação descrita** e
+**MIDI** da tablatura. O índice legível por máquina é
+[`licks/artist-licks.json`](licks/artist-licks.json) (schema `artist-licks/1`).
+
+| Id | Artista / música | Trecho | Andamento | Verificação | Documento | Dados |
+|---|---|---|---|---|---|---|
+| `LK-REAL-01` | Guthrie Govan — "Wonderful Slippery Thing" (*Erotic Cakes*, 2006) | 0:04 – 0:06 | 96 BPM, 4/4 | bruto — 68,8% de aderência; divergências listadas abaixo | registro em §4 | [`lick-audio.json`](licks/lick-audio.json) |
+| `LK-REAL-02` | Guthrie Govan — "Wonderful Slippery Thing" | 0:25 – 0:31 | 96 BPM, 4/4 | bruto — 78% de aderência; divergências listadas abaixo | registro em §4 | [`lk-real-01-02.json`](licks/lk-real-01-02.json) |
+| `LK-REAL-03` | John Petrucci — "Erotomania" (*Awake*, 1994) | 3:34 – 3:43 | 152 BPM, 4/4 | verificado no trecho final (frase do compasso 92 nota a nota; croma 0,82) | [`licks/erotomania-334-343.md`](licks/erotomania-334-343.md) | [`lk-real-03.json`](licks/lk-real-03.json) |
+| `LK-REAL-04` | John Petrucci — "This Is the Life" (*The Astonishing*, 2016) | 4:50 – 4:54 | 77 BPM, 6/8 | **verificado no áudio** (saliência média 0,73 contra 0,19–0,29 dos controles) | [`licks/this-is-the-life-450-454.md`](licks/this-is-the-life-450-454.md) | [`lk-real-04.json`](licks/lk-real-04.json) |
+
+O que ainda falta em cada um:
+
+- `LK-REAL-01` / `LK-REAL-02` — decidir se o catálogo ensina a tab do cliente ou o que a
+  gravação toca (as divergências estão medidas em §4) e medir o BPM no áudio.
+- `LK-REAL-03` — conferir se os compassos 88–90 estão deslocados em um compasso.
+- `LK-REAL-04` — nada na transcrição; falta só escolher o módulo/tópico que o absorve.
+
 ## 5. Medição da gravação de estúdio (2026-11-17)
 
 Áudio: `mp3/Wonderful Slippery Thing.mp3` (MP3 320 kbps, 48 kHz, 200,803 s).
@@ -765,6 +788,8 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 <!-- apostila:end -->
 
 ## 9. Licks extraídos de gravações
+
+Índice da categoria: [`licks/artist-licks.json`](licks/artist-licks.json) (ver §4.1).
 
 | Id | Lick | Fonte | Trecho | Documento |
 |---|---|---|---|---|
