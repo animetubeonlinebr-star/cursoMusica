@@ -3,6 +3,15 @@
 Este diretório define os **agentes individuais** do projeto. Cada arquivo
 `.md` é um sub-agente com papel, escopo, fronteiras e formato de saída.
 
+> **Elenco oficial:** `.agents/EQUIPE.md` — os 17 papéis do anexo
+> `equipecurso_musica.md`, com o mapeamento para os arquivos de agente, as
+> etapas ETAPA 0–13, os gates G0–G12, os artefatos obrigatórios e a
+> Definição de Pronto. Consulte-o antes de escolher quem "veste" a tarefa.
+>
+> Agentes criados a partir do anexo: `audio-analyst`, `audio-quality-sme`,
+> `dsp-engineer`, `auto-decision-engineer`, `profiles-specialist`,
+> `host-integration`, `musical-validator`.
+
 A **memória compartilhada** é o `AGENTS.md` na raiz do repositório: todos leem
 antes de trabalhar e atualizam ao terminar. Ele contém o mapa de donos de
 arquivo (quem escreve onde), o protocolo de handoff e a definição de pronto.
