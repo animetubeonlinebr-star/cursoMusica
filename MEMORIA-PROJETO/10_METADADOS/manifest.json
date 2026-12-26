@@ -1,0 +1,532 @@
+{
+  "projeto": "CursoMusica",
+  "memoria_versao": "1.0",
+  "gerado_em": "2026-12-26",
+  "base": {
+    "branch": "test",
+    "commit": "923e08d"
+  },
+  "total_arquivos": 105,
+  "arquivos": [
+    {
+      "caminho": "AI_HANDOFF.md",
+      "bytes": 2817,
+      "sha256": "86cb1267a852b339c06390ac9a6889316d76a0e75f0ee4fda8df92acafb860fe"
+    },
+    {
+      "caminho": "CHANGELOG.md",
+      "bytes": 887,
+      "sha256": "9526f42e503e56b3f69be50153c2cec89501b29f6fa89b50d15a80caa0c35862"
+    },
+    {
+      "caminho": "CONFORMIDADE-SMPP.md",
+      "bytes": 7188,
+      "sha256": "a5a1bc9920067fad068609b1bdfba917af16c68b7f4837e5165b011c9a227486"
+    },
+    {
+      "caminho": "INDEX.md",
+      "bytes": 2790,
+      "sha256": "65b979ce76d02537ac7441417322184154455a2cd3b1d8f46051c37bdb2434ed"
+    },
+    {
+      "caminho": "PROJECT_STATE.md",
+      "bytes": 4029,
+      "sha256": "0074b091734e8b7b8cfc7a50194effaef515c6d776b1093eb3c5fd102ad714d3"
+    },
+    {
+      "caminho": "README.md",
+      "bytes": 1202,
+      "sha256": "6482f1c71198f5da0fdb0c27c888b596bb3bcccde035e70176afc5cdff65f96e"
+    },
+    {
+      "caminho": "validar_memoria.py",
+      "bytes": 2912,
+      "sha256": "f74e633ceb0ad274137b272c6ced1db45f6191bdbbad2076a76907feb064a677"
+    },
+    {
+      "caminho": "00_METODOLOGIA/README.md",
+      "bytes": 1351,
+      "sha256": "24f1e102b88ca2d0d48854d10e88c00b89e240eb6864262106f10554b26633ba"
+    },
+    {
+      "caminho": "00_METODOLOGIA/memoria.md",
+      "bytes": 37941,
+      "sha256": "2fccaffd47fe15e04f26c409c3957f9dbb7603e64152d51b51c8c4aaecf4c7ea"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/compilacao.md",
+      "bytes": 1089,
+      "sha256": "a6cfe3d3e1aaa408e6debd26241a44f947110059a5a586acabea658326c5193a"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/desenvolvimento.md",
+      "bytes": 1393,
+      "sha256": "a2a8dd357b0feab3a7ad4d3b70d51d657355a3cd5f79eff620534a982181b2b3"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/instalacao.md",
+      "bytes": 1071,
+      "sha256": "798a9ff7139d5fe38bb2191352509082ec2d399b4be0acfdca91769d3dd609f3"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/publicacao.md",
+      "bytes": 999,
+      "sha256": "7b5539d8f19fa7ae290c3f4cf301827a8ba5892cab27fb003b73f9ec18ef7ec3"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/testes.md",
+      "bytes": 1133,
+      "sha256": "18b5262ef6ab0983c5e98ee0fe259aa8160d5a35cd7dd19e9dadcae6e89599d6"
+    },
+    {
+      "caminho": "11_CONTEXTO_DE_SESSAO/tarefa-atual.md",
+      "bytes": 852,
+      "sha256": "233edae9b0730e185572b6ea686921952d285de6ab14068726b64b9e66f57397"
+    },
+    {
+      "caminho": "11_CONTEXTO_DE_SESSAO/encerramentos/REL-0001-2026-12-26.md",
+      "bytes": 1833,
+      "sha256": "afe465896c9077abcf3c4ee5ca7fb65af43cee2216ecaa73abf0f324d4460b53"
+    },
+    {
+      "caminho": "10_METADADOS/fontes.json",
+      "bytes": 2623,
+      "sha256": "ff78fbabdfad90a2b94126f2cc608256a87239dc37d7bb0bc1061db759a35df7"
+    },
+    {
+      "caminho": "10_METADADOS/schema.json",
+      "bytes": 1548,
+      "sha256": "47ec0d9fd29b691cf6a71f2aa63de619438dad53d27b7aff8ae3391c48215246"
+    },
+    {
+      "caminho": "02_REQUISITOS/nao-funcionais/RNF-0001.md",
+      "bytes": 1151,
+      "sha256": "8a1a51aa74d3da9817128f1d252762df79f97e182e3b4fcc182a620a240023bf"
+    },
+    {
+      "caminho": "02_REQUISITOS/nao-funcionais/RNF-0002.md",
+      "bytes": 1042,
+      "sha256": "c5179c03464443bd6a4e91f47ef7eb11952b175054d88cfbd664c31f60733274"
+    },
+    {
+      "caminho": "02_REQUISITOS/nao-funcionais/RNF-0003.md",
+      "bytes": 1052,
+      "sha256": "1bde1f3c4bc9bd787f06a442f8d016ed879cda195c23f3c37da1e2465eba78ce"
+    },
+    {
+      "caminho": "02_REQUISITOS/nao-funcionais/RNF-0004.md",
+      "bytes": 979,
+      "sha256": "cdd5546009cf2f8fdf58daa2fef39a2c6a89bbc4b94d3508f6a295e335f1b53b"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-001.md",
+      "bytes": 1367,
+      "sha256": "45878095519233e8db31a4197545c237e67d078521d9834d367459e4a95603e7"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-002.md",
+      "bytes": 1364,
+      "sha256": "095c91fe75800baef350c58bdc5fffda5e3a1981c725a7d15a9459a043fce5d7"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-003.md",
+      "bytes": 1282,
+      "sha256": "a2f3924ae385b13149c6f53bf62b77d26e10553b09d1ede609948ccd9648c8db"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-004.md",
+      "bytes": 1350,
+      "sha256": "f871b18942bb3d47857a2e1f5371bea9dcad298de5735c21e70d56486ad68630"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-005.md",
+      "bytes": 1110,
+      "sha256": "74e2bd1f54cf8f878155bf66739d3d88d934742ae268ef02d0502efa0cc063d8"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-006.md",
+      "bytes": 1205,
+      "sha256": "1f184310f529d92a606400740b12bccbe115c45e7e9f66d5431267b98e298d72"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-007.md",
+      "bytes": 1177,
+      "sha256": "db8be85a1fd740fe79d3fcc77f834dcfc97dbac7e2c2be126506521da101eb14"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-008.md",
+      "bytes": 1059,
+      "sha256": "9842dc079b59e22808a3f68e7b179ccc4a1adcdc8975cc4677f71d8ea64e9669"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-009.md",
+      "bytes": 1386,
+      "sha256": "5f3924263a16e0adc331c521a2f94b23aed363afa1cbb95cc76d067188b6bd9e"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-010.md",
+      "bytes": 1252,
+      "sha256": "5b55fda5a846c67b449a2f9fd5136b1e0560e811dad9d13b703bfc1969dd3607"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-011.md",
+      "bytes": 1180,
+      "sha256": "797b2ceca46b29b732f144c5c10834a3141d22c10e78f78c266b578d71bf4059"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-012.md",
+      "bytes": 1301,
+      "sha256": "c1311fa1012c4bd437c4d82c3d402103f683aae78d03e8199b5490a8a0e5f399"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-013.md",
+      "bytes": 1277,
+      "sha256": "24e3ef47fc5ceb6cc363cfc5635b81a9dadcf8701ae5382b55fe1929e9d9628b"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-014.md",
+      "bytes": 1360,
+      "sha256": "7f887b28e838b1d69359bac21a79e10045374119681f4f5510c7f7201e9d7638"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-015.md",
+      "bytes": 1389,
+      "sha256": "30666005a498d7a2b4c5bb847e7038765056212d8e829d3a40907e669a38e24f"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-016.md",
+      "bytes": 1420,
+      "sha256": "b8b3dd82e61bfbd8fa968cca77ea002e9163482d685899035ce70bc1e9517a08"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-017.md",
+      "bytes": 1572,
+      "sha256": "98757ab1f6e280e76e168f87fd347b080c5e3a7aff4c096d158e9bc6f3724bbf"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-018.md",
+      "bytes": 1460,
+      "sha256": "4739ec5bab0b55104ac68d84a5ff87803308b5821c5367e630baba70eaa607be"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-019.md",
+      "bytes": 1402,
+      "sha256": "b55ad1b49ee497b462bc05baa2c9a9018cafe57cd524b4fc6fdabc5dfd7636ef"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-020.md",
+      "bytes": 1347,
+      "sha256": "77114a9f2a1283573f95c25d593cc4763eabb84f02a421b8f7e80f7ad743d0ea"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-021.md",
+      "bytes": 1593,
+      "sha256": "53b37ab7a2867ab33342283817c9d8c4e2054e1f14685bb15c4feb921e1086d0"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-022.md",
+      "bytes": 1466,
+      "sha256": "36fa1747d1b2819dc447ece1e3bed28cae20f4f5cee5a6e60a843c0f90c0d0f7"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-023.md",
+      "bytes": 1487,
+      "sha256": "829a559fe511b383eb2f6dd2f0f177c2407ed4c64682f85ba76a9f16e2a1c701"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-024.md",
+      "bytes": 1655,
+      "sha256": "084e78f1598fcd85aacb4e6c61bbf833090566534eac214b749a30527c18b196"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-025.md",
+      "bytes": 1841,
+      "sha256": "7c0123f60674a9154d2fdb80ae3a618e846451f0aebdb1444576b1b79d352299"
+    },
+    {
+      "caminho": "02_REQUISITOS/funcionais/REQ-026.md",
+      "bytes": 2265,
+      "sha256": "3921216be8a0cd4385707de94feaaaabc39a423c33d28af9708936fa94bc3cb6"
+    },
+    {
+      "caminho": "02_REQUISITOS/restricoes/RES-0001.md",
+      "bytes": 609,
+      "sha256": "b2dffd3a6e53155fc8a1627be20d414b0155ec581f40520dd0f0d0b47ddcb469"
+    },
+    {
+      "caminho": "02_REQUISITOS/restricoes/RES-0002.md",
+      "bytes": 732,
+      "sha256": "e874192f61651be33471eca7c467a64f8bcf278f3e0aafa623e7c26ce1860d06"
+    },
+    {
+      "caminho": "02_REQUISITOS/restricoes/RES-0003.md",
+      "bytes": 621,
+      "sha256": "035679b253769e8fe83a17e0895c6e837a4b1ba6d1cb011adfaa027a3cad5fae"
+    },
+    {
+      "caminho": "01_IDENTIDADE/escopo.md",
+      "bytes": 1097,
+      "sha256": "27f0ceab5d965628835c2556b12e69b2faf7d7f0f8bfe8724c79e1a78e1d0791"
+    },
+    {
+      "caminho": "01_IDENTIDADE/glossario.md",
+      "bytes": 2292,
+      "sha256": "dc4452a398308530667365a94cc53effe933d8442fcb22b9458cba81dd8ea9ad"
+    },
+    {
+      "caminho": "01_IDENTIDADE/objetivo.md",
+      "bytes": 1193,
+      "sha256": "f5941dfff6938be5046a0fc632e4fa43c82d732e0d017e3c30500d911ab880fc"
+    },
+    {
+      "caminho": "01_IDENTIDADE/publico-alvo.md",
+      "bytes": 771,
+      "sha256": "90af5173742d7872917c6b965ea02a7810ca10683db80f7768d9a88ca5406633"
+    },
+    {
+      "caminho": "08_TRANSMISSAO/onboarding-desenvolvedor.md",
+      "bytes": 1150,
+      "sha256": "fb483ee97dbea63a72ee4c4cd3f3933108f0c52e5d294f0892f7f4e95926c5b7"
+    },
+    {
+      "caminho": "08_TRANSMISSAO/onboarding-ia.md",
+      "bytes": 1052,
+      "sha256": "dac8eee3ce74c15d4971ba58aa746d37a49d865c62346a8cd6a860cbd18c506d"
+    },
+    {
+      "caminho": "08_TRANSMISSAO/onboarding-usuario.md",
+      "bytes": 1167,
+      "sha256": "1504244ea053a3a7889d206ff7e41ce851c6f6c8fcb7e399699e6f37a131effc"
+    },
+    {
+      "caminho": "08_TRANSMISSAO/visao-gerencial.md",
+      "bytes": 1441,
+      "sha256": "37a6e286a309a828502eaacef6a479c0e9ebc1f1c3f525a04994b446d17d70dd"
+    },
+    {
+      "caminho": "12_CONFLITOS/CONFLITO-0001-status-desatualizado.md",
+      "bytes": 1271,
+      "sha256": "937352170418066fb94bc6b4674b4ee3b7bf758cdfd2488f4cafce8b1115ea1a"
+    },
+    {
+      "caminho": "12_CONFLITOS/CONFLITO-0002-matriz-de-rastreabilidade-desatualizada.md",
+      "bytes": 1628,
+      "sha256": "ab476e8157d128f73aaa71aeb8304c472e06ab6ed7ffed9ae94166b02eed2776"
+    },
+    {
+      "caminho": "12_CONFLITOS/CONFLITO-0003-agents-contagens-divergentes.md",
+      "bytes": 1066,
+      "sha256": "62525a4a0e09711320d00f731b5dcb0a53ca976c9ff96ef111b6b7d16f7ff9a5"
+    },
+    {
+      "caminho": "12_CONFLITOS/CONFLITO-0004-glasgow-kiss-duas-versoes.md",
+      "bytes": 936,
+      "sha256": "2df065a6cff37c4f64db594671f71f45f6939dd15344387a755739a8edf8cd31"
+    },
+    {
+      "caminho": "07_ESTADO/bugs.md",
+      "bytes": 768,
+      "sha256": "2ca1d66a06312ad56245140a1d5f14d46587f92a2e2cb265e45ccf0939c8f16e"
+    },
+    {
+      "caminho": "07_ESTADO/modulos.md",
+      "bytes": 1794,
+      "sha256": "745c783d922a29d2537e33a6117cb63beadfe4fb3c05f6d4ff620ef19c78c00d"
+    },
+    {
+      "caminho": "07_ESTADO/pendencias.md",
+      "bytes": 1158,
+      "sha256": "1259691f1083098b2e6d6ce2b3532e95dc037f929785bb3d9558bb4c2fe6b0c5"
+    },
+    {
+      "caminho": "07_ESTADO/tarefas.md",
+      "bytes": 1727,
+      "sha256": "a58887a6745ef8c186495d9eedfa6c7698c3ef46860f40b3b2610e9bda7cf49b"
+    },
+    {
+      "caminho": "05_HISTORICO/problemas/BUG-0001.md",
+      "bytes": 497,
+      "sha256": "4967ba18b50ec74ef7e2e6abfdf74c4c05223f54082492a637bec5873754f730"
+    },
+    {
+      "caminho": "05_HISTORICO/problemas/BUG-0002.md",
+      "bytes": 562,
+      "sha256": "073f7819b123268d3cc6aa7e78e3d1d828e333279decebac0c420f5c846ce4cb"
+    },
+    {
+      "caminho": "05_HISTORICO/problemas/BUG-0003.md",
+      "bytes": 534,
+      "sha256": "6b53430c27e331d2551d142cd060567851193fe44c725f504dbbdd337221fc20"
+    },
+    {
+      "caminho": "05_HISTORICO/problemas/BUG-0004.md",
+      "bytes": 544,
+      "sha256": "877dae09efab572652b306eeea844a2b184c865d88df4679ca67e30d0a701083"
+    },
+    {
+      "caminho": "05_HISTORICO/problemas/BUG-0005.md",
+      "bytes": 549,
+      "sha256": "76ce3f9bc5a574becd18ecdd58b6c02f44da99846bfc96cc276d0ac7893d9398"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0001.md",
+      "bytes": 608,
+      "sha256": "f4f5ef9703c9eaed86d2d678b39166b20ecd4cd2c1805e1dacaa175bf86ec06e"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0002.md",
+      "bytes": 571,
+      "sha256": "45815fc2333b613e24f88903f2558bd02e5c11ff85a4a40157d466817d5b28a8"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0003.md",
+      "bytes": 570,
+      "sha256": "d71547cc1e153a056846563e9f96a85496da5f5b67e0db9873ae5344c2fc694f"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0004.md",
+      "bytes": 544,
+      "sha256": "d0f28daa1ffeb74ac5fb2543d502ff68fd74e620709fe4becd0aa7b3f778c03f"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0005.md",
+      "bytes": 645,
+      "sha256": "b4d398958251e69fd5c503c311a6e162273a671e7774d61a5c4d8d237213d456"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0006.md",
+      "bytes": 593,
+      "sha256": "4253217f63eb2d751da01d3a9ffc133ef1e2b718c862b0c30e3db1d92a56e60b"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0007.md",
+      "bytes": 728,
+      "sha256": "93c52136a493cc88dd99c066ec8814a0e63da18b7f1ec5d92c3e6572fe00219b"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0008.md",
+      "bytes": 546,
+      "sha256": "89caa4b206f89e739cb1236bab8722d33868af4de1628d3eb78cb42e4252368d"
+    },
+    {
+      "caminho": "05_HISTORICO/tentativas/TENT-0001.md",
+      "bytes": 1741,
+      "sha256": "bdeeb574ba08c450ad0fa51d81a73fff2756ed17fb18e646ab942786f004e63b"
+    },
+    {
+      "caminho": "05_HISTORICO/tentativas/TENT-0002.md",
+      "bytes": 1621,
+      "sha256": "bf6e1b36fdccc072f2fca2cec956f923ca07488a921aef02905a8d3cd6302668"
+    },
+    {
+      "caminho": "05_HISTORICO/solucoes/SOL-0001.md",
+      "bytes": 633,
+      "sha256": "b626552174b0be9c8d425031a68980889f163b77dab53aeaea3ffa872e2378fe"
+    },
+    {
+      "caminho": "05_HISTORICO/solucoes/SOL-0002.md",
+      "bytes": 567,
+      "sha256": "85ec2e285421c8b1a95ff6ce97619799f6846cc897880323dbec5e66493a08f1"
+    },
+    {
+      "caminho": "05_HISTORICO/solucoes/SOL-0003.md",
+      "bytes": 580,
+      "sha256": "43bdd0698836e8b7f5de758bf8134c9bd04973736061ed687440a0ee268e8bde"
+    },
+    {
+      "caminho": "05_HISTORICO/solucoes/SOL-0004.md",
+      "bytes": 595,
+      "sha256": "d3717fe6f5e0ad4634484e6e0478829353164b4f584e0cf6bc0076de49524421"
+    },
+    {
+      "caminho": "03_ARQUITETURA/componentes.md",
+      "bytes": 2349,
+      "sha256": "6505762f444dc1486cd938325a9a686de3c5c862c92c013b3bb366174774d92d"
+    },
+    {
+      "caminho": "03_ARQUITETURA/dados-e-integracoes.md",
+      "bytes": 1524,
+      "sha256": "edef4d44f770f4e43434f770329ad7e17961f209004409e75a595dd0d0f52f2e"
+    },
+    {
+      "caminho": "03_ARQUITETURA/visao-geral.md",
+      "bytes": 3190,
+      "sha256": "7ce3a7a94b26125e141e280ae686fb3a65ce3d1106aac5c0f4302765cc1a902a"
+    },
+    {
+      "caminho": "03_ARQUITETURA/diagramas/arquitetura.md",
+      "bytes": 1007,
+      "sha256": "f8bba72dd1f808394264b7a550d4cd7664b34d6313ff7a4f7e4ae08ee2dbbe15"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0001.md",
+      "bytes": 912,
+      "sha256": "d8933bc628472f55224840a5f4888d021a81fed3a274d6faee9859dbc6f4a790"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0002.md",
+      "bytes": 985,
+      "sha256": "a5e507e40e1c3b4b6c3e34fbe577dbc4a029ef64f0ca647606805afec93d5f06"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0003.md",
+      "bytes": 944,
+      "sha256": "b405aed5b7ce5e270cbca1fb3e7f97f749b697052620b5cfe64391e49e3fe1fd"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0004.md",
+      "bytes": 1014,
+      "sha256": "72f34a6e4e10edb6aa0a212c3d3322008bf6bc9db7d1af6a8974f8840dce480d"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0005.md",
+      "bytes": 906,
+      "sha256": "029869864a0925e28da040335ca92c91dec42255b027678f8ebc73d0ff92d57e"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0006.md",
+      "bytes": 896,
+      "sha256": "8c2fd5d301f72f9a0c6ca30b3aa94dae09704d9095b063a95e6aef35b77d719d"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0007.md",
+      "bytes": 900,
+      "sha256": "fab04f138584da48a4624c3d81392d69ee618c3f843baf60b5831543ae135a1c"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0008.md",
+      "bytes": 918,
+      "sha256": "6b5d812b848b63469c2877478ef85c39ac4ffb4d80abcf7e54f946e030509286"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0009.md",
+      "bytes": 921,
+      "sha256": "7e6d93162b0d9b348484e3e1112469777601ad4f9a6402d26a9e8804e52906a7"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/ADR-0010.md",
+      "bytes": 966,
+      "sha256": "de45dd848960c848fc3796c0327bb6878182c4bf7df22928e26cca4476971c6a"
+    },
+    {
+      "caminho": "04_DECISOES/ADR/INDICE.md",
+      "bytes": 1971,
+      "sha256": "972f6e6d067a06eb140ba0bc033d416b3f39fc6646bf5f4183f090f9ac2004dd"
+    },
+    {
+      "caminho": "09_EVIDENCIAS/logs/testes-2026-12-26.log",
+      "bytes": 308,
+      "sha256": "c847b5a4eff87e328574647e92495473db15bafc4accb489fb3ffa9164b6674c"
+    },
+    {
+      "caminho": "09_EVIDENCIAS/validacoes/validacao-inicial.md",
+      "bytes": 1371,
+      "sha256": "216841fab94c2feaa4cabf8ea64ac428f7b6634b75ccfba2611dc4f33e33e893"
+    },
+    {
+      "caminho": "09_EVIDENCIAS/testes/TEST-0001.md",
+      "bytes": 1492,
+      "sha256": "5f1e94020bc39e25d15e9d9dde1ca008754955ac29421e63da661dd2fdd7a8a0"
+    }
+  ]
+}

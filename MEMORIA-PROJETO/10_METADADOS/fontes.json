@@ -1,0 +1,89 @@
+{
+  "gerado_em": "2026-12-26",
+  "fontes": [
+    {
+      "caminho": "memoria.md",
+      "tipo": "norma",
+      "finalidade": "SMPP v1.0 — metodologia da memória",
+      "classificacao": "aprovada pelo solicitante"
+    },
+    {
+      "caminho": "AGENTS.md",
+      "tipo": "memoria do time de agentes",
+      "finalidade": "contexto, donos de arquivo, registro de decisões",
+      "classificacao": "confirmada parcialmente (histórico append-only)"
+    },
+    {
+      "caminho": "docs/REQUIREMENTS.md",
+      "tipo": "requisitos",
+      "finalidade": "REQ-001…REQ-026 + matriz",
+      "classificacao": "aprovada; matriz desatualizada (CONFLITO-0002)"
+    },
+    {
+      "caminho": "docs/MUSIC.md",
+      "tipo": "conteúdo musical",
+      "finalidade": "verdade musical do curso",
+      "classificacao": "aprovada"
+    },
+    {
+      "caminho": "docs/adr/",
+      "tipo": "decisões",
+      "finalidade": "ADR-0001…ADR-0010",
+      "classificacao": "9 aceitas + 1 proposta (ADR-0002)"
+    },
+    {
+      "caminho": "docs/DATA.md, docs/DATA-MODEL.md",
+      "tipo": "modelo de dados",
+      "finalidade": "schema e medição",
+      "classificacao": "confirmada por código"
+    },
+    {
+      "caminho": "docs/QA.md",
+      "tipo": "testes/defeitos",
+      "finalidade": "estratégia e QA-001…QA-005",
+      "classificacao": "confirmada"
+    },
+    {
+      "caminho": "docs/STATUS.md",
+      "tipo": "status",
+      "finalidade": "ciclo de 2026-11-07",
+      "classificacao": "OBSOLETA (CONFLITO-0001)"
+    },
+    {
+      "caminho": "docs/PLAN.md, docs/RISKS.md, docs/ROADMAP.md",
+      "tipo": "planejamento",
+      "finalidade": "milestones e riscos",
+      "classificacao": "declarada"
+    },
+    {
+      "caminho": "docs/LICKS.md, docs/licks/",
+      "tipo": "conteúdo",
+      "finalidade": "catálogo e relatórios de licks",
+      "classificacao": "confirmada por ferramenta (28/28)"
+    },
+    {
+      "caminho": "Source/**",
+      "tipo": "código",
+      "finalidade": "estado real da implementação",
+      "classificacao": "fonte prioritária para estado (§7.2)"
+    },
+    {
+      "caminho": "tests/**",
+      "tipo": "testes",
+      "finalidade": "suíte unitária e teste de uso",
+      "classificacao": "não executada nesta sessão"
+    },
+    {
+      "caminho": "instalador/",
+      "tipo": "artefato",
+      "finalidade": "instalador Windows + migrador",
+      "classificacao": "confirmada (ls/sha256)"
+    },
+    {
+      "caminho": ".github/workflows/",
+      "tipo": "CI",
+      "finalidade": "ci.yml, release.yml, usage-test.yml",
+      "classificacao": "confirmada por leitura"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-26",
+  "campos_minimos": [
+    "id",
+    "titulo",
+    "tipo",
+    "status",
+    "versao",
+    "criado_em",
+    "atualizado_em",
+    "origem",
+    "responsavel",
+    "fontes",
+    "relacionamentos",
+    "observacoes"
+  ],
+  "prefixos": {
+    "REQ": "requisito funcional",
+    "RNF": "requisito nao-funcional",
+    "RES": "restricao",
+    "ADR": "decisao arquitetural",
+    "EVT": "evento",
+    "BUG": "problema",
+    "SOL": "solucao",
+    "TENT": "tentativa",
+    "PROC": "procedimento",
+    "TEST": "evidencia de teste",
+    "EVD": "evidencia",
+    "TASK": "tarefa",
+    "RISK": "risco",
+    "CONFLITO": "conflito entre fontes",
+    "REL": "relatorio de encerramento"
+  },
+  "status_requisito": [
+    "PROPOSTO",
+    "EM_ANALISE",
+    "APROVADO",
+    "EM_IMPLEMENTACAO",
+    "IMPLEMENTADO",
+    "TESTADO",
+    "REJEITADO",
+    "SUPERADO",
+    "PENDENTE"
+  ],
+  "status_teste": [
+    "NAO_EXECUTADO",
+    "PASSOU",
+    "FALHOU",
+    "BLOQUEADO",
+    "NAO_APLICAVEL"
+  ],
+  "status_decisao": [
+    "PROPOSTA",
+    "ACEITA",
+    "REJEITADA",
+    "SUPERADA",
+    "A CONFIRMAR"
+  ],
+  "classificacao_tarefa": [
+    "CONCLUIDA_E_VALIDADA",
+    "IMPLEMENTADA_AGUARDANDO_TESTES",
+    "IMPLEMENTADA_AGUARDANDO_PUBLICACAO",
+    "PARCIALMENTE_CONCLUIDA",
+    "BLOQUEADA",
+    "REJEITADA",
+    "CANCELADA"
+  ],
+  "formato_data": "AAAA-MM-DD (ISO 8601 com fuso quando houver horário)",
+  "proibido": [
+    "senhas",
+    "tokens",
+    "chaves privadas",
+    "credenciais",
+    "dados pessoais desnecessarios"
+  ]
+}
