@@ -2,6 +2,22 @@
 
 > Repositório `animetubeonlinebr-star/cursoMusica`, branch `memoria`. Esta pasta (`MEMORIA-PROJETO/`) é a memória externa do projeto.
 
+## Normas do responsável (a partir de 2026-12-26)
+
+1. **A memória mora na branch `memoria`** e essa branch é **exclusiva** para memória
+   (`MEMORIA-PROJETO/**`, `memoria.md` e a linha do `AGENTS.md` §7).
+2. **A cada etapa**, atualizar a memória segundo `00_METODOLOGIA/memoria.md`.
+3. **A cada push**, atualizar a memória com o que o push entrega.
+4. **Onboarding de agente/usuário** sai desta branch (`AI_HANDOFF` + `08_TRANSMISSAO/`).
+5. **Toda etapa** verifica se os testes precisam de atualização.
+6. **`teste/teste.md`** é a rotina completa de testes: atualizar **a cada erro** (§6) e
+   **a cada resultado não esperado** (§7, que vira caso de teste).
+7. **Antes de um ciclo de testes**, conferir em `teste/teste.md` §3 o que é possível no
+   ambiente e atualizar o arquivo.
+
+Detalhe em `00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md` (NORMA-001…011) e
+`06_PROCEDIMENTOS/PROC-0006` (memória), `PROC-0007` (testes) e `PROC-0008` (equipe).
+
 ## Regras de trabalho (resumo do §13 do SMPP)
 
 1. Leia `INDEX.md` e `PROJECT_STATE.md` antes de agir.
@@ -35,6 +51,9 @@ App desktop Windows (C++17 + JUCE 8.0.4) que ensina guitarra: explica o tópico,
 
 ## Próxima atividade recomendada
 
-1. Credencial do repositório para publicar a branch (`GITHUB_TOKEN` vazio nesta sessão).
-2. Fechar os licks de artista pendentes (5 músicas do Kotzen/Winery Dogs sem arquivo).
-3. Atualizar `docs/STATUS.md` ou marcá-lo como histórico (CONFLITO-0001).
+1. **Credencial do repositório** para publicar as branches `memoria` e
+   `feat/rotina-de-testes` (`GITHUB_TOKEN` vazio nesta sessão).
+2. **Enviar o `equipe.md`** (pedido na norma NORMA-011 e não encontrado no repositório)
+   para reconciliar `PROC-0008`.
+3. Rodar o ciclo mínimo de `teste/teste.md` §9 num ambiente com `libpq`/PostgreSQL.
+4. Fechar os licks de artista pendentes (5 músicas sem arquivo).

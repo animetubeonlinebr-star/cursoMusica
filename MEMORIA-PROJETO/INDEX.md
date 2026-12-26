@@ -10,6 +10,7 @@
 | `README.md` | o que é esta memória e como usá-la |
 | `validar_memoria.py` | validador (IDs duplicados, links, estados) |
 | `CONFORMIDADE-SMPP.md` | passo a passo do SMPP × onde foi cumprido |
+| `00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md` | normas de processo dadas pelo responsável (NORMA-001…011) |
 
 ## Categorias
 
@@ -26,7 +27,7 @@
 | `05_HISTORICO/problemas/` | defeitos encontrados | `BUG-0001`… |
 | `05_HISTORICO/solucoes/` | soluções reutilizáveis | `SOL-0001`… |
 | `05_HISTORICO/tentativas/` | tentativas malsucedidas (causa confirmada × hipótese) | `TENT-0001`… |
-| `06_PROCEDIMENTOS/` | desenvolvimento, instalação, compilação, testes, publicação | `PROC-0001`…`PROC-0005` |
+| `06_PROCEDIMENTOS/` | desenvolvimento, instalação, compilação, testes, publicação, memória, rotina de testes e processo de equipe | `PROC-0001`…`PROC-0008` |
 | `07_ESTADO/` | módulos, tarefas, bugs, pendências | `TASK-*`, `BUG-*` |
 | `08_TRANSMISSAO/` | onboarding de IA, usuário, desenvolvedor e visão gerencial | — |
 | `09_EVIDENCIAS/` | testes executados, logs, validações, capturas | `TEST-0001`… |
@@ -47,3 +48,6 @@
 | `AGENTS.md` | memória histórica do time de agentes (append-only) |
 | `Source/**` | implementação (verdade sobre o estado) |
 | `tests/**` | suíte unitária e teste de uso |
+| `teste/teste.md` | rotina completa de testes (branch `feat/rotina-de-testes`, base `test`) |
+| `equipe.md` | **INFORMAÇÃO NÃO ENCONTRADA** (pedido na NORMA-011; ver P-12) |
+| `.agents/agents/*.md` | 20 papéis do time (fonte do `PROC-0008`) |

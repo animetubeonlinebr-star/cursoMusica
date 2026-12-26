@@ -84,6 +84,24 @@
       "tipo": "CI",
       "finalidade": "ci.yml, release.yml, usage-test.yml",
       "classificacao": "confirmada por leitura"
+    },
+    {
+      "caminho": "teste/teste.md",
+      "tipo": "rotina de testes",
+      "finalidade": "rotina completa de teste, catálogo TC e registros E/R (branch feat/rotina-de-testes)",
+      "classificacao": "criada por norma do responsavel; nao publicada"
+    },
+    {
+      "caminho": "equipe.md",
+      "tipo": "NAO ENCONTRADO",
+      "finalidade": "norma NORMA-011 pede leitura para estruturar o processo de equipe",
+      "classificacao": "INFORMACAO NAO ENCONTRADA (ver P-12)"
+    },
+    {
+      "caminho": ".agents/agents/*.md",
+      "tipo": "papeis do time",
+      "finalidade": "fonte do PROC-0008 (20 papeis)",
+      "classificacao": "confirmada por leitura"
     }
   ]
 }

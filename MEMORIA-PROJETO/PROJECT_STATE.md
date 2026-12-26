@@ -51,6 +51,15 @@ Fonte: `Source/Course/ModuleCatalog.cpp`; valores musicais fixados em `docs/MUSI
 | CI Linux (build + testes) | declarado verde em PRs | `.github/workflows/ci.yml` |
 | Teste de uso (aceitação) | declarado | `tools/usage-test.sh`, `usage-test.yml` |
 
+## Processo (normas do responsável, 2026-12-26)
+
+| Item | Onde | Estado |
+|---|---|---|
+| Memória exclusiva na branch `memoria` | `00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md` | vigente |
+| Rotina de memória por etapa/push | `06_PROCEDIMENTOS/PROC-0006` | vigente |
+| Rotina de testes | `teste/teste.md` (branch `feat/rotina-de-testes`) | criada, **não publicada** |
+| Procedimento de equipe (20 papéis) | `06_PROCEDIMENTOS/PROC-0008` | vigente; `equipe.md` ausente |
+
 ## Bugs conhecidos
 
 QA-001 a QA-005, todos **corrigidos** (`docs/QA.md`). Nenhum bug aberto registrado; ver `07_ESTADO/bugs.md`.
@@ -62,7 +71,9 @@ QA-001 a QA-005, todos **corrigidos** (`docs/QA.md`). Nenhum bug aberto registra
 3. Latência real não medida em Windows (R-02).
 4. Licks de artista: 5 músicas aguardando arquivos.
 5. `docs/STATUS.md` desatualizado (CONFLITO-0001).
-6. Publicação da branch `memoria` bloqueada por falta de credencial.
+6. Publicação das branches `memoria` e `feat/rotina-de-testes` bloqueada por falta de credencial.
+7. `equipe.md` não encontrado (NORMA-011) — `PROC-0008` montado a partir de `.agents/agents/`.
+8. Ciclo mínimo de testes (`teste/teste.md` §9) não executado neste ambiente.
 
 ## Próxima atividade recomendada
 

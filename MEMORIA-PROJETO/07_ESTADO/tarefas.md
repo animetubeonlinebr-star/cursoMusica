@@ -32,3 +32,24 @@
 - **Responsável:** module-author + painel de revisão
 - **Objetivo:** implementar as etapas 14–20 de `docs/MUSIC.md` no padrão dos módulos 1–13.
 - **Dependências:** `docs/MUSIC.md` §etapas 14–20; pipeline (autor → painel → merge).
+
+## TASK-0004 — Registrar as normas de processo e a rotina de memória
+
+- **Status:** CONCLUIDA_E_VALIDADA (documento) / publicação **BLOQUEADA**
+- **Responsável:** agente openhands
+- **Objetivo:** registrar as normas do responsável (NORMA-001…011) e o procedimento de
+  memória por etapa/push.
+- **Feito:** `00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md`, `PROC-0006`, `PROC-0008`,
+  `EVT-0009`, atualização de `AI_HANDOFF`/`INDEX`/`PROJECT_STATE`.
+- **Evidência:** este registro + validador da memória (0 erros).
+
+## TASK-0005 — Criar a rotina completa de testes (`teste/teste.md`)
+
+- **Status:** IMPLEMENTADA_AGUARDANDO_PUBLICACAO
+- **Responsável:** agente openhands (dono final: `qa` + `set`)
+- **Objetivo:** rotina de teste completa, viva, atualizada a cada erro e a cada
+  resultado não esperado.
+- **Feito:** `teste/teste.md` (branch `feat/rotina-de-testes`, commit `28fd694`) com
+  11 grupos de teste, `TC-001…TC-013`, `E-001…E-003`, `R-001…R-003`, pré-ciclo por
+  ambiente e ciclo mínimo antes de push.
+- **Falta:** publicar a branch e rodar o ciclo mínimo (bloqueado por `libpq`/PostgreSQL).

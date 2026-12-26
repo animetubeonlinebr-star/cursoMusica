@@ -1,22 +1,22 @@
 {
   "projeto": "CursoMusica",
-  "memoria_versao": "1.0",
+  "memoria_versao": "1.1",
   "gerado_em": "2026-12-26",
   "base": {
     "branch": "test",
     "commit": "923e08d"
   },
-  "total_arquivos": 105,
+  "total_arquivos": 110,
   "arquivos": [
     {
       "caminho": "AI_HANDOFF.md",
-      "bytes": 2817,
-      "sha256": "86cb1267a852b339c06390ac9a6889316d76a0e75f0ee4fda8df92acafb860fe"
+      "bytes": 3933,
+      "sha256": "a7dfd7861c2a0eb398556e41fab602e0530b280085f937382cf5d5962666950e"
     },
     {
       "caminho": "CHANGELOG.md",
-      "bytes": 887,
-      "sha256": "9526f42e503e56b3f69be50153c2cec89501b29f6fa89b50d15a80caa0c35862"
+      "bytes": 1778,
+      "sha256": "6b2f6ce2c18a7467efd6ee172a52f35c2e529c9c867a8da9867d63443eb47917"
     },
     {
       "caminho": "CONFORMIDADE-SMPP.md",
@@ -25,13 +25,13 @@
     },
     {
       "caminho": "INDEX.md",
-      "bytes": 2790,
-      "sha256": "65b979ce76d02537ac7441417322184154455a2cd3b1d8f46051c37bdb2434ed"
+      "bytes": 3196,
+      "sha256": "ac81b6b8fef3e7c22982987f91081ed0f710d4f33f5c470e8af315e7a95110bc"
     },
     {
       "caminho": "PROJECT_STATE.md",
-      "bytes": 4029,
-      "sha256": "0074b091734e8b7b8cfc7a50194effaef515c6d776b1093eb3c5fd102ad714d3"
+      "bytes": 4707,
+      "sha256": "692e1f043aab4d21b0bea97f7e38b036d80671c6a02670a64abb1ae0a520daf8"
     },
     {
       "caminho": "README.md",
@@ -44,6 +44,11 @@
       "sha256": "f74e633ceb0ad274137b272c6ced1db45f6191bdbbad2076a76907feb064a677"
     },
     {
+      "caminho": "00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md",
+      "bytes": 3119,
+      "sha256": "77177c385d07d78de7b41b8b87f252d32717b123fddb8927a7d15a3426607370"
+    },
+    {
       "caminho": "00_METODOLOGIA/README.md",
       "bytes": 1351,
       "sha256": "24f1e102b88ca2d0d48854d10e88c00b89e240eb6864262106f10554b26633ba"
@@ -52,6 +57,21 @@
       "caminho": "00_METODOLOGIA/memoria.md",
       "bytes": 37941,
       "sha256": "2fccaffd47fe15e04f26c409c3957f9dbb7603e64152d51b51c8c4aaecf4c7ea"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/PROC-0006-rotina-de-memoria.md",
+      "bytes": 2061,
+      "sha256": "ed41660261fe55516606f96b61236db7fe0cc8749b62f39cabded51358e4b6e5"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/PROC-0007-rotina-de-testes.md",
+      "bytes": 1810,
+      "sha256": "5c0dd4f98c317e135ecc00789eca285896dcd64f041ad2d079c4f1762b9a0255"
+    },
+    {
+      "caminho": "06_PROCEDIMENTOS/PROC-0008-processo-de-equipe.md",
+      "bytes": 5643,
+      "sha256": "028c5d5ad8439a671d62aa3b1821fcc0c21d78f39838b3b5b3c0a53f4b040cd3"
     },
     {
       "caminho": "06_PROCEDIMENTOS/compilacao.md",
@@ -90,8 +110,8 @@
     },
     {
       "caminho": "10_METADADOS/fontes.json",
-      "bytes": 2623,
-      "sha256": "ff78fbabdfad90a2b94126f2cc608256a87239dc37d7bb0bc1061db759a35df7"
+      "bytes": 3298,
+      "sha256": "261c32125eb449746961ad484748c0d6cb00aa3231cdf916f1d93771842cb974"
     },
     {
       "caminho": "10_METADADOS/schema.json",
@@ -335,13 +355,13 @@
     },
     {
       "caminho": "07_ESTADO/pendencias.md",
-      "bytes": 1158,
-      "sha256": "1259691f1083098b2e6d6ce2b3532e95dc037f929785bb3d9558bb4c2fe6b0c5"
+      "bytes": 1585,
+      "sha256": "cc8384f4fc16bccf38236417a6321836d407ef221bc0ee1a0aee13f4a8a67b50"
     },
     {
       "caminho": "07_ESTADO/tarefas.md",
-      "bytes": 1727,
-      "sha256": "a58887a6745ef8c186495d9eedfa6c7698c3ef46860f40b3b2610e9bda7cf49b"
+      "bytes": 2849,
+      "sha256": "0a6534b43204e3dc8c556087bd8968904b2a8f57cb12a33af4da82323b77bc82"
     },
     {
       "caminho": "05_HISTORICO/problemas/BUG-0001.md",
@@ -407,6 +427,11 @@
       "caminho": "05_HISTORICO/eventos/EVT-0008.md",
       "bytes": 546,
       "sha256": "89caa4b206f89e739cb1236bab8722d33868af4de1628d3eb78cb42e4252368d"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0009.md",
+      "bytes": 1702,
+      "sha256": "186352bd84bf50344263f0df446bc2953dda9c5cbab365ab8cc747b5981f7730"
     },
     {
       "caminho": "05_HISTORICO/tentativas/TENT-0001.md",
