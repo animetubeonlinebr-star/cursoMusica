@@ -15,6 +15,7 @@
 | P-09 | Latência real não medida em Windows | validação | não | R-02 |
 | P-10 | Suíte de testes não executada neste ambiente | validação | sim (confiança) | `TEST-0001` |
 | P-11 | Licks de apostila: revisão assistida de 63 sistemas | conteúdo | não | `TENT-0001` |
-| P-12 | `equipe.md` pedido na NORMA-011 **não encontrado**; `PROC-0008` montado a partir de `.agents/agents/` | processo | sim (reconciliar) | `NORMA-011` |
-| P-13 | Publicar a branch `feat/rotina-de-testes` (`teste/teste.md`, commit `28fd694`) | operacional | sim (entrega) | `TASK-0005` |
+| P-12 | ~~`equipe.md` não encontrado~~ **RESOLVIDO**: o anexo chegou como `equipecurso_musica.md`; equipe criada (`.agents/EQUIPE.md`) | processo | não | `TASK-0006` |
+| P-13 | Publicar a branch `docs/rotina-de-testes-main` (`teste/teste.md`, commit `905a07e`, base `main`) | operacional | sim (entrega) | `TASK-0005` |
+| P-15 | Publicar a branch `feat/equipe` (equipe do anexo, commit `3fbe20d`) | operacional | sim (entrega) | `TASK-0006` |
 | P-14 | Rodar o ciclo mínimo de `teste/teste.md` §9 (precisa de libpq/PostgreSQL) | validação | sim (confiança) | `TEST-0001` |

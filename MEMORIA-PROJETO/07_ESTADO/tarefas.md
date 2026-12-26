@@ -49,7 +49,18 @@
 - **Responsável:** agente openhands (dono final: `qa` + `set`)
 - **Objetivo:** rotina de teste completa, viva, atualizada a cada erro e a cada
   resultado não esperado.
-- **Feito:** `teste/teste.md` (branch `feat/rotina-de-testes`, commit `28fd694`) com
+- **Feito:** `teste/teste.md` (branch `docs/rotina-de-testes-main`, commit `905a07e`) com
   11 grupos de teste, `TC-001…TC-013`, `E-001…E-003`, `R-001…R-003`, pré-ciclo por
   ambiente e ciclo mínimo antes de push.
 - **Falta:** publicar a branch e rodar o ciclo mínimo (bloqueado por `libpq`/PostgreSQL).
+
+## TASK-0006 — Criar a equipe a partir do anexo `equipecurso_musica.md`
+
+- **Status:** IMPLEMENTADA_AGUARDANDO_PUBLICACAO
+- **Responsável:** agente openhands
+- **Objetivo:** criar a equipe do projeto a partir do anexo do responsável.
+- **Feito:** `.agents/EQUIPE.md` (17 papéis mapeados, ETAPA 0–13, gates G0–G12,
+  artefatos, 15 regras, DoD), 7 agentes novos, `.agents/README.md` atualizado,
+  `13_EQUIPE/` na memória, `CONFLITO-0005` e `PROC-0008` revisado.
+- **Branch:** `feat/equipe` (commit `3fbe20d`).
+- **Falta:** publicar a branch (sem credencial).

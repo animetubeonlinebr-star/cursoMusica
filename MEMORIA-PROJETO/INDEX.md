@@ -33,7 +33,8 @@
 | `09_EVIDENCIAS/` | testes executados, logs, validações, capturas | `TEST-0001`… |
 | `10_METADADOS/` | `manifest.json`, `schema.json`, `fontes.json` | — |
 | `11_CONTEXTO_DE_SESSAO/` | tarefa atual e relatórios de encerramento | `REL-0001`… |
-| `12_CONFLITOS/` | divergências entre fontes, preservadas | `CONFLITO-0001`… |
+| `12_CONFLITOS/` | divergências entre fontes, preservadas | `CONFLITO-0001`…`CONFLITO-0005` |
+| `13_EQUIPE/` | equipe, etapas e gates (a partir do anexo `equipecurso_musica.md`) | — |
 
 ## Fontes externas (fora da memória)
 
@@ -49,5 +50,6 @@
 | `Source/**` | implementação (verdade sobre o estado) |
 | `tests/**` | suíte unitária e teste de uso |
 | `teste/teste.md` | rotina completa de testes (branch `feat/rotina-de-testes`, base `test`) |
-| `equipe.md` | **INFORMAÇÃO NÃO ENCONTRADA** (pedido na NORMA-011; ver P-12) |
+| `equipecurso_musica.md` | anexo do responsável: equipe, etapas, gates, DoD (fonte do `13_EQUIPE/`) |
+| `.agents/EQUIPE.md` | elenco oficial aplicado ao repositório (branch `feat/equipe`) |
 | `.agents/agents/*.md` | 20 papéis do time (fonte do `PROC-0008`) |

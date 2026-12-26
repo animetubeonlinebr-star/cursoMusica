@@ -1,7 +1,7 @@
 # PROC-0007 — Rotina de testes (procedimento de trabalho)
 
 - **Status:** vigente desde 2026-12-26
-- **Arquivo operacional:** `teste/teste.md` (branch `feat/rotina-de-testes`, base `test`)
+- **Arquivo operacional:** `teste/teste.md` (branch `docs/rotina-de-testes-main`, base `test`)
 - **Fonte da norma:** `00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md` NORMA-005…010
 
 ## Papéis

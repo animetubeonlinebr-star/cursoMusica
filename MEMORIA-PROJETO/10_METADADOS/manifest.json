@@ -1,12 +1,12 @@
 {
   "projeto": "CursoMusica",
-  "memoria_versao": "1.1",
+  "memoria_versao": "1.2",
   "gerado_em": "2026-12-26",
   "base": {
     "branch": "test",
     "commit": "923e08d"
   },
-  "total_arquivos": 110,
+  "total_arquivos": 114,
   "arquivos": [
     {
       "caminho": "AI_HANDOFF.md",
@@ -15,8 +15,8 @@
     },
     {
       "caminho": "CHANGELOG.md",
-      "bytes": 1778,
-      "sha256": "6b2f6ce2c18a7467efd6ee172a52f35c2e529c9c867a8da9867d63443eb47917"
+      "bytes": 2676,
+      "sha256": "4642847adb58575f6b9207d11b3133ffaa7b974f266518d8468b3874084672aa"
     },
     {
       "caminho": "CONFORMIDADE-SMPP.md",
@@ -25,13 +25,13 @@
     },
     {
       "caminho": "INDEX.md",
-      "bytes": 3196,
-      "sha256": "ac81b6b8fef3e7c22982987f91081ed0f710d4f33f5c470e8af315e7a95110bc"
+      "bytes": 3413,
+      "sha256": "a37949ded2c176b931e6a83daf44fa1f793339c8b38707f72eab3d217e731d8e"
     },
     {
       "caminho": "PROJECT_STATE.md",
-      "bytes": 4707,
-      "sha256": "692e1f043aab4d21b0bea97f7e38b036d80671c6a02670a64abb1ae0a520daf8"
+      "bytes": 4819,
+      "sha256": "31226d6eab1f50d48b77905a716444823a381335af88652aa3f56981004bf604"
     },
     {
       "caminho": "README.md",
@@ -45,8 +45,8 @@
     },
     {
       "caminho": "00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md",
-      "bytes": 3119,
-      "sha256": "77177c385d07d78de7b41b8b87f252d32717b123fddb8927a7d15a3426607370"
+      "bytes": 3410,
+      "sha256": "dad66cb8566b401cd8c1d0c6908c5c5556fd6cd45f349f1831586f93f0d3a259"
     },
     {
       "caminho": "00_METODOLOGIA/README.md",
@@ -65,13 +65,13 @@
     },
     {
       "caminho": "06_PROCEDIMENTOS/PROC-0007-rotina-de-testes.md",
-      "bytes": 1810,
-      "sha256": "5c0dd4f98c317e135ecc00789eca285896dcd64f041ad2d079c4f1762b9a0255"
+      "bytes": 1815,
+      "sha256": "c228133b4cd95d53593a385a3ea52fe10fffe78217657680605675fc11839018"
     },
     {
       "caminho": "06_PROCEDIMENTOS/PROC-0008-processo-de-equipe.md",
-      "bytes": 5643,
-      "sha256": "028c5d5ad8439a671d62aa3b1821fcc0c21d78f39838b3b5b3c0a53f4b040cd3"
+      "bytes": 7005,
+      "sha256": "cdb4a90f45aa79a8b44d168f33e0c6a54bf7ace9363961174b69cb13c1c7c8e8"
     },
     {
       "caminho": "06_PROCEDIMENTOS/compilacao.md",
@@ -109,9 +109,19 @@
       "sha256": "afe465896c9077abcf3c4ee5ca7fb65af43cee2216ecaa73abf0f324d4460b53"
     },
     {
+      "caminho": "13_EQUIPE/ETAPAS-E-GATES.md",
+      "bytes": 2309,
+      "sha256": "c02330e31f57cc24c463f1f061e32531e7aaa673a62930364c7bc42b17845373"
+    },
+    {
+      "caminho": "13_EQUIPE/README.md",
+      "bytes": 4433,
+      "sha256": "933f4f63036d76357ba417b54767d1f5247a458889e4bad03c8ed4ab8c21116f"
+    },
+    {
       "caminho": "10_METADADOS/fontes.json",
-      "bytes": 3298,
-      "sha256": "261c32125eb449746961ad484748c0d6cb00aa3231cdf916f1d93771842cb974"
+      "bytes": 3604,
+      "sha256": "0f9607ded2710a53d2c0af2977c236fb84954c2d2b9056e997cc338c6168e6b0"
     },
     {
       "caminho": "10_METADADOS/schema.json",
@@ -344,6 +354,11 @@
       "sha256": "2df065a6cff37c4f64db594671f71f45f6939dd15344387a755739a8edf8cd31"
     },
     {
+      "caminho": "12_CONFLITOS/CONFLITO-0005-anexo-descreve-outro-produto.md",
+      "bytes": 1269,
+      "sha256": "f0953b47631d09194d7de2732e37c050237d574106fe415c7bc0e21d89973473"
+    },
+    {
       "caminho": "07_ESTADO/bugs.md",
       "bytes": 768,
       "sha256": "2ca1d66a06312ad56245140a1d5f14d46587f92a2e2cb265e45ccf0939c8f16e"
@@ -355,13 +370,13 @@
     },
     {
       "caminho": "07_ESTADO/pendencias.md",
-      "bytes": 1585,
-      "sha256": "cc8384f4fc16bccf38236417a6321836d407ef221bc0ee1a0aee13f4a8a67b50"
+      "bytes": 1738,
+      "sha256": "f7968543562f64f0a6b90282558e06e2be0891307d04a5209831443501534ed9"
     },
     {
       "caminho": "07_ESTADO/tarefas.md",
-      "bytes": 2849,
-      "sha256": "0a6534b43204e3dc8c556087bd8968904b2a8f57cb12a33af4da82323b77bc82"
+      "bytes": 3422,
+      "sha256": "9c542fab27bcd3311e5cedd3777ddf2e5d67b19b4af92a0d8a12658cdbe90e97"
     },
     {
       "caminho": "05_HISTORICO/problemas/BUG-0001.md",
@@ -430,8 +445,13 @@
     },
     {
       "caminho": "05_HISTORICO/eventos/EVT-0009.md",
-      "bytes": 1702,
-      "sha256": "186352bd84bf50344263f0df446bc2953dda9c5cbab365ab8cc747b5981f7730"
+      "bytes": 1712,
+      "sha256": "c92527b46871f4af4c58e2eed9efeb32ea8852e205d2a489e01a15af926678bc"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0010.md",
+      "bytes": 1648,
+      "sha256": "39ae6136fa43742ea93dc75fc6cf0878d977a9db45b9a7d17b25b14eee6613c7"
     },
     {
       "caminho": "05_HISTORICO/tentativas/TENT-0001.md",

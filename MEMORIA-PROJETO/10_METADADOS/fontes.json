@@ -86,22 +86,28 @@
       "classificacao": "confirmada por leitura"
     },
     {
-      "caminho": "teste/teste.md",
-      "tipo": "rotina de testes",
-      "finalidade": "rotina completa de teste, catálogo TC e registros E/R (branch feat/rotina-de-testes)",
-      "classificacao": "criada por norma do responsavel; nao publicada"
-    },
-    {
-      "caminho": "equipe.md",
-      "tipo": "NAO ENCONTRADO",
-      "finalidade": "norma NORMA-011 pede leitura para estruturar o processo de equipe",
-      "classificacao": "INFORMACAO NAO ENCONTRADA (ver P-12)"
-    },
-    {
       "caminho": ".agents/agents/*.md",
       "tipo": "papeis do time",
       "finalidade": "fonte do PROC-0008 (20 papeis)",
       "classificacao": "confirmada por leitura"
+    },
+    {
+      "caminho": "equipecurso_musica.md",
+      "tipo": "norma de equipe",
+      "finalidade": "17 papeis, 16 artefatos, ETAPA 0-13, gates G0-G12, regras e DoD",
+      "classificacao": "entregue pelo responsavel; estrutura adotada com adaptacao de dominio (CONFLITO-0005)"
+    },
+    {
+      "caminho": ".agents/EQUIPE.md",
+      "tipo": "elenco oficial aplicado",
+      "finalidade": "equipe aplicada ao CursoMusica (branch feat/equipe)",
+      "classificacao": "criada a partir do anexo; nao publicada"
+    },
+    {
+      "caminho": "teste/teste.md",
+      "tipo": "rotina de testes",
+      "finalidade": "rotina completa de teste, catalogo TC e registros E/R",
+      "classificacao": "criada por norma do responsavel; movida para a branch docs/rotina-de-testes-main (base main)"
     }
   ]
 }

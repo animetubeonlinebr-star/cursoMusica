@@ -2,12 +2,19 @@
 
 - **Status:** vigente desde 2026-12-26
 - **Fonte da norma:** NORMA-011 (`00_METODOLOGIA/NORMAS-DO-RESPONSAVEL.md`)
-- **Entrada pedida pelo responsável:** `equipe.md` — **INFORMAÇÃO NÃO ENCONTRADA**
-  (arquivo não existe no repositório nem foi anexado). Rotina montada a partir do
-  elenco **real** de papéis em `.agents/agents/` e do pipeline do `AGENTS.md` §4 e §4.1.
-  Se `equipe.md` divergir, este documento deve ser reconciliado (pendência P-12).
+- **Entrada:** `equipecurso_musica.md` (anexo do responsável, 2026-12-26) — **recebido**.
+  O elenco oficial está em `.agents/EQUIPE.md`; o registro e a adaptação estão em
+  `13_EQUIPE/README.md`; a divergência de produto em `CONFLITO-0005`.
 
-## Elenco (20 papéis definidos no repositório)
+## Elenco oficial (17 papéis do anexo + papéis do projeto)
+
+O anexo define 17 papéis; 10 já existiam e 7 foram criados (`.agents/agents/`):
+`audio-analyst`, `audio-quality-sme`, `dsp-engineer`, `auto-decision-engineer`,
+`profiles-specialist`, `host-integration`, `musical-validator`.
+Detalhe e mapeamento: `.agents/EQUIPE.md` §1 e `13_EQUIPE/README.md`.
+O resto dos papéis do projeto (fora do anexo) segue valendo.
+
+## Elenco histórico (20 papéis definidos no repositório)
 
 | Papel | Arquivo | Dono de | Pergunta que responde |
 |---|---|---|---|
@@ -48,6 +55,24 @@
 | 9. Painel (módulos) | 11 revisores do §4.1 do `AGENTS.md` | veredito do módulo | todos verdes na **mesma** rodada |
 | 10. Release | Revisor de Release (4 revisores) | veredito cross-módulo | merge `test` → `main` por PR |
 | 11. Encerramento | Scrum Master + Engineering Manager | `REL-nnn`, retro, `CHANGELOG`, memória | validador da memória em 0 erros |
+
+### Gates do anexo (G0–G12) e onde caem nas fases acima
+
+| Gate | Verificação | Fase | Aprovadores |
+|---|---|---|---|
+| G0 | necessidade e resultado esperado compreendidos | 1 | Músico + PM |
+| G1 | iniciativa alinhada ao produto | 1 | PM |
+| G2 | requisitos e critérios testáveis | 2 | PO + Músico + QA |
+| G3 | solução viável e modular | 3 | Arquiteto + especialistas |
+| G4 | medição, processamento, decisão e perfis definidos | 3–4 | Especialistas + PO |
+| G5 | fluxo compreensível | 5 | Músico + PO |
+| G6 | caminhos críticos demonstrados | 6 | Arquiteto + QA |
+| G7 | código revisado e testes unitários aprovados | 7 | responsáveis técnicos |
+| G8 | módulos funcionam em conjunto | 8 | Arquiteto + QA |
+| G9 | testes técnicos e funcionais aprovados | 6 (teste) | QA |
+| G10 | resultado auditivo aprovado | 10 | Músico + SME |
+| G11 | instalação, compatibilidade e regressão aprovadas | 8 (entrega) | QA + DevOps |
+| G12 | pacotes e integridade conferidos | 8 (entrega) | PM + PO + DevOps |
 
 ## Regras de conduta da "equipe"
 
