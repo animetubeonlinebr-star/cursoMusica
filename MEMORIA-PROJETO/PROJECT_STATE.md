@@ -1,6 +1,8 @@
 # PROJECT_STATE — estado do projeto
 
 - **Verificado em:** 2026-12-26 (leitura de código, git e artefatos; testes **não** executados)
+- **PRs abertos (2026-12-26):** #41 (`docs/rotina-de-testes-main` → `main`),
+  #42 (`docs/agents-mapa-memoria-testes` → `test`), #43 (`feat/equipe` → `test`) — todos MERGEABLE
 - **Branches publicadas em `origin`:** `memoria` (`9b017ed`), `feat/equipe` (`3fbe20d`),
   `docs/rotina-de-testes-main` (`905a07e`, base `main`), `docs/agents-mapa-memoria-testes`
 - **Base:** branch `test`, commit `923e08d` (2026-12-14)

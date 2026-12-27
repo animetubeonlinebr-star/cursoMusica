@@ -18,5 +18,5 @@
 | P-12 | ~~`equipe.md` não encontrado~~ **RESOLVIDO**: o anexo chegou como `equipecurso_musica.md`; equipe criada (`.agents/EQUIPE.md`) | processo | não | `TASK-0006` |
 | P-13 | ~~Publicar `docs/rotina-de-testes-main`~~ **RESOLVIDO** em 2026-12-26 (commit `905a07e` publicado) | operacional | não | `TASK-0005` |
 | P-15 | ~~Publicar `feat/equipe`~~ **RESOLVIDO** em 2026-12-26 (commit `3fbe20d` publicado) | operacional | não | `TASK-0006` |
-| P-16 | Abrir os PRs: `docs/rotina-de-testes-main` → `main`; `feat/equipe` e `docs/agents-mapa-memoria-testes` → `test` | entrega | sim (merge) | `PROC-0005` |
+| P-16 | ~~Abrir os PRs~~ **FEITO**: #41 (→ `main`), #42 e #43 (→ `test`); falta o **merge** (depende do responsável) | entrega | sim (merge) | `PROC-0005` |
 | P-14 | Rodar o ciclo mínimo de `teste/teste.md` §9 (precisa de libpq/PostgreSQL) | validação | sim (confiança) | `TEST-0001` |

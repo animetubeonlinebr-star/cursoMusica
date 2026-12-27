@@ -1,12 +1,12 @@
 {
   "projeto": "CursoMusica",
-  "memoria_versao": "1.3",
+  "memoria_versao": "1.4",
   "gerado_em": "2026-12-26",
   "base": {
     "branch": "test",
     "commit": "923e08d"
   },
-  "total_arquivos": 115,
+  "total_arquivos": 116,
   "arquivos": [
     {
       "caminho": "AI_HANDOFF.md",
@@ -15,8 +15,8 @@
     },
     {
       "caminho": "CHANGELOG.md",
-      "bytes": 3556,
-      "sha256": "583bd773f79ada828e0d9fff7beb9edaed177dec04f5c9770f90b38fa1305482"
+      "bytes": 3979,
+      "sha256": "bfcabe2c34d3a8b739e888f27f6b671902e508a4888a9e5154cb937c9818e0a7"
     },
     {
       "caminho": "CONFORMIDADE-SMPP.md",
@@ -30,8 +30,8 @@
     },
     {
       "caminho": "PROJECT_STATE.md",
-      "bytes": 5075,
-      "sha256": "9f9f2b1c7961de9ea01618eade80cdae58b608fa2a7b0e4a135e30b3b976e6a0"
+      "bytes": 5259,
+      "sha256": "2031fd0b355527c5b1bed396b9df0add6d81178fa3d758288b16f8dd753efc0b"
     },
     {
       "caminho": "README.md",
@@ -370,8 +370,8 @@
     },
     {
       "caminho": "07_ESTADO/pendencias.md",
-      "bytes": 1903,
-      "sha256": "8377534a16f28e58625debcd18a6dc8ab9fbcd1312540f973fc3ea660ffcb43b"
+      "bytes": 1901,
+      "sha256": "b952fa4aee960ab8b2799ac770e11ddb642dd7b73dfe2e55aa77b82e1d91c06c"
     },
     {
       "caminho": "07_ESTADO/tarefas.md",
@@ -457,6 +457,11 @@
       "caminho": "05_HISTORICO/eventos/EVT-0011.md",
       "bytes": 1325,
       "sha256": "8a0229efc26e272034e906c0de6933b0afc7ba68a85297c2704b902c817aa3de"
+    },
+    {
+      "caminho": "05_HISTORICO/eventos/EVT-0012.md",
+      "bytes": 1148,
+      "sha256": "da1065dc9288e81c84fa9ab20f2bc80641fd02ddd9fa741ca767e2f2f3a196cf"
     },
     {
       "caminho": "05_HISTORICO/tentativas/TENT-0001.md",

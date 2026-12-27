@@ -1,5 +1,13 @@
 # CHANGELOG da memória
 
+## 2026-12-26 (5) — PRs abertos
+
+- **PR #41** `docs/rotina-de-testes-main` → `main`: `teste/teste.md` (+279 / −0).
+- **PR #42** `docs/agents-mapa-memoria-testes` → `test`: `AGENTS.md` §1.1 (+84 / −0).
+- **PR #43** `feat/equipe` → `test`: equipe do anexo (+1770 / −0, 10 arquivos).
+- Todos **MERGEABLE**, sem sobreposição de arquivos; CI Linux disparado em #42 e #43.
+- **Responsável:** agente openhands.
+
 ## 2026-12-26 (4) — publicação das branches e mapa de memória/testes no `AGENTS.md`
 
 - **Push realizado** (via credential helper do git; `$GITHUB_TOKEN` do ambiente estava vazio):
