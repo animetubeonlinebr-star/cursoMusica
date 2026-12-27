@@ -1,6 +1,8 @@
 # PROJECT_STATE — estado do projeto
 
 - **Verificado em:** 2026-12-26 (leitura de código, git e artefatos; testes **não** executados)
+- **Branches publicadas em `origin`:** `memoria` (`9b017ed`), `feat/equipe` (`3fbe20d`),
+  `docs/rotina-de-testes-main` (`905a07e`, base `main`), `docs/agents-mapa-memoria-testes`
 - **Base:** branch `test`, commit `923e08d` (2026-12-14)
 - **Versão do projeto (CMake):** `0.1.0`
 
@@ -72,7 +74,8 @@ QA-001 a QA-005, todos **corrigidos** (`docs/QA.md`). Nenhum bug aberto registra
 3. Latência real não medida em Windows (R-02).
 4. Licks de artista: 5 músicas aguardando arquivos.
 5. `docs/STATUS.md` desatualizado (CONFLITO-0001).
-6. Publicação das branches `memoria` e `docs/rotina-de-testes-main` bloqueada por falta de credencial.
+6. ~~Publicação das branches bloqueada~~ **RESOLVIDO**: as quatro branches estão em `origin`
+   (push pelo credential helper do git; o `$GITHUB_TOKEN` do ambiente estava vazio).
 7. ~~`equipe.md` não encontrado~~ resolvido: equipe criada a partir de `equipecurso_musica.md`.
 8. Ciclo mínimo de testes (`teste/teste.md` §9) não executado neste ambiente.
 

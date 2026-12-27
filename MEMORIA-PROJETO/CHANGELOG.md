@@ -1,5 +1,19 @@
 # CHANGELOG da memória
 
+## 2026-12-26 (4) — publicação das branches e mapa de memória/testes no `AGENTS.md`
+
+- **Push realizado** (via credential helper do git; `$GITHUB_TOKEN` do ambiente estava vazio):
+  `memoria`, `feat/equipe`, `docs/rotina-de-testes-main` e
+  `docs/agents-mapa-memoria-testes` — todas publicadas em `origin`.
+- **`AGENTS.md` §1.1 (novo):** "Memória e testes — existência, local e utilidade",
+  com três tabelas (arquivos de memória, arquivos de teste, comandos rápidos) e as
+  regras de cada um. Branch `docs/agents-mapa-memoria-testes` (base `test`).
+- **Pendências P-13 e P-15:** resolvidas (branches publicadas).
+- **Nota:** o commit `28fd694` (`feat/rotina-de-testes`) **não** foi publicado porque foi
+  substituído por `905a07e` quando o `teste/teste.md` passou para a base `main`
+  (NORMA-012); o conteúdo é o mesmo.
+- **Responsável:** agente openhands.
+
 ## 2026-12-26 (3) — equipe a partir do anexo e `teste/teste.md` movido para a base `main`
 
 - **Arquivos afetados:** `13_EQUIPE/README.md` e `13_EQUIPE/ETAPAS-E-GATES.md` (novos),
