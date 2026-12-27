@@ -26,6 +26,90 @@ disponível, WASAPI exclusive, depois shared; buffer 64–128; a thread de áudi
 nunca aloca, nunca faz lock, nunca faz I/O; UI ↔ áudio só por atomics e FIFO
 lock-free; análise pesada (YIN) em thread dedicada.
 
+## 1.1. Memória e testes — existência, local e utilidade
+
+O projeto tem **dois tipos de documento vivo**, fora do código: a **memória** (o que já
+foi decidido/descoberto) e os **testes** (o que prova que funciona). Nenhum dos dois é
+opcional: a memória impede a próxima IA de recomeçar do zero; os testes impedem que a
+próxima entrega quebre a anterior.
+
+### 1.1.1. Arquivos de memória
+
+| Arquivo / diretório | Onde está | Para que serve | Quem mantém |
+|---|---|---|---|
+| `MEMORIA-PROJETO/` | branch **`memoria`** (exclusiva para memória) | memória externa persistente do projeto, construída segundo o SMPP | todos, a cada etapa e a cada push |
+| `MEMORIA-PROJETO/AI_HANDOFF.md` | idem | **primeira leitura** de qualquer IA: regras, estado em uma olhada, armadilhas | quem encerra a sessão |
+| `MEMORIA-PROJETO/INDEX.md` | idem | mapa: onde está cada categoria e cada fonte externa | idem |
+| `MEMORIA-PROJETO/PROJECT_STATE.md` | idem | estado atual: módulos, implementado, testado, bugs, pendências, próxima atividade | idem |
+| `MEMORIA-PROJETO/CHANGELOG.md` | idem | o que mudou na memória, quando, por quê e em qual tarefa | idem |
+| `MEMORIA-PROJETO/CONFORMIDADE-SMPP.md` | idem | cada passo do `memoria.md` × onde foi cumprido | idem |
+| `MEMORIA-PROJETO/00_METODOLOGIA/` | idem | a norma (`memoria.md`) + as **normas de processo do responsável** (NORMA-001…) | responsável |
+| `MEMORIA-PROJETO/01_IDENTIDADE` … `03_ARQUITETURA` | idem | objetivo, escopo, glossário, requisitos (`REQ-*`/`RNF-*`/`RES-*`), arquitetura e diagramas | papéis de produto e técnica |
+| `MEMORIA-PROJETO/04_DECISOES/ADR/` | idem | espelho dos ADRs com status normalizado (aceita × **proposta**) | architect |
+| `MEMORIA-PROJETO/05_HISTORICO/` | idem | eventos (`EVT-*`), problemas (`BUG-*`), soluções (`SOL-*`), **tentativas malsucedidas** (`TENT-*`) | todos |
+| `MEMORIA-PROJETO/06_PROCEDIMENTOS/` | idem | como compilar, instalar, testar, publicar e como manter a memória (`PROC-*`) | developer/qa/devops |
+| `MEMORIA-PROJETO/07_ESTADO/` | idem | módulos, tarefas (`TASK-*`), bugs e pendências (`P-nn`) | engineering-manager |
+| `MEMORIA-PROJETO/08_TRANSMISSAO/` | idem | onboarding de IA, usuário, desenvolvedor e visão gerencial | pm |
+| `MEMORIA-PROJETO/09_EVIDENCIAS/` | idem | **prova** de execução: `TEST-nn`, logs, capturas, validações | qa/set |
+| `MEMORIA-PROJETO/10_METADADOS/` | idem | `manifest.json` (sha256 por arquivo), `schema.json`, `fontes.json` | quem atualiza a memória |
+| `MEMORIA-PROJETO/11_CONTEXTO_DE_SESSAO/` | idem | tarefa em andamento e relatórios de encerramento (`REL-*`) | quem encerra a sessão |
+| `MEMORIA-PROJETO/12_CONFLITOS/` | idem | divergências entre fontes **preservadas** (`CONFLITO-*`), com resolução declarada | quem encontra |
+| `MEMORIA-PROJETO/13_EQUIPE/` | idem | equipe, etapas (ETAPA 0–13) e gates (G0–G12) aplicados ao projeto | pm/engineering-manager |
+| `MEMORIA-PROJETO/validar_memoria.py` | idem | validador: links, IDs duplicados, registro sem status, requisito sem origem | qa |
+| `memoria.md` | raiz do repositório | a norma (SMPP) que rege a memória; cópia canônica em `MEMORIA-PROJETO/00_METODOLOGIA/` | responsável |
+| `equipecurso_musica.md` | raiz (branch `feat/equipe`) | anexo do responsável com a equipe, etapas, gates e DoD | responsável |
+| `.agents/EQUIPE.md` | branch `feat/equipe` | elenco oficial aplicado (17 papéis do anexo mapeados) | pm |
+| `AGENTS.md` (este arquivo) | raiz, todas as branches | memória **histórica** do time: donos de arquivo, handoff, DoD e o §7 append-only | todos |
+
+**Regras da memória:** (1) a branch `memoria` é **exclusiva** para memória — código e
+testes não entram nela; (2) memória é atualizada **a cada etapa** e **a cada push**;
+(3) nunca guardar senha, token ou chave; (4) divergência entre memória e código **não**
+se "conserta" no texto: registra-se em `12_CONFLITOS/` e, para estado de implementação,
+vale o código; (5) `AGENTS.md` é histórico (append-only) — o **estado atual** é o
+`PROJECT_STATE.md`.
+
+### 1.1.2. Arquivos de teste
+
+| Arquivo / diretório | Onde está | Para que serve | Quem mantém |
+|---|---|---|---|
+| **`teste/teste.md`** | branch **`docs/rotina-de-testes-main`** (base `main`) | **rotina completa de testes**: ambientes A–D, checklist de pré-ciclo, 11 grupos de teste, catálogo `TC-nn`, registro de erros `E-nn` e de resultados não esperados `R-nn`, ciclo mínimo antes de cada push | qa (co-own: set) |
+| `tests/TestMain.cpp` | `test` | suíte unitária (`CursoMusicaTests`; alvo do `ctest` = `course_logic`): PitchDetector/YIN, FIFO lock-free, PluginChain, avaliação de exercícios, grade rítmica, repouso×tensão, gate de 90%, catálogo dos módulos, coerência partitura↔áudio, migrações | qa + set |
+| `tests/usage/UsageTest.cpp` | `test` | teste de uso ponta a ponta (`CursoMusicaUsageTest`, `-DCURSOMUSICA_USAGE_TEST=ON`): banco → pasta VST3 → scan → cadeia → afinador → exercícios | qa + set |
+| `tests/usage/TestPlugin.cpp` | `test` | plugin VST3 **de verdade** usado pelo teste de uso (sem mocks) | set |
+| `tools/usage-test.sh` | `test` | orquestra o teste de uso: sobe PostgreSQL (5432) e JACK `dummy`, compila e executa | set |
+| `tools/licks_inventory.py` | `test` | verifica a integridade do catálogo de licks (`--check`: 28/28, 0 pendências) | qa |
+| `tools/make_diagrams.py` | `test` | gera as mídias do curso; deve ser **idempotente** (rodar 2× sem alterar hash) | musician + developer |
+| `.github/workflows/ci.yml` | `test` | CI de PR e push em `main`: build + suíte unitária | devops |
+| `.github/workflows/usage-test.yml` | `test` | teste de uso em Linux e em **Windows de instalação limpa** | devops + set |
+| `.github/workflows/release.yml` | `test` | gera o instalador Windows (`windows-2022`) e publica o artefato | devops |
+| `MEMORIA-PROJETO/09_EVIDENCIAS/` | `memoria` | **evidência** de cada execução (`TEST-nn.md`, logs, capturas, validações) — teste sem evidência não conta | qa |
+| `docs/QA.md` | `test` | estratégia de teste e registro de defeitos (`QA-001`…`QA-005`) | qa |
+
+**Regras dos testes:** (1) *teste escrito não é teste executado* — só `PASSOU` com log
+anexado em `09_EVIDENCIAS/`; (2) estados permitidos: `NAO_EXECUTADO`, `PASSOU`,
+`FALHOU`, `BLOQUEADO`, `NAO_APLICAVEL`; (3) **a cada erro**, registrar `E-nn` em
+`teste/teste.md` §6; **a cada resultado não esperado**, registrar `R-nn` em §7 e criar o
+caso de teste correspondente; (4) antes de cada ciclo, conferir em §3 o que o ambiente
+permite e atualizar o arquivo; (5) sem mocks para lógica de produto.
+
+### 1.1.3. Comandos rápidos
+
+```bash
+# memória
+git switch memoria                        # memória atualizada (branch exclusiva)
+python3 MEMORIA-PROJETO/validar_memoria.py  # esperado: 0 avisos / 0 erros
+
+# testes
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build
+./build/CursoMusicaTests_artefacts/Release/CursoMusicaTests   # ou: ctest --test-dir build
+tools/usage-test.sh                                            # ponta a ponta
+python3 tools/licks_inventory.py --check                        # catálogo de licks
+```
+
+> **Armadilha conhecida:** o binário de teste ligado ao PostgreSQL não abre numa máquina
+> sem `libpq.so.5` (`E-001` em `teste/teste.md`). Sem libpq, o ciclo fica `BLOQUEADO` —
+> nunca "verde".
+
 ## 2. Estado atual (mantenha isto atualizado)
 
 > **Visão de produto (atualizada).** O CursoMusica é uma **plataforma de estudo
