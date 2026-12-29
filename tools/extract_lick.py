@@ -1155,6 +1155,17 @@ def write_midi(lick, path, bpm=None):
         merged.append({"midi": note["midi"], "start": note["onset_s"], "end": end})
     if not merged:
         raise SystemExit("nada para gravar no MIDI")
+    merged.sort(key=lambda note: (note["start"], note["midi"]))
+    # Notas sequenciais não devem se sobrepor: o ataque da próxima corta a
+    # duração da anterior, deixando uma pequena separação. Acordes (mesmo
+    # ataque) são preservados.
+    for i, note in enumerate(merged[:-1]):
+        nxt = merged[i + 1]
+        if nxt["start"] > note["start"] + 1e-6:
+            gap = max(0.008, (nxt["start"] - note["start"]) * 0.12)
+            limit = nxt["start"] - gap
+            if note["end"] > limit:
+                note["end"] = max(note["start"] + 0.001, limit)
     base = min(note["start"] for note in merged)
 
     events = []
