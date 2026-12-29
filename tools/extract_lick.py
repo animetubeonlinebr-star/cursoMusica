@@ -1162,7 +1162,7 @@ def write_midi(lick, path, bpm=None):
     for i, note in enumerate(merged[:-1]):
         nxt = merged[i + 1]
         if nxt["start"] > note["start"] + 1e-6:
-            gap = max(0.008, (nxt["start"] - note["start"]) * 0.12)
+            gap = max(0.010, (nxt["start"] - note["start"]) * 0.20)
             limit = nxt["start"] - gap
             if note["end"] > limit:
                 note["end"] = max(note["start"] + 0.001, limit)
@@ -1177,6 +1177,7 @@ def write_midi(lick, path, bpm=None):
     track = bytearray()
     track += _varlen(0) + b"\xff\x51\x03" + int(round(60_000_000 / bpm)).to_bytes(3, "big")
     track += _varlen(0) + b"\xff\x58\x04\x04\x02\x18\x08"
+    track += _varlen(0) + bytes([0xC0, 27])  # GM 27: Electric Guitar (clean)
     last = 0
     for tick, _, status, note, velocity in events:
         track += _varlen(max(0, tick - last)) + bytes([status, note, velocity])
