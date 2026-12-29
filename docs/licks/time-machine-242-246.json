@@ -11,6 +11,9 @@
  },
  "chords": [],
  "notes": [
+  62,
+  63,
+  67,
   69,
   72,
   74,
@@ -63,11 +66,11 @@
   "e|-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  20 -  17 -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
   "B|-  -  -  -  -  -  -  -  -  -  -  -  16 -  17 -  20 -  17 -  -  -  -  -  -  -  -  -  18 -  -  -  |-  18 -  15 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
   "G|-  -  -  -  -  -  -  -  17 -  19 -  -  -  -  -  -  -  -  -  17 -  -  -  -  -  -  -  -  -  19 -  |17 -  -  -  17 14 -  -  -  17 -  14 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
-  "D|-  -  -  -  -  -  19 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  19 -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  17 14 -  -  -  17 14 -  -  -  -  -  14 -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
-  "A|-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  17 15 17 -  -  17 15 -  -  17 15 -  -  -  -  -  15 |17 17 -  17 17 17 -  17 17 17 -  17 19 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
+  "D|-  -  -  -  17 -  19 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  19 -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  17 14 -  -  -  17 14 -  -  -  -  -  14 -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
+  "A|17 -  18 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  17 15 17 -  -  17 15 -  -  17 15 -  -  -  -  -  15 |17 17 -  17 17 17 -  17 17 17 -  17 19 -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |",
   "E|-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  17 -  -  -  17 15 17 -  -  |-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |"
  ],
- "referenceExcerptStart": 242.096,
+ "referenceExcerptStart": 241.765,
  "referenceExcerptEnd": 245.956,
  "source": {
   "gp": "mp3/The Winery Dogs - time-machine.gp",
@@ -78,15 +81,12 @@
    104,
    105
   ],
-  "mapping": "playback_timeline",
+  "mapping": "bars",
   "gp_bpm": 136.0,
   "repeats_expanded": false,
-  "playback_start_s": 242.096,
+  "playback_start_s": 241.765,
   "playback_end_s": 245.956,
-  "window_requested": [
-   242.0,
-   246.0
-  ],
+  "window_requested": null,
   "audio": "mp3/The Winery Dogs - Time Machine.mp3",
   "audio_bpm": 191.41,
   "audio_offset_s": 0.38,
@@ -97,6 +97,69 @@
  "note_details": [
   {
    "i": 1,
+   "note": "D4",
+   "midi": 62,
+   "string": 5,
+   "fret": 17,
+   "bar": 103,
+   "pass": 1,
+   "ticks_in_bar": 0,
+   "onset_s": 241.765,
+   "onset_ms": 241765,
+   "duration_s": 0.11,
+   "figure": "semicolcheia",
+   "tie": false,
+   "rest": false,
+   "hammer": false,
+   "slide": false,
+   "bend": false,
+   "vibrato": false,
+   "hammer_direction": null
+  },
+  {
+   "i": 2,
+   "note": "D#4",
+   "midi": 63,
+   "string": 5,
+   "fret": 18,
+   "bar": 103,
+   "pass": 1,
+   "ticks_in_bar": 240,
+   "onset_s": 241.875,
+   "onset_ms": 241875,
+   "duration_s": 0.11,
+   "figure": "semicolcheia",
+   "tie": false,
+   "rest": false,
+   "hammer": true,
+   "slide": false,
+   "bend": false,
+   "vibrato": false,
+   "hammer_direction": "h"
+  },
+  {
+   "i": 3,
+   "note": "G4",
+   "midi": 67,
+   "string": 4,
+   "fret": 17,
+   "bar": 103,
+   "pass": 1,
+   "ticks_in_bar": 480,
+   "onset_s": 241.985,
+   "onset_ms": 241985,
+   "duration_s": 0.11,
+   "figure": "semicolcheia",
+   "tie": false,
+   "rest": false,
+   "hammer": false,
+   "slide": false,
+   "bend": false,
+   "vibrato": false,
+   "hammer_direction": null
+  },
+  {
+   "i": 4,
    "note": "A4",
    "midi": 69,
    "string": 4,
@@ -114,10 +177,10 @@
    "slide": false,
    "bend": false,
    "vibrato": false,
-   "hammer_direction": null
+   "hammer_direction": "h"
   },
   {
-   "i": 2,
+   "i": 5,
    "note": "C5",
    "midi": 72,
    "string": 3,
@@ -138,7 +201,7 @@
    "hammer_direction": null
   },
   {
-   "i": 3,
+   "i": 6,
    "note": "D5",
    "midi": 74,
    "string": 3,
@@ -159,7 +222,7 @@
    "hammer_direction": "h"
   },
   {
-   "i": 4,
+   "i": 7,
    "note": "D#5",
    "midi": 75,
    "string": 2,
@@ -180,7 +243,7 @@
    "hammer_direction": null
   },
   {
-   "i": 5,
+   "i": 8,
    "note": "E5",
    "midi": 76,
    "string": 2,
@@ -201,7 +264,7 @@
    "hammer_direction": "h"
   },
   {
-   "i": 6,
+   "i": 9,
    "note": "G5",
    "midi": 79,
    "string": 2,
@@ -222,7 +285,7 @@
    "hammer_direction": null
   },
   {
-   "i": 7,
+   "i": 10,
    "note": "E5",
    "midi": 76,
    "string": 2,
@@ -243,7 +306,7 @@
    "hammer_direction": "p"
   },
   {
-   "i": 8,
+   "i": 11,
    "note": "C5",
    "midi": 72,
    "string": 3,
@@ -264,7 +327,7 @@
    "hammer_direction": null
   },
   {
-   "i": 9,
+   "i": 12,
    "note": "A4",
    "midi": 69,
    "string": 4,
@@ -285,7 +348,7 @@
    "hammer_direction": null
   },
   {
-   "i": 10,
+   "i": 13,
    "note": "C6",
    "midi": 84,
    "string": 1,
@@ -306,7 +369,7 @@
    "hammer_direction": null
   },
   {
-   "i": 11,
+   "i": 14,
    "note": "A5",
    "midi": 81,
    "string": 1,
@@ -327,7 +390,7 @@
    "hammer_direction": null
   },
   {
-   "i": 12,
+   "i": 15,
    "note": "F5",
    "midi": 77,
    "string": 2,
@@ -348,7 +411,7 @@
    "hammer_direction": null
   },
   {
-   "i": 13,
+   "i": 16,
    "note": "D5",
    "midi": 74,
    "string": 3,
@@ -369,7 +432,7 @@
    "hammer_direction": null
   },
   {
-   "i": 14,
+   "i": 17,
    "note": "C5",
    "midi": 72,
    "string": 3,
@@ -390,7 +453,7 @@
    "hammer_direction": null
   },
   {
-   "i": 15,
+   "i": 18,
    "note": "F5",
    "midi": 77,
    "string": 2,
@@ -411,7 +474,7 @@
    "hammer_direction": null
   },
   {
-   "i": 16,
+   "i": 19,
    "note": "D5",
    "midi": 74,
    "string": 2,
@@ -432,7 +495,7 @@
    "hammer_direction": null
   },
   {
-   "i": 17,
+   "i": 20,
    "note": "C5",
    "midi": 72,
    "string": 3,
@@ -453,7 +516,7 @@
    "hammer_direction": null
   },
   {
-   "i": 18,
+   "i": 21,
    "note": "A4",
    "midi": 69,
    "string": 3,
@@ -474,7 +537,7 @@
    "hammer_direction": null
   },
   {
-   "i": 19,
+   "i": 22,
    "note": "G4",
    "midi": 67,
    "string": 4,
@@ -495,7 +558,7 @@
    "hammer_direction": null
   },
   {
-   "i": 20,
+   "i": 23,
    "note": "E4",
    "midi": 64,
    "string": 4,
@@ -516,7 +579,7 @@
    "hammer_direction": null
   },
   {
-   "i": 21,
+   "i": 24,
    "note": "C5",
    "midi": 72,
    "string": 3,
@@ -537,7 +600,7 @@
    "hammer_direction": null
   },
   {
-   "i": 22,
+   "i": 25,
    "note": "A4",
    "midi": 69,
    "string": 3,
@@ -558,7 +621,7 @@
    "hammer_direction": null
   },
   {
-   "i": 23,
+   "i": 26,
    "note": "G4",
    "midi": 67,
    "string": 4,
@@ -579,7 +642,7 @@
    "hammer_direction": null
   },
   {
-   "i": 24,
+   "i": 27,
    "note": "E4",
    "midi": 64,
    "string": 4,
@@ -600,7 +663,7 @@
    "hammer_direction": null
   },
   {
-   "i": 25,
+   "i": 28,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -621,7 +684,7 @@
    "hammer_direction": null
   },
   {
-   "i": 26,
+   "i": 29,
    "note": "C4",
    "midi": 60,
    "string": 5,
@@ -642,7 +705,7 @@
    "hammer_direction": null
   },
   {
-   "i": 27,
+   "i": 30,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -663,7 +726,7 @@
    "hammer_direction": null
   },
   {
-   "i": 28,
+   "i": 31,
    "note": "E4",
    "midi": 64,
    "string": 4,
@@ -684,7 +747,7 @@
    "hammer_direction": null
   },
   {
-   "i": 29,
+   "i": 32,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -705,7 +768,7 @@
    "hammer_direction": null
   },
   {
-   "i": 30,
+   "i": 33,
    "note": "C4",
    "midi": 60,
    "string": 5,
@@ -726,7 +789,7 @@
    "hammer_direction": null
   },
   {
-   "i": 31,
+   "i": 34,
    "note": "A3",
    "midi": 57,
    "string": 6,
@@ -747,7 +810,7 @@
    "hammer_direction": null
   },
   {
-   "i": 32,
+   "i": 35,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -768,7 +831,7 @@
    "hammer_direction": null
   },
   {
-   "i": 33,
+   "i": 36,
    "note": "C4",
    "midi": 60,
    "string": 5,
@@ -789,7 +852,7 @@
    "hammer_direction": null
   },
   {
-   "i": 34,
+   "i": 37,
    "note": "A3",
    "midi": 57,
    "string": 6,
@@ -810,7 +873,7 @@
    "hammer_direction": null
   },
   {
-   "i": 35,
+   "i": 38,
    "note": "G3",
    "midi": 55,
    "string": 6,
@@ -831,7 +894,7 @@
    "hammer_direction": null
   },
   {
-   "i": 36,
+   "i": 39,
    "note": "A3",
    "midi": 57,
    "string": 6,
@@ -852,7 +915,7 @@
    "hammer_direction": null
   },
   {
-   "i": 37,
+   "i": 40,
    "note": "C4",
    "midi": 60,
    "string": 5,
@@ -873,7 +936,7 @@
    "hammer_direction": null
   },
   {
-   "i": 38,
+   "i": 41,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -894,7 +957,7 @@
    "hammer_direction": null
   },
   {
-   "i": 39,
+   "i": 42,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -915,7 +978,7 @@
    "hammer_direction": null
   },
   {
-   "i": 40,
+   "i": 43,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -936,7 +999,7 @@
    "hammer_direction": null
   },
   {
-   "i": 41,
+   "i": 44,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -957,7 +1020,7 @@
    "hammer_direction": null
   },
   {
-   "i": 42,
+   "i": 45,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -978,7 +1041,7 @@
    "hammer_direction": null
   },
   {
-   "i": 43,
+   "i": 46,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -999,7 +1062,7 @@
    "hammer_direction": null
   },
   {
-   "i": 44,
+   "i": 47,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -1020,7 +1083,7 @@
    "hammer_direction": null
   },
   {
-   "i": 45,
+   "i": 48,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -1041,7 +1104,7 @@
    "hammer_direction": null
   },
   {
-   "i": 46,
+   "i": 49,
    "note": "D4",
    "midi": 62,
    "string": 5,
@@ -1062,7 +1125,7 @@
    "hammer_direction": null
   },
   {
-   "i": 47,
+   "i": 50,
    "note": "E4",
    "midi": 64,
    "string": 5,
@@ -1084,13 +1147,31 @@
   }
  ],
  "validation": {
-  "notes": 47,
-  "pitch_match_rate": 0.362,
-  "onset_score": 0.017,
+  "notes": 50,
+  "pitch_match_rate": 0.4,
+  "onset_score": 0.014,
   "audio_offset_s": 0.38,
   "audio_conferido": false,
-  "motivo": "altura não confere (36%): áudio de outra versão ou lick ausente neste trecho",
+  "motivo": "altura não confere (40%): áudio de outra versão ou lick ausente neste trecho",
   "per_note": [
+   {
+    "midi": 62,
+    "audio_midi": 62,
+    "audio_hz": 293.4,
+    "match": true
+   },
+   {
+    "midi": 63,
+    "audio_midi": 63,
+    "audio_hz": 309.5,
+    "match": true
+   },
+   {
+    "midi": 67,
+    "audio_midi": 67,
+    "audio_hz": 393.0,
+    "match": true
+   },
    {
     "midi": 69,
     "audio_midi": 69,
@@ -1380,7 +1461,7 @@
   "start": "4:02",
   "end": "4:06",
   "seconds": [
-   242.096,
+   241.765,
    245.956
   ]
  }
