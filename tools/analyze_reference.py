@@ -31,7 +31,9 @@ def note_name(midi):
 
 def load_audio(path):
     if shutil.which("ffmpeg") is None:
-        raise SystemExit("ffmpeg nao encontrado no PATH")
+        import librosa
+        y, _ = librosa.load(path, sr=SR, mono=True)
+        return y.astype(np.float64)
     cmd = ["ffmpeg", "-v", "quiet", "-i", path, "-ac", "1", "-ar", str(SR),
            "-f", "f32le", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout

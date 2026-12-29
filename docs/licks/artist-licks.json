@@ -125,7 +125,7 @@
     "start": "1:19",
     "end": "1:22",
     "seconds": [
-     79.071,
+     79.714,
      81.429
     ]
    },
@@ -141,17 +141,16 @@
     "meter": "4/4"
    },
    "bars": [
-    46,
     47,
     48
    ],
-   "notes": 9,
+   "notes": 16,
    "verification": {
     "status": "bruto",
-    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
-    "match_rate": 0.444,
+    "metodo": "extraído do Guitar Pro no intervalo de compassos 47-48:1 e conferido contra o áudio",
+    "match_rate": 0.812,
     "audio_conferido": false,
-    "pendencia": "altura não confere (44%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "ataques não conferem (correlação -0.07): o trecho não tem a mesma grade rítmica do lick"
    }
   },
   {

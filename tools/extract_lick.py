@@ -40,8 +40,9 @@ import analyze_reference as ar  # noqa: E402  (ferramentas irmãs)
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 STANDARD_TUNING = [64, 59, 55, 50, 45, 40]  # corda 1 (mi agudo) .. 6 (mi grave)
 GP_EXTENSIONS = (".gp3", ".gp4", ".gp5", ".gpx", ".gp")
-NOTE_VALUES = {"Whole": 4.0, "Half": 2.0, "Quarter": 1.0, "Eighth": 0.5,
-               "Sixteenth": 0.25, "ThirtySecond": 0.125, "SixtyFourth": 0.0625}
+NOTE_VALUES = {"Whole": 4.0, "Half": 2.0, "Quarter": 1.0, "Eighth": 0.5, "8th": 0.5,
+               "16th": 0.25, "Sixteenth": 0.25, "32nd": 0.125, "ThirtySecond": 0.125,
+               "64th": 0.0625, "SixtyFourth": 0.0625}
 FIGURES = {0.0625: "semifusa", 0.0833: "tercina de semicolcheia",
            0.125: "fusa", 0.1667: "tercina de colcheia", 0.3333: "tercina de colcheia",
            0.25: "semicolcheia",
@@ -830,6 +831,12 @@ def extract_bars(gp_path, start_bar, end_bar, end_notes=None, audio_path=None, t
     notes, measures = notes_in_bars(score, start_bar, end_bar, end_notes)
     annotate_playback(score, timeline, notes, start_bar)
     span = playback_span_for_bars(score, timeline, start_bar, end_bar, notes)
+    if span is not None and end_notes is not None:
+        # "até a 1ª nota do compasso final" recorta no ataque dessa nota, não no
+        # fim da duração dela (que pode passar do trecho pedido pelo cliente).
+        tail = [n for n in notes if n["bar"] == end_bar and not n["rest"]]
+        if tail:
+            span["end_s"] = round(max(n["playback_s"] for n in tail), 3)
     if span is None:
         to_seconds, _ = seconds_function(score)
         span = {"start_s": to_seconds(measures[0]["start_q"]),
