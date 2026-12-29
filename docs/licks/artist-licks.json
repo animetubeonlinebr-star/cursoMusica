@@ -201,8 +201,8 @@
     "start": "4:02",
     "end": "4:06",
     "seconds": [
-     242.206,
-     245.735
+     242.096,
+     245.956
     ]
    },
    "sources": {
@@ -217,17 +217,17 @@
     "meter": "4/4"
    },
    "bars": [
+    103,
     104,
-    105,
-    106
+    105
    ],
-   "notes": 13,
+   "notes": 47,
    "verification": {
     "status": "bruto",
-    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
-    "match_rate": 0.308,
+    "metodo": "extraído do Guitar Pro no intervalo de áudio 4:02-4:06 com o parser de figuras corrigido e conferido contra o áudio",
+    "match_rate": 0.362,
     "audio_conferido": false,
-    "pendencia": "altura não confere (31%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "altura não confere (36%): áudio de outra versão ou lick ausente neste trecho"
    }
   },
   {

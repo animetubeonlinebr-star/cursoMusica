@@ -609,7 +609,7 @@ JSON, tablatura e MIDI em `docs/licks/`.
 | `LK-REAL-10` | Guthrie Govan (The Aristocrats) | Bad Asteroid | 1:34–1:39 | 36–38 | 11 | 36% |
 | `LK-REAL-11` | Richie Kotzen (The Winery Dogs) | I'm No Angel | 1:19–1:22 | 47–48 | 16 | 81% |
 | `LK-REAL-12` | Richie Kotzen (The Winery Dogs) | Elevate | 3:36–3:44 | 126–130 | 22 | 14% |
-| `LK-REAL-13` | Richie Kotzen (The Winery Dogs) | Time Machine | 4:02–4:06 | 104–106 | 13 | 31% |
+| `LK-REAL-13` | Richie Kotzen (The Winery Dogs) | Time Machine | 4:02–4:06 | 103–105 | 47 | 36% |
 | `LK-REAL-14` | Richie Kotzen | Mother Head's Family Reunion | 1:51–1:57 | 37–40 | 13 | 38% |
 | `LK-REAL-15` | Richie Kotzen | Paying Dues | 2:52–2:55 | 97–98 | 10 | 30% |
 
