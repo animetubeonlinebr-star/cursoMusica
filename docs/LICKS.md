@@ -596,3 +596,23 @@ python3 tools/apostila_licks.py --report-only       # remonta os relatórios
 ```
 
 <!-- apostila:end -->
+
+## 9. Lote Guthrie Govan / Richie Kotzen (2026-12-28)
+
+Licks extraídos dos arquivos `.gp`/`.mp3` da branch `test`. Cada registro tem
+JSON, tablatura e MIDI em `docs/licks/`.
+
+| ID | Guitarrista | Música | Trecho | Compassos | Notas | Altura |
+|---|---|---|---|---|---|---:|---:|
+| `LK-REAL-08` | Guthrie Govan | Waves | 2:21–2:28 | 35–38 | 12 | 58% |
+| `LK-REAL-09` | Guthrie Govan | Waves | 3:20–3:26 | 55–57 | 16 | 31% |
+| `LK-REAL-10` | Guthrie Govan (The Aristocrats) | Bad Asteroid | 1:34–1:39 | 36–38 | 11 | 36% |
+| `LK-REAL-11` | Richie Kotzen (The Winery Dogs) | I'm No Angel | 1:19–1:22 | 46–48 | 9 | 44% |
+| `LK-REAL-12` | Richie Kotzen (The Winery Dogs) | Elevate | 3:36–3:44 | 126–130 | 22 | 14% |
+| `LK-REAL-13` | Richie Kotzen (The Winery Dogs) | Time Machine | 4:02–4:06 | 104–106 | 13 | 31% |
+| `LK-REAL-14` | Richie Kotzen | Mother Head's Family Reunion | 1:51–1:57 | 37–40 | 13 | 38% |
+| `LK-REAL-15` | Richie Kotzen | Paying Dues | 2:52–2:55 | 97–98 | 10 | 30% |
+
+> A altura baixa em alguns trechos indica transcrição/versão diferente da
+> gravação; o material bruto (tab, MIDI e notas) está preservado para revisão
+> do músico. Nenhum lick entra no catálogo do curso antes dessa revisão.

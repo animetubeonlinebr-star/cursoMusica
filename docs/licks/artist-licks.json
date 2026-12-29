@@ -1,0 +1,310 @@
+{
+ "schema": "artist-licks/1",
+ "descricao": "Licks de artista de referência: frases reais de gravação, transcritas e conferidas contra o áudio. Categoria separada dos licks originais do curso (LK-<módulo>.<tópico>).",
+ "atualizado_em": "2026-12-28",
+ "licks": [
+  {
+   "id": "LK-REAL-08",
+   "artist": "Guthrie Govan",
+   "song": "Waves",
+   "excerpt": {
+    "start": "2:21",
+    "end": "2:28",
+    "seconds": [
+     141.538,
+     147.692
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Guthrie Govan - Waves.mp3",
+    "score": "mp3/Waves - Guthrie Govan.gp",
+    "midi": "docs/licks/waves-141-148-lick.mid",
+    "document": "docs/licks/waves-141-148.md",
+    "data": "docs/licks/waves-141-148.json"
+   },
+   "musical": {
+    "bpm": 78.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "notes": 12,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.583,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (58%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-09",
+   "artist": "Guthrie Govan",
+   "song": "Waves",
+   "excerpt": {
+    "start": "3:20",
+    "end": "3:26",
+    "seconds": [
+     200.0,
+     205.577
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Guthrie Govan - Waves.mp3",
+    "score": "mp3/Waves - Guthrie Govan.gp",
+    "midi": "docs/licks/waves-200-206-lick.mid",
+    "document": "docs/licks/waves-200-206.md",
+    "data": "docs/licks/waves-200-206.json"
+   },
+   "musical": {
+    "bpm": 78.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    55,
+    56,
+    57
+   ],
+   "notes": 16,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.312,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (31%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-10",
+   "artist": "Guthrie Govan",
+   "band": "The Aristocrats",
+   "song": "Bad Asteroid",
+   "excerpt": {
+    "start": "1:34",
+    "end": "1:39",
+    "seconds": [
+     94.318,
+     98.864
+    ]
+   },
+   "sources": {
+    "audio": "mp3/The Aristocrats - Bad Asteroid.mp3",
+    "score": "mp3/the aristocrats - bad-asteroid.gp",
+    "midi": "docs/licks/bad-asteroid-94-99-lick.mid",
+    "document": "docs/licks/bad-asteroid-94-99.md",
+    "data": "docs/licks/bad-asteroid-94-99.json"
+   },
+   "musical": {
+    "bpm": 88.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    36,
+    37,
+    38
+   ],
+   "notes": 11,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.364,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (36%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-11",
+   "artist": "Richie Kotzen",
+   "band": "The Winery Dogs",
+   "song": "I'm No Angel",
+   "excerpt": {
+    "start": "1:19",
+    "end": "1:22",
+    "seconds": [
+     79.071,
+     81.429
+    ]
+   },
+   "sources": {
+    "audio": "mp3/The Winery Dogs - I'm No Angel.mp3",
+    "score": "mp3/the winery dogs - I'm No Angel.gp",
+    "midi": "docs/licks/im-no-angel-79-82-lick.mid",
+    "document": "docs/licks/im-no-angel-79-82.md",
+    "data": "docs/licks/im-no-angel-79-82.json"
+   },
+   "musical": {
+    "bpm": 140.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    46,
+    47,
+    48
+   ],
+   "notes": 9,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.444,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (44%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-12",
+   "artist": "Richie Kotzen",
+   "band": "The Winery Dogs",
+   "song": "Elevate",
+   "excerpt": {
+    "start": "3:36",
+    "end": "3:44",
+    "seconds": [
+     216.0,
+     222.857
+    ]
+   },
+   "sources": {
+    "audio": "mp3/The Winery Dogs - Elevate.mp3",
+    "score": "mp3/the winery dogs - elevate.gp",
+    "midi": "docs/licks/elevate-216-224-lick.mid",
+    "document": "docs/licks/elevate-216-224.md",
+    "data": "docs/licks/elevate-216-224.json"
+   },
+   "musical": {
+    "bpm": 140.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    126,
+    127,
+    128,
+    129,
+    130
+   ],
+   "notes": 22,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.136,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (14%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-13",
+   "artist": "Richie Kotzen",
+   "band": "The Winery Dogs",
+   "song": "Time Machine",
+   "excerpt": {
+    "start": "4:02",
+    "end": "4:06",
+    "seconds": [
+     242.206,
+     245.735
+    ]
+   },
+   "sources": {
+    "audio": "mp3/The Winery Dogs - Time Machine.mp3",
+    "score": "mp3/The Winery Dogs - time-machine.gp",
+    "midi": "docs/licks/time-machine-242-246-lick.mid",
+    "document": "docs/licks/time-machine-242-246.md",
+    "data": "docs/licks/time-machine-242-246.json"
+   },
+   "musical": {
+    "bpm": 136.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    104,
+    105,
+    106
+   ],
+   "notes": 13,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.308,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (31%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-14",
+   "artist": "Richie Kotzen",
+   "song": "Mother Head's Family Reunion",
+   "excerpt": {
+    "start": "1:51",
+    "end": "1:57",
+    "seconds": [
+     111.44,
+     116.72
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Richie Kotzen - Mother Head's Family Reunion.mp3",
+    "score": "mp3/Richie Kotzen - Mother Head's Family Reunion.gp",
+    "midi": "docs/licks/mother-heads-111-117-lick.mid",
+    "document": "docs/licks/mother-heads-111-117.md",
+    "data": "docs/licks/mother-heads-111-117.json"
+   },
+   "musical": {
+    "bpm": 125.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    37,
+    38,
+    39,
+    40
+   ],
+   "notes": 13,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.385,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (38%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  },
+  {
+   "id": "LK-REAL-15",
+   "artist": "Richie Kotzen",
+   "song": "Paying Dues",
+   "excerpt": {
+    "start": "2:52",
+    "end": "2:55",
+    "seconds": [
+     172.239,
+     174.925
+    ]
+   },
+   "sources": {
+    "audio": "mp3/Richie Kotzen - Paying Dues.mp3",
+    "score": "mp3/Richie Kotzen - Paying Dues _ E.gp",
+    "midi": "docs/licks/paying-dues-172-175-lick.mid",
+    "document": "docs/licks/paying-dues-172-175.md",
+    "data": "docs/licks/paying-dues-172-175.json"
+   },
+   "musical": {
+    "bpm": 134.0,
+    "meter": "4/4"
+   },
+   "bars": [
+    97,
+    98
+   ],
+   "notes": 10,
+   "verification": {
+    "status": "bruto",
+    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
+    "match_rate": 0.3,
+    "audio_conferido": false,
+    "pendencia": "altura não confere (30%): áudio de outra versão ou lick ausente neste trecho"
+   }
+  }
+ ]
+}
