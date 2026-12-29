@@ -824,7 +824,8 @@ def annotate_playback(score, timeline, notes, start_bar):
     return notes
 
 
-def extract_bars(gp_path, start_bar, end_bar, end_notes=None, audio_path=None, track_index=0):
+def extract_bars(gp_path, start_bar, end_bar, end_notes=None, audio_path=None, track_index=0,
+                 audio_offset=0.0):
     """Extrai por compasso (1-based), sem depender de busca por tempo no áudio."""
     score = read_score(gp_path, track_index)
     timeline = playback_timeline(score)
@@ -844,9 +845,9 @@ def extract_bars(gp_path, start_bar, end_bar, end_notes=None, audio_path=None, t
                 "bars": [m["index"] for m in measures]}
     audio_info = audio_profile(audio_path) if audio_path else None
     lick = build_lick(score, notes, measures, span, audio_info=audio_info, mapping="bars",
-                      timeline=timeline)
+                      timeline=timeline, audio_offset=audio_offset)
     if audio_info:
-        result = verify(notes, audio_info)
+        result = verify(notes, audio_info, center=audio_offset)
         lick["validation"] = {
             "notes": sum(1 for n in notes if not n["rest"] and not n["tie"]),
             "pitch_match_rate": result["pitch_match_rate"],
@@ -864,14 +865,14 @@ def extract_bars(gp_path, start_bar, end_bar, end_notes=None, audio_path=None, t
     return lick
 
 
-def extract_phrase(gp_path, audio_path, window, track_index=0):
+def extract_phrase(gp_path, audio_path, window, track_index=0, audio_offset=None):
     """Localiza a frase pela linha do tempo de execução e confere contra o áudio."""
     score = read_score(gp_path, track_index)
     timeline = playback_timeline(score)
     audio_info = audio_profile(audio_path)
-    center = 0.0
-    score_window = window
-    if window[0] < 10.0:
+    center = float(audio_offset) if audio_offset is not None else 0.0
+    score_window = (window[0] - center, window[1] - center) if audio_offset is not None else window
+    if audio_offset is None and window[0] < 10.0:
         # Trecho curto: aí sim vale procurar o deslocamento global da gravação.
         info = sync(score, audio_info, max_offset=min(10.0, window[0] + 5.0))
         if info.get("located"):
@@ -1199,6 +1200,8 @@ def main(argv):
     parser.add_argument("--phrase", help="intervalo no áudio, ex. 0:25-0:31")
     parser.add_argument("--bars", help="compassos, ex. 116-118:1 (até a 1ª nota do 118)")
     parser.add_argument("--track", type=int, default=0, help="índice da trilha (0 = primeira)")
+    parser.add_argument("--audio-offset", type=float, default=None,
+                        help="deslocamento áudio-GP em segundos; quando o arranjo e a gravação divergem")
     parser.add_argument("--out", help="grava o JSON neste arquivo")
     parser.add_argument("--midi", help="grava também um .mid com as notas do lick")
     parser.add_argument("--self-test", action="store_true", help="valida o pipeline com fixtures sintéticas")
@@ -1226,7 +1229,7 @@ def main(argv):
                             audio_path=audio_path, track_index=args.track)
     else:
         start, end = (ar.parse_mmss(part) for part in args.phrase.split("-"))
-        lick = extract_phrase(gp_path, audio_path, (start, end), args.track)
+        lick = extract_phrase(gp_path, audio_path, (start, end), args.track, args.audio_offset)
 
     text = json.dumps(lick, indent=2, ensure_ascii=False)
     if args.midi:

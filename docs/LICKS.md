@@ -604,7 +604,7 @@ JSON, tablatura e MIDI em `docs/licks/`.
 
 | ID | Guitarrista | Música | Trecho | Compassos | Notas | Altura |
 |---|---|---|---|---|---|---:|---:|
-| `LK-REAL-08` | Guthrie Govan | Waves | 2:21–2:28 | 35–38 | 12 | 58% |
+| `LK-REAL-08` | Guthrie Govan | Waves | 2:21–2:28 | 31–33 | 38 | 21% |
 | `LK-REAL-09` | Guthrie Govan | Waves | 3:20–3:26 | 55–57 | 16 | 31% |
 | `LK-REAL-10` | Guthrie Govan (The Aristocrats) | Bad Asteroid | 1:34–1:39 | 36–38 | 11 | 36% |
 | `LK-REAL-11` | Richie Kotzen (The Winery Dogs) | I'm No Angel | 1:19–1:22 | 47–48 | 16 | 81% |

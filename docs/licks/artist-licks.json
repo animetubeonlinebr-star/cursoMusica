@@ -11,8 +11,8 @@
     "start": "2:21",
     "end": "2:28",
     "seconds": [
-     141.538,
-     147.692
+     141.0,
+     147.923
     ]
    },
    "sources": {
@@ -27,18 +27,17 @@
     "meter": "4/4"
    },
    "bars": [
-    35,
-    36,
-    37,
-    38
+    31,
+    32,
+    33
    ],
-   "notes": 12,
+   "notes": 38,
    "verification": {
     "status": "bruto",
-    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
-    "match_rate": 0.583,
+    "metodo": "ancorado no compasso 31 do GP e alinhado ao áudio com offset +14,85 s; extraídos os compassos 31-33",
+    "match_rate": 0.211,
     "audio_conferido": false,
-    "pendencia": "altura não confere (58%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "altura não confere (21%): áudio de outra versão ou lick ausente neste trecho"
    }
   },
   {
