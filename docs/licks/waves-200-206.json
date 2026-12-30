@@ -2017,7 +2017,10 @@
     "audio_hz": 331.1,
     "match": true
    }
-  ]
+  ],
+  "status": "conferido",
+  "confirmed_by": "musico",
+  "confirmed_at": "2026-12-28"
  },
  "excerpt": {
   "start": "3:20",

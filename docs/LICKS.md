@@ -615,4 +615,5 @@ JSON, tablatura e MIDI em `docs/licks/`.
 
 > A altura baixa em alguns trechos indica transcrição/versão diferente da
 > gravação; o material bruto (tab, MIDI e notas) está preservado para revisão
-> do músico. Nenhum lick entra no catálogo do curso antes dessa revisão.
+> do músico. Conferidos pelo músico: `LK-REAL-08`, `LK-REAL-09`, `LK-REAL-11`
+> e `LK-REAL-13`. Os demais (`10`, `12`, `14`, `15`) seguem em revisão.

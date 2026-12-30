@@ -72,11 +72,13 @@
    ],
    "notes": 70,
    "verification": {
-    "status": "bruto",
+    "status": "conferido",
     "metodo": "extraído do Guitar Pro nos compassos 55-57 com o parser de figuras corrigido e conferido contra o áudio",
     "match_rate": 0.443,
     "audio_conferido": false,
-    "pendencia": "altura não confere (44%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "conferido pelo músico; gate automático não confirma (altura 44%)",
+    "confirmed_by": "musico",
+    "confirmed_at": "2026-12-28"
    }
   },
   {
