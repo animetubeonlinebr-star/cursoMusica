@@ -105,9 +105,23 @@ jobs:
           makensis @defines deploy/windows/installer.nsi
           Get-Item $out | Format-List Name, Length
           # The migrator also ships next to the installer file, so a machine that
-          # already has the app can convert its data without reinstalling.
+          # already has the app can convert its data without reinstalling. It is
+          # a separate executable, so it needs the runtime DLLs beside it too;
+          # ship a zip with the exe and the staged DLLs instead of an exe that
+          # fails with "LIBPQ.dll was not found".
           Copy-Item $migrator (Join-Path $PWD "instalador/CursoMusicaMigrator.exe") -Force
           Get-Item (Join-Path $PWD "instalador/CursoMusicaMigrator.exe") | Format-List Name, Length
+          $migratorDir = Split-Path $migrator
+          if (-not (Test-Path (Join-Path $migratorDir "libpq.dll"))) {
+            Write-Error "libpq.dll was not staged next to the migrator; the standalone copy would fail with 'LIBPQ.dll was not found'."
+            Get-ChildItem $migratorDir | Select-Object Name
+            exit 1
+          }
+          $migratorDlls = Get-ChildItem $migratorDir -Filter *.dll
+          $bundle = Join-Path $PWD "instalador/CursoMusicaMigrator.zip"
+          $bundleFiles = @($migrator) + @($migratorDlls | ForEach-Object { $_.FullName })
+          Compress-Archive -Path $bundleFiles -DestinationPath $bundle -Force
+          Get-Item $bundle | Format-List Name, Length
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
@@ -116,6 +130,7 @@ jobs:
           path: |
             instalador/Instalador CursoMusica.exe
             instalador/CursoMusicaMigrator.exe
+            instalador/CursoMusicaMigrator.zip
 
       - name: Commit installer to the test branch
         if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.commit_installer == 'true' }}
@@ -123,7 +138,7 @@ jobs:
         run: |
           git config user.name "openhands"
           git config user.email "openhands@all-hands.dev"
-          git add -f "instalador/Instalador CursoMusica.exe" "instalador/CursoMusicaMigrator.exe"
+          git add -f "instalador/Instalador CursoMusica.exe" "instalador/CursoMusicaMigrator.exe" "instalador/CursoMusicaMigrator.zip"
           git commit -m "build(test): instalador CursoMusica (PostgreSQL central) + migrador (REQ-013, ADR 0010)"
           git push
 
@@ -134,3 +149,4 @@ jobs:
           files: |
             instalador/Instalador CursoMusica.exe
             instalador/CursoMusicaMigrator.exe
+            instalador/CursoMusicaMigrator.zip

@@ -598,6 +598,22 @@ if(PostgreSQL_FOUND)
     target_include_directories(CursoMusicaMigrator PRIVATE ${PostgreSQL_INCLUDE_DIRS})
     target_link_libraries(CursoMusicaMigrator PRIVATE PostgreSQL::PostgreSQL)
     target_compile_definitions(CursoMusicaMigrator PRIVATE CURSOMUSICA_HAS_POSTGRES=1)
+
+    # The standalone migrator ships next to the installer and is often copied
+    # alone; it needs libpq.dll beside it just like the GUI app. Stage the same
+    # runtime DLL set into the migrator artefact directory so a copy of that
+    # directory works without PostgreSQL installed.
+    if(WIN32)
+        file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/stage-migrator-runtime.cmake" CONTENT
+"set(EXE \"$<TARGET_FILE:CursoMusicaMigrator>\")
+set(OUT_DIR \"$<TARGET_FILE_DIR:CursoMusicaMigrator>\")
+set(PG_DIRS \"${_pg_hint_dirs}\")
+include(\"${CMAKE_CURRENT_SOURCE_DIR}/cmake/StageWindowsRuntime.cmake\")
+")
+        add_custom_command(TARGET CursoMusicaMigrator POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -P "${CMAKE_BINARY_DIR}/stage-migrator-runtime.cmake"
+            COMMENT "Staging Windows runtime DLLs (libpq) next to CursoMusicaMigrator")
+    endif()
 endif()
 
 # ---------------------------------------------------------------------------
