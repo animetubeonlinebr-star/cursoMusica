@@ -6,6 +6,7 @@
 - **Trilha do GP:** `Lead Guitar - Distortion Guitar`
 - **Notas:** 50 · **MIDI:** `62 63 67 69 72 74 75 76 79 76 72 69 84 81 77 74 72 77 74 72 69 67 64 72 69 67 64 62 60 62 64 62 60 57 62 60 57 55 57 60 62 62 62 62 62 62 62 62 62 64`
 - **Conferência de áudio:** 40% de altura; ataques 0.01; NÃO confirmado — altura não confere (40%): áudio de outra versão ou lick ausente neste trecho
+- **Status:** conferido pelo músico — o gate automático não confirma (altura 40%).
 
 ## Tablatura
 

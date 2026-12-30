@@ -1454,7 +1454,10 @@
     "audio_hz": 662.1,
     "match": true
    }
-  ]
+  ],
+  "status": "conferido",
+  "confirmed_by": "musico",
+  "confirmed_at": "2026-12-28"
  },
  "band": "The Winery Dogs",
  "excerpt": {

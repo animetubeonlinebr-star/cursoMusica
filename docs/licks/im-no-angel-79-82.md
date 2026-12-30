@@ -6,6 +6,7 @@
 - **Trilha do GP:** `Richie Kotzen - Solo Guitar - Distortion Guitar`
 - **Notas:** 16 · **MIDI:** `56 59 60 61 66 64 61 66 68 66 64 61 59 56 52 71`
 - **Conferência de áudio:** 81% de altura; ataques -0.07; NÃO confirmado — ataques não conferem (correlação -0.07): o trecho não tem a mesma grade rítmica do lick
+- **Status:** conferido pelo músico — o gate automático não confirma (ataques -0,07).
 
 ## Tablatura
 

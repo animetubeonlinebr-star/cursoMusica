@@ -33,11 +33,13 @@
    ],
    "notes": 38,
    "verification": {
-    "status": "bruto",
+    "status": "conferido",
     "metodo": "ancorado no compasso 31 do GP e alinhado ao áudio com offset +14,85 s; extraídos os compassos 31-33",
     "match_rate": 0.211,
     "audio_conferido": false,
-    "pendencia": "altura não confere (21%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "conferido pelo músico; gate automático não confirma (altura 21%)",
+    "confirmed_by": "musico",
+    "confirmed_at": "2026-12-28"
    }
   },
   {
@@ -49,7 +51,7 @@
     "end": "3:26",
     "seconds": [
      200.0,
-     205.577
+     205.962
     ]
    },
    "sources": {
@@ -68,13 +70,13 @@
     56,
     57
    ],
-   "notes": 16,
+   "notes": 70,
    "verification": {
     "status": "bruto",
-    "metodo": "extraído do Guitar Pro e conferido contra o áudio",
-    "match_rate": 0.312,
+    "metodo": "extraído do Guitar Pro nos compassos 55-57 com o parser de figuras corrigido e conferido contra o áudio",
+    "match_rate": 0.443,
     "audio_conferido": false,
-    "pendencia": "altura não confere (31%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "altura não confere (44%): áudio de outra versão ou lick ausente neste trecho"
    }
   },
   {
@@ -145,11 +147,13 @@
    ],
    "notes": 16,
    "verification": {
-    "status": "bruto",
+    "status": "conferido",
     "metodo": "extraído do Guitar Pro no intervalo de compassos 47-48:1 e conferido contra o áudio",
     "match_rate": 0.812,
     "audio_conferido": false,
-    "pendencia": "ataques não conferem (correlação -0.07): o trecho não tem a mesma grade rítmica do lick"
+    "pendencia": "conferido pelo músico; gate automático não confirma (ataques -0.07)",
+    "confirmed_by": "musico",
+    "confirmed_at": "2026-12-28"
    }
   },
   {
@@ -223,11 +227,13 @@
    ],
    "notes": 50,
    "verification": {
-    "status": "bruto",
+    "status": "conferido",
     "metodo": "extraído do Guitar Pro nos compassos 103-105, incluindo o início do compasso 103, e conferido contra o áudio",
     "match_rate": 0.4,
     "audio_conferido": false,
-    "pendencia": "altura não confere (40%): áudio de outra versão ou lick ausente neste trecho"
+    "pendencia": "conferido pelo músico; gate automático não confirma (altura 40%)",
+    "confirmed_by": "musico",
+    "confirmed_at": "2026-12-28"
    }
   },
   {

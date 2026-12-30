@@ -1121,7 +1121,10 @@
     "audio_hz": 137.3,
     "match": false
    }
-  ]
+  ],
+  "status": "conferido",
+  "confirmed_by": "musico",
+  "confirmed_at": "2026-12-28"
  },
  "excerpt": {
   "start": "2:21",
