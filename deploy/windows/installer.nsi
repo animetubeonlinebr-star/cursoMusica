@@ -10,6 +10,7 @@
 Unicode true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
+!include "nsDialogs.nsh"
 
 ; NSIS resolves File/OutFile relative to different directories depending on the
 ; platform (the script's directory on Linux, the current directory on Windows),
@@ -55,6 +56,13 @@ UninstallIcon "${APPICON}"
 !define APP_VERSION "0.1.0"
 !define COMPANY "CursoMusica"
 
+Var DbUser
+Var DbPassword
+Var DbSavePassword
+Var DbUserField
+Var DbPasswordField
+Var DbSavePasswordCheck
+
 Name "${APP_NAME}"
 ; The deliverable name the team asked for: "Instalador CursoMusica.exe".
 OutFile "${OUTFILE}"
@@ -66,12 +74,81 @@ RequestExecutionLevel admin
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY        ; <-- the user picks the install location
+Page custom DbPageCreate DbPageLeave
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "PortugueseBR"
 !insertmacro MUI_LANGUAGE "English"
+
+Function DbPageCreate
+    ; The installer runs elevated, but $APPDATA still belongs to the user that
+    ; started it; the app will read the same pgpass file.
+    StrCpy $DbUser "cursomusica"
+    ReadEnvStr $0 "PGUSER"
+    ${If} $0 != ""
+        StrCpy $DbUser $0
+    ${EndIf}
+
+    ReadEnvStr $0 "PGPASSWORD"
+    ${If} $0 != ""
+        StrCpy $DbPassword $0
+    ${EndIf}
+
+    !insertmacro MUI_HEADER_TEXT "Banco de dados PostgreSQL" "Informe o usuário e a senha que o CursoMusica usará para acessar o banco."
+    nsDialogs::Create 1018
+    Pop $0
+    ${If} $0 == error
+        Abort
+    ${EndIf}
+
+    ${NSD_CreateLabel} 0 0 100% 30u "Servidor localhost:5432, banco curso-musica, schema curso-musica.$\r$\nO usuário precisa poder criar o schema e as tabelas."
+    Pop $0
+
+    ${NSD_CreateLabel} 0 38u 55u 12u "Usuário:"
+    Pop $0
+    ${NSD_CreateText} 60u 36u 190u 12u "$DbUser"
+    Pop $DbUserField
+
+    ${NSD_CreateLabel} 0 58u 55u 12u "Senha:"
+    Pop $0
+    ${NSD_CreateText} 60u 56u 190u 12u "$DbPassword"
+    Pop $DbPasswordField
+    ; EM_SETPASSWORDCHAR: the field is stored masked, not as plain text.
+    System::Call 'user32::SendMessage(p $DbPasswordField, i 0x00CC, i 0x25CF, i 0)'
+
+    ${NSD_CreateCheckbox} 0 80u 100% 12u "Salvar a senha no pgpass para o app abrir sem pedir novamente"
+    Pop $DbSavePasswordCheck
+    ${NSD_SetState} $DbSavePasswordCheck ${BST_CHECKED}
+
+    nsDialogs::Show
+FunctionEnd
+
+Function DbPageLeave
+    ${NSD_GetText} $DbUserField $DbUser
+    ${NSD_GetText} $DbPasswordField $DbPassword
+    ${NSD_GetState} $DbSavePasswordCheck $DbSavePassword
+
+    ${If} $DbUser == ""
+        MessageBox MB_ICONEXCLAMATION|MB_OK "Informe o usuário do PostgreSQL."
+        Abort
+    ${EndIf}
+
+    ${If} $DbPassword == ""
+        MessageBox MB_ICONEXCLAMATION|MB_OK "Informe a senha do PostgreSQL."
+        Abort
+    ${EndIf}
+
+    ; Child PowerShell scripts and the migrator inherit these variables; the
+    ; password is never written to a command line or to the logs.
+    System::Call 'kernel32::SetEnvironmentVariable(t "PGHOST", t "localhost")'
+    System::Call 'kernel32::SetEnvironmentVariable(t "PGPORT", t "5432")'
+    System::Call 'kernel32::SetEnvironmentVariable(t "PGUSER", t "$DbUser")'
+    System::Call 'kernel32::SetEnvironmentVariable(t "PGPASSWORD", t "$DbPassword")'
+    System::Call 'kernel32::SetEnvironmentVariable(t "PGDATABASE", t "curso-musica")'
+    System::Call 'kernel32::SetEnvironmentVariable(t "CURSOMUSICA_PG_SCHEMA", t "curso-musica")'
+FunctionEnd
 
 Section "CursoMusica" SecMain
     SectionIn RO
@@ -136,6 +213,16 @@ Section "CursoMusica" SecMain
         MessageBox MB_ICONINFORMATION|MB_OK "O banco foi configurado, mas a migracao dos dados antigos nao terminou. O arquivo CursoMusica.settings continua intacto em %APPDATA%\CursoMusica. Detalhes: %TEMP%\cursomusica-storage.log"
     ${ElseIf} $0 != "0"
         MessageBox MB_ICONINFORMATION|MB_OK "Nao foi possivel gravar a configuracao do banco. Abra Configuracoes -> Banco de dados no app. Detalhes: %TEMP%\cursomusica-storage.log"
+    ${EndIf}
+
+    ; The app never stores the password itself; when the user asks, write the
+    ; standard libpq pgpass so a shortcut launched from the Start menu can
+    ; authenticate without an environment variable.
+    ${If} $DbSavePassword == ${BST_CHECKED}
+        CreateDirectory "$APPDATA\postgresql"
+        FileOpen $0 "$APPDATA\postgresql\pgpass.conf" w
+        FileWrite $0 "localhost:5432:*:$DbUser:$DbPassword$\r$\n"
+        FileClose $0
     ${EndIf}
 SectionEnd
 

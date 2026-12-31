@@ -1,0 +1,25 @@
+2026-12-30T23:15:38 bootstrap escrito em C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.bootstrap (modo postgres, localhost:5432/curso-musica schema curso-musica)
+2026-12-30T23:15:38 migrando C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.settings para localhost:5432/curso-musica (schema curso-musica)
+2026-12-30T23:15:38 migrador: Falha ao conectar: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+2026-12-30T23:15:38 migrador: System.Management.Automation.RemoteException
+2026-12-30T23:15:38 migracao falhou (codigo 1); o arquivo original continua intacto
+2026-12-31T09:19:31 bootstrap escrito em C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.bootstrap (modo postgres, localhost:5432/curso-musica schema curso-musica)
+2026-12-31T09:19:31 migrando C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.settings para localhost:5432/curso-musica (schema curso-musica)
+2026-12-31T09:19:31 migrador: Falha ao conectar: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+2026-12-31T09:19:31 migrador: System.Management.Automation.RemoteException
+2026-12-31T09:19:31 migracao falhou (codigo 1); o arquivo original continua intacto
+2026-12-31T09:25:04 bootstrap escrito em C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.bootstrap (modo postgres, localhost:5432/curso-musica schema curso-musica)
+2026-12-31T09:25:04 migrando C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.settings para localhost:5432/curso-musica (schema curso-musica)
+2026-12-31T09:25:05 migrador: Falha ao conectar: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+2026-12-31T09:25:05 migrador: System.Management.Automation.RemoteException
+2026-12-31T09:25:05 migracao falhou (codigo 1); o arquivo original continua intacto
+2026-12-31T12:22:32 bootstrap escrito em C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.bootstrap (modo postgres, localhost:5432/curso-musica schema curso-musica)
+2026-12-31T12:22:32 migrando C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.settings para localhost:5432/curso-musica (schema curso-musica)
+2026-12-31T12:22:32 migrador: Falha ao conectar: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+2026-12-31T12:22:32 migrador: System.Management.Automation.RemoteException
+2026-12-31T12:22:32 migracao falhou (codigo 1); o arquivo original continua intacto
+2026-12-31T12:24:40 bootstrap escrito em C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.bootstrap (modo postgres, localhost:5432/curso-musica schema curso-musica)
+2026-12-31T12:24:40 migrando C:\Users\marca\AppData\Roaming\CursoMusica\CursoMusica.settings para localhost:5432/curso-musica (schema curso-musica)
+2026-12-31T12:24:40 migrador: Falha ao conectar: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+2026-12-31T12:24:40 migrador: System.Management.Automation.RemoteException
+2026-12-31T12:24:40 migracao falhou (codigo 1); o arquivo original continua intacto
