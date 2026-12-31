@@ -34,33 +34,71 @@ function Write-Log([string]$message) {
     Add-Content -Path $logPath -Value $line -ErrorAction SilentlyContinue
 }
 
-# Locate psql: on PATH first, otherwise the newest PostgreSQL install.
-$psql = $null
-$onPath = Get-Command psql.exe -ErrorAction SilentlyContinue
-if ($onPath) { $psql = $onPath.Source }
+# Locate psql: explicit override, PATH, PostgreSQL registry entries, then
+# common installation roots (including custom drives such as E:\postgres).
+$psql = $env:CURSOMUSICA_PSQL
+if ($psql -and -not (Test-Path $psql)) { $psql = $null }
 
 if (-not $psql) {
-    $roots = @("C:\Program Files\PostgreSQL", "C:\Program Files (x86)\PostgreSQL")
-    $dirs = @()
-    foreach ($root in $roots) {
-        if (Test-Path $root) {
-            $dirs += Get-ChildItem $root -Directory -ErrorAction SilentlyContinue
+    $onPath = Get-Command psql.exe -ErrorAction SilentlyContinue
+    if ($onPath) { $psql = $onPath.Source }
+}
+
+if (-not $psql) {
+    $registryRoots = @(
+        "HKLM:\SOFTWARE\PostgreSQL\Installations",
+        "HKLM:\SOFTWARE\WOW6432Node\PostgreSQL\Installations",
+        "HKCU:\SOFTWARE\PostgreSQL\Installations"
+    )
+
+    foreach ($registryRoot in $registryRoots) {
+        if (-not (Test-Path $registryRoot)) { continue }
+
+        foreach ($install in (Get-ChildItem $registryRoot -ErrorAction SilentlyContinue)) {
+            $base = (Get-ItemProperty $install.PSPath -ErrorAction SilentlyContinue).'Base Directory'
+            if (-not $base) { continue }
+
+            $candidate = Join-Path $base "bin\psql.exe"
+            if (Test-Path $candidate) { $psql = $candidate; break }
         }
-    }
-    foreach ($dir in ($dirs | Sort-Object Name -Descending)) {
-        $candidate = Join-Path $dir.FullName "bin\psql.exe"
-        if (Test-Path $candidate) { $psql = $candidate; break }
+
+        if ($psql) { break }
     }
 }
 
 if (-not $psql) {
-    Write-Log "psql.exe nao encontrado; verificacao ignorada"
+    $roots = @(
+        "C:\Program Files\PostgreSQL",
+        "C:\Program Files (x86)\PostgreSQL",
+        "${env:ProgramFiles}\PostgreSQL",
+        "${env:ProgramFiles(x86)}\PostgreSQL",
+        "C:\PostgreSQL", "D:\PostgreSQL", "E:\PostgreSQL",
+        "C:\postgres", "D:\postgres", "E:\postgres",
+        $env:PostgreSQL_ROOT
+    )
+
+    foreach ($drive in (Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue)) {
+        foreach ($name in @("PostgreSQL", "postgres")) {
+            $roots += Join-Path $drive.Root $name
+        }
+    }
+
+    foreach ($root in ($roots | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique)) {
+        $found = Get-ChildItem -Path $root -Filter psql.exe -Recurse -ErrorAction SilentlyContinue |
+                 Where-Object { -not $_.PSIsContainer } |
+                 Select-Object -First 1
+        if ($found) { $psql = $found.FullName; break }
+    }
+}
+
+if (-not $psql) {
+    Write-Log "psql.exe nao encontrado; defina CURSOMUSICA_PSQL ou adicione o bin do PostgreSQL ao PATH"
     exit 2
 }
 
 Write-Log "usando psql: $psql"
 
-$common = @("-h", $DbHost, "-p", "$DbPort", "-U", $DbUser, "-v", "ON_ERROR_STOP=1", "-tA")
+$common = @("-h", $DbHost, "-p", "$DbPort", "-U", $DbUser, "-w", "-v", "ON_ERROR_STOP=1", "-tA")
 
 # 1. The database must exist. CREATE DATABASE cannot run inside a transaction,
 #    so it is issued on its own against the maintenance database.
