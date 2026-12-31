@@ -247,7 +247,7 @@ bool ProgressDatabase::ensureSchema()
     // the old settings file. The highest passed module is derived by the view,
     // so the same fact is never stored twice.
     const juce::String ddl =
-        "CREATE SCHEMA IF NOT EXISTS " + schema + ";"
+        "CREATE SCHEMA IF NOT EXISTS " + schema + " AUTHORIZATION CURRENT_USER;"
 
         "CREATE TABLE IF NOT EXISTS " + schema + ".student ("
         "  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,"
@@ -302,8 +302,37 @@ bool ProgressDatabase::ensureSchema()
         "   LEFT JOIN " + schema + ".module_attempt a ON a.student_id = s.id"
         "  GROUP BY s.id, s.created_at;";
 
-    if (! execScript (ddl))
+    // Run each statement on its own: PostgreSQL rolls back the whole PQexec
+    // transaction if any later statement fails, which used to leave the schema
+    // without any table when only the optional index/view was rejected.
+    const auto statements = juce::StringArray::fromTokens (ddl, ";", "");
+
+    for (auto statement : statements)
+    {
+        statement = statement.trim();
+
+        if (statement.isEmpty())
+            continue;
+
+        if (! execScript (statement))
+        {
+            error = "DDL falhou: " + statement.substring (0, 120) + " -- " + error;
+            return false;
+        }
+    }
+
+    std::vector<std::vector<juce::String>> privileges;
+
+    if (query ("SELECT has_schema_privilege(current_user, $1, 'CREATE');",
+               { config.schema }, privileges)
+        && ! privileges.empty() && ! privileges[0].empty()
+        && privileges[0][0] != "t")
+    {
+        error = "sem permissao CREATE no schema " + config.schema
+              + "; como postgres: GRANT USAGE, CREATE ON SCHEMA "
+              + schema + " TO " + schema;
         return false;
+    }
 
     // v1 -> v2, only when the old tables are still around. Every step is guarded
     // so a second run neither duplicates the history nor loses a row.

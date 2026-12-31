@@ -82,11 +82,17 @@ if ($dbExists -ne "1") {
 }
 
 # 2. The schema must exist (idempotent, same DDL the app runs on startup).
-& $psql @common -d $Database -c "CREATE SCHEMA IF NOT EXISTS `"$Schema`"" 2>> $logPath
+#    Make the connecting role its owner: a schema created by postgres without
+#    AUTHORIZATION leaves the app user without CREATE and the tables never appear.
+$schemaSql = "CREATE SCHEMA IF NOT EXISTS `"$Schema`" AUTHORIZATION `"$DbUser`""
+& $psql @common -d $Database -c $schemaSql 2>> $logPath
 if ($LASTEXITCODE -ne 0) {
     Write-Log "falha ao criar o schema $Schema"
     exit 5
 }
+
+& $psql @common -d $Database -c "ALTER SCHEMA `"$Schema`" OWNER TO `"$DbUser`"" 2>> $logPath
+& $psql @common -d $Database -c "GRANT USAGE, CREATE ON SCHEMA `"$Schema`" TO `"$DbUser`"" 2>> $logPath
 
 Write-Log "schema $Schema ok"
 exit 0
