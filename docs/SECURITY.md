@@ -38,7 +38,7 @@ PostgreSQL; este documento cobre essa superfície.
   sessão** (quem está logado neste computador). **Não tem senha** de banco nem
   do aluno; a do PostgreSQL vem de `PGPASSWORD`/`pgpass`.
 - O `CursoMusicaMigrator` recebe o caminho do arquivo e os dados de conexão por
-  argumento; a senha do banco continua vindo do ambiente. Ele grava log do que
+  argumento; a senha do banco vem do ambiente; quando não há `PGPASSWORD`/`pgpass` e o terminal é interativo, ele pede a senha sem eco e não a grava. Ele grava log do que
   fez em `%TEMP%\cursomusica-storage.log` (sem valores sensíveis) e **não
   apaga** o arquivo original.
 - O instalador escreve o bootstrap e roda o migrador com

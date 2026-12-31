@@ -122,6 +122,8 @@ suíte de testes. A senha do banco **não** entra no bootstrap: vem de
 O migrador copia salt/digest/custo das contas **como estão** (não vê a senha),
 grava o arquivo inteiro em `settings_snapshot.payload` (`bytea`) e é
 reexecutável (UPSERT/`NOT EXISTS`). Log em `%TEMP%\cursomusica-storage.log`.
+Se `PGPASSWORD`/`pgpass` não estiverem definidos e o migrador rodar num terminal
+interativo, ele pede a senha sem eco; ela não é gravada.
 
 ### 4.1 Pela janela de Configurações (recomendado no Windows)
 

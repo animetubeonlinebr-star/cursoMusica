@@ -400,6 +400,10 @@ CursoMusicaMigrator --dry-run --settings ...
 CursoMusicaMigrator --export CursoMusica.settings --host ... 
 ```
 
+Sem `PGPASSWORD`/`pgpass`, o migrador pede a senha no terminal (sem eco) quando
+o terminal é interativo; ela não é gravada. O instalador roda sem terminal e
+continua usando `PGPASSWORD`/`pgpass`.
+
 Garantias do migrador:
 
 | Garantia | Como |

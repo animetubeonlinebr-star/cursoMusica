@@ -22,7 +22,18 @@
 #include <juce_core/juce_core.h>
 #include <juce_data_structures/juce_data_structures.h>
 
+#include <cstdlib>
+#include <cstdio>
 #include <iostream>
+#include <string>
+
+#ifdef _WIN32
+ #include <conio.h>
+ #include <io.h>
+#else
+ #include <termios.h>
+ #include <unistd.h>
+#endif
 
 #include "Data/Bootstrap.h"
 #include "Data/ProgressDatabase.h"
@@ -50,7 +61,77 @@ namespace
                      "  --dry-run             nao grava nada, so relata\n"
                      "  --export <arquivo>    devolve o ultimo snapshot ao formato original\n"
                      "  --archive             renomeia o arquivo importado para .imported\n"
-                     "  --help\n";
+                     "  --help\n"
+                     "\n"
+                     "Sem PGPASSWORD/pgpass, o terminal pede a senha; ela nao e gravada.\n";
+    }
+
+    bool stdinIsTerminal()
+    {
+#ifdef _WIN32
+        return _isatty (_fileno (stdin)) != 0;
+#else
+        return isatty (STDIN_FILENO) != 0;
+#endif
+    }
+
+    juce::String readPassword()
+    {
+        std::cout << "Senha PostgreSQL (nao sera gravada): " << std::flush;
+
+        std::string value;
+
+#ifdef _WIN32
+        for (;;)
+        {
+            const int ch = _getch();
+
+            if (ch == '\r' || ch == '\n')
+                break;
+
+            if (ch == 3)
+            {
+                std::cout << "\n";
+                std::exit (1);
+            }
+
+            if (ch == 8)
+            {
+                if (! value.empty())
+                {
+                    value.pop_back();
+                    std::cout << "\b \b" << std::flush;
+                }
+                continue;
+            }
+
+            if (ch >= 32 && ch < 127)
+            {
+                value.push_back (static_cast<char> (ch));
+                std::cout << '*' << std::flush;
+            }
+        }
+        std::cout << "\n";
+#else
+        termios oldSettings {};
+
+        if (tcgetattr (STDIN_FILENO, &oldSettings) == 0)
+        {
+            auto newSettings = oldSettings;
+            newSettings.c_lflag &= ~static_cast<tcflag_t> (ECHO);
+            tcsetattr (STDIN_FILENO, TCSANOW, &newSettings);
+            std::getline (std::cin, value);
+            tcsetattr (STDIN_FILENO, TCSANOW, &oldSettings);
+        }
+        else
+        {
+            std::getline (std::cin, value);
+        }
+
+        std::cout << "\n";
+#endif
+
+        return juce::String::fromUTF8 (value.c_str());
     }
 
     juce::File defaultSettingsFile()
@@ -278,6 +359,9 @@ int main (int argc, char** argv)
                      "ou configure o app uma vez.\n";
         return 1;
     }
+
+    if (options.config.password.isEmpty() && stdinIsTerminal())
+        options.config.password = readPassword();
 
     ProgressDatabase db;
 
